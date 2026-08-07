@@ -1,20 +1,21 @@
 import { defineConfig } from 'astro/config';
 
 // ─────────────────────────────────────────────────────────────
-//  Deux réglages seulement, à ajuster selon l'hébergeur :
+//  site et base sont fournis par l'environnement au moment du
+//  build. En production, le workflow GitHub Pages les renseigne
+//  automatiquement (y compris le jour ou tu branches un domaine
+//  propre). En local, les valeurs par defaut suffisent.
 //
-//  • Domaine propre (helveticvault.ch) sur Netlify / Vercel / Pages
-//      site: 'https://helveticvault.ch'   base: '/'
-//
-//  • GitHub Pages sans domaine propre (…github.io/helvetic-vault)
-//      site: 'https://<compte>.github.io'  base: '/helvetic-vault'
-//
-//  Le reste du site lit ces valeurs automatiquement.
+//    SITE_URL   ex. https://enudimmud.github.io
+//    BASE_PATH  ex. /helvetic-vault  (ou / avec un domaine propre)
 // ─────────────────────────────────────────────────────────────
 
+const SITE_URL = process.env.SITE_URL || 'http://localhost:4321';
+const BASE_PATH = process.env.BASE_PATH || '/';
+
 export default defineConfig({
-  site: 'https://helveticvault.ch',
-  base: '/',
+  site: SITE_URL,
+  base: BASE_PATH,
   trailingSlash: 'always',
   output: 'static',
   build: {
