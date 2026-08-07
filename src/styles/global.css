@@ -842,6 +842,7 @@ a {
 .steps li {
   counter-increment: step;
   display: grid;
+  overflow-wrap: break-word;
   grid-template-columns: 2.9rem 1fr;
   gap: 0 1.1rem;
   padding: 1.4rem 0;
@@ -880,16 +881,29 @@ a {
   margin: 0;
 }
 
+/* Mobile : numero en colonne 1, titre ET texte en colonne 2. */
+.steps__head,
+.steps__body {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.steps__body {
+  margin-top: 0.6rem;
+}
+
+/* A partir de 48rem : trois colonnes, texte a droite du titre. */
 @media (min-width: 48rem) {
   .steps li {
     grid-template-columns: 2.9rem 15rem 1fr;
   }
+  .steps__head {
+    grid-column: 2;
+  }
   .steps__body {
     grid-column: 3;
     grid-row: 1;
-  }
-  .steps__head {
-    grid-column: 2;
+    margin-top: 0;
   }
 }
 
