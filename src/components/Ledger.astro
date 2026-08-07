@@ -1,0 +1,78 @@
+---
+import { t } from '../i18n/utils';
+import type { Lang } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  /** Identifiant unique : plusieurs journaux peuvent cohabiter sur une page. */
+  id?: string;
+  caption?: string;
+  reveal?: boolean;
+}
+
+const { lang, id = 'lg', caption, reveal = false } = Astro.props;
+const dict = t(lang);
+const scenarios = dict.ledger.scenarios;
+---
+
+<figure class={`ledger${reveal ? ' ledger--reveal' : ''}`}>
+  <fieldset class="ledger__switch">
+    <legend class="visually-hidden">{dict.ledger.legend}</legend>
+
+    {
+      scenarios.map((scenario, i) => (
+        <input
+          class={`ledger__radio r${i}`}
+          type="radio"
+          name={`${id}-tabs`}
+          id={`${id}-${i}`}
+          checked={i === 0}
+        />
+      ))
+    }
+
+    <div class="ledger__tabs">
+      {
+        scenarios.map((scenario, i) => (
+          <label class={`ledger__tab t${i}`} for={`${id}-${i}`}>
+            {scenario.tab}
+          </label>
+        ))
+      }
+    </div>
+
+    <div class="ledger__panels">
+      {
+        scenarios.map((scenario, i) => (
+          <div class={`ledger__panel p${i}`}>
+            <div class="ledger__head">
+              <span class="ledger__dot" aria-hidden="true" />
+              <span>{scenario.title}</span>
+              <span class="ledger__meta">{scenario.meta}</span>
+            </div>
+
+            <div class="ledger__track" aria-hidden="true"><i /></div>
+
+            {scenario.rows.map((row, r) => (
+              <div class="ledger__row" data-state={row.state}>
+                <span class="ledger__sym" aria-hidden="true">{row.state === 'verified' ? '\u2713' : r + 1}</span>
+                <div>
+                  <div class="ledger__label">
+                    {row.label} · {row.time}
+                  </div>
+                  <p class="ledger__text">{row.text}</p>
+                </div>
+              </div>
+            ))}
+
+            <div class="ledger__foot">
+              <span>{scenario.gain}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  {caption && <figcaption class="ledger__caption">{caption}</figcaption>}
+</figure>

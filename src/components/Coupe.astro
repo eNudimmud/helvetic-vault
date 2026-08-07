@@ -1,0 +1,77 @@
+---
+/**
+ * Coupe de terrain cotée : le parcours de JD dessiné comme un sondage
+ * géotechnique. Hachures, traits de rappel, cote verticale.
+ * Les années viennent de TIMELINE (site.config.ts), les libellés des
+ * dictionnaires. Aucune image : tout est en SVG, texte sélectionnable.
+ */
+import { t } from '../i18n/utils';
+import { TIMELINE, type Lang } from '../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+
+const TOP = 34;
+const BOTTOM = 214;
+const band = (BOTTOM - TOP) / TIMELINE.length;
+
+/** Le plus récent en haut : on inverse la frise chronologique. */
+const layers = [...TIMELINE].reverse().map((entry, i) => ({
+  year: entry.year,
+  label: dict.intro.layers[entry.key],
+  y: TOP + i * band,
+  h: band,
+  mid: TOP + i * band + band / 2,
+  fill: `url(#hv-h${(i % 3) + 1})`,
+}));
+
+const first = Number(TIMELINE[0].year);
+const last = Number(TIMELINE[TIMELINE.length - 1].year);
+const span = Number.isFinite(first) && Number.isFinite(last) ? last - first : null;
+---
+
+<figure class="coupe">
+  <svg viewBox="0 0 900 250" role="img" aria-label={dict.intro.caption}>
+    <defs>
+      <pattern id="hv-h1" width="12" height="12" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r="1" fill="currentColor" opacity=".3"></circle>
+        <circle cx="9" cy="9" r="1" fill="currentColor" opacity=".3"></circle>
+      </pattern>
+      <pattern id="hv-h2" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="1" opacity=".28"></line>
+      </pattern>
+      <pattern id="hv-h3" width="10" height="10" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="currentColor" stroke-width="1" opacity=".22"></line>
+      </pattern>
+    </defs>
+
+    <g class="coupe__g">
+      {
+        layers.map((layer) => (
+          <>
+            <rect x="70" y={layer.y} width="640" height={layer.h} fill={layer.fill} stroke="currentColor" stroke-width="1" />
+            <line x1="710" y1={layer.mid} x2="752" y2={layer.mid} stroke="currentColor" stroke-width="1" opacity=".45" />
+            <text x="758" y={layer.mid + 4} class="coupe__t">{layer.year} — {layer.label}</text>
+          </>
+        ))
+      }
+
+      <line x1="46" y1={TOP} x2="46" y2={BOTTOM} stroke="currentColor" stroke-width="1" opacity=".45"></line>
+      <line x1="40" y1={TOP} x2="52" y2={TOP} stroke="currentColor" stroke-width="1" opacity=".45"></line>
+      <line x1="40" y1={BOTTOM} x2="52" y2={BOTTOM} stroke="currentColor" stroke-width="1" opacity=".45"></line>
+      {span && <text x="6" y={(TOP + BOTTOM) / 2} class="coupe__t">{span} {dict.intro.spanLabel}</text>}
+
+      <line x1="70" y1={TOP} x2="710" y2={TOP} stroke="currentColor" stroke-width="2"></line>
+      <text x="70" y={TOP - 10} class="coupe__t">{dict.intro.ground}</text>
+    </g>
+  </svg>
+
+  <figcaption class="coupe__cap">
+    <span>{dict.intro.caption}</span>
+    <span>{dict.intro.captionMeta}</span>
+  </figcaption>
+</figure>

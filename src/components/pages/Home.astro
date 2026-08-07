@@ -1,0 +1,194 @@
+---
+import Ledger from '../Ledger.astro';
+import Faq from '../Faq.astro';
+import { fill, href, t } from '../../i18n/utils';
+import { CONTACT, FOUNDER, type Lang } from '../../site.config';
+import { PATHWAY_KEYS } from '../../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const proofStates = ['prepared', 'observed', 'verified'] as const;
+---
+
+<section class="hero">
+  <div class="wrap hero__inner">
+    <div>
+      <span class="eyebrow">{dict.hero.eyebrow}</span>
+      <h1>{dict.hero.title}</h1>
+      <p class="lede">{dict.hero.lede}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={bookHref}>{dict.hero.ctaPrimary}</a>
+        <a class="btn btn--ghost" href={`${href(lang, 'contact')}#questionnaire`}>
+          {dict.hero.ctaSecondary}
+        </a>
+      </div>
+      <p class="hero__note">{dict.hero.note}</p>
+      <div class="dim" aria-hidden="true">
+        <span class="dim__label">45 min</span>
+        <span class="dim__line"></span>
+        <span class="dim__label">CHF 0.—</span>
+        <span class="dim__line"></span>
+        <span class="dim__label">0 engagement</span>
+      </div>
+    </div>
+
+    <Ledger lang={lang} id="hero" reveal caption={dict.hero.ledgerCaption} />
+  </div>
+</section>
+
+
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <ul class="stats">
+      {
+        dict.trust.map((item) => (
+          <li class="stat">
+            <div class="stat__value">{item.value}</div>
+            <div class="stat__label">{item.label}</div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid--2">
+    <div>
+      <span class="eyebrow">{dict.intro.eyebrow}</span>
+      <h2>{dict.intro.title}</h2>
+    </div>
+    <div>
+      {dict.intro.body.map((paragraph) => <p>{fill(paragraph, { since: FOUNDER.organicSince, gardener: FOUNDER.gardenerSince })}</p>)}
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(2.5rem,1.5rem+3vw,4rem)">
+    <h3 style="margin-bottom:0.75rem">{dict.intro.docsTitle}</h3>
+    <p class="card__text" style="max-width:46ch;margin-bottom:1.5rem">{dict.intro.docsNote}</p>
+    <ul class="grid grid--3">
+      {
+        dict.intro.docs.map((column) => (
+          <li class="card">
+            <span class="card__meta">{column.trade}</span>
+            <ul class="ticks" style="margin-top:0.4rem">
+              {column.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{dict.diagnostic.eyebrow}</span>
+      <h2>{dict.diagnostic.title}</h2>
+      <p class="lede">{dict.diagnostic.lede}</p>
+    </div>
+
+    <ul class="grid grid--2">
+      {
+        dict.diagnostic.items.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="btn-row">
+      <a class="btn btn--primary" href={bookHref}>{dict.diagnostic.cta}</a>
+    </div>
+    <p class="card__meta" style="margin-top:1rem">{dict.diagnostic.note}</p>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{dict.method.eyebrow}</span>
+      <h2>{dict.method.title}</h2>
+      <p class="lede">{dict.method.lede}</p>
+    </div>
+
+    <ul class="grid grid--3">
+      {
+        proofStates.map((state) => (
+          <li class="card">
+            <span class="tag">{dict.proof[state].label}</span>
+            <h3>{dict.proof[state].short}</h3>
+            <p class="card__text">{dict.proof[state].text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="btn-row">
+      <a class="btn btn--ghost" href={href(lang, 'method')}>{dict.nav.method}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{dict.services.eyebrow}</span>
+      <h2>{dict.services.title}</h2>
+      <p class="lede">{dict.services.lede}</p>
+    </div>
+
+    <ul class="grid grid--2">
+      {
+        PATHWAY_KEYS.map((key) => (
+          <li>
+            <a class="card card--link" href={href(lang, 'services', key)} style="height:100%">
+              <span class="card__meta">{dict.pathways[key].for}</span>
+              <h3>{dict.pathways[key].name}</h3>
+              <p class="card__text">{dict.pathways[key].promise}</p>
+              <span class="card__cta">{dict.services.cta} →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="btn-row">
+      <a class="btn btn--primary" href={`${href(lang, 'contact')}#questionnaire`}>{dict.services.allCta}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{dict.faq.eyebrow}</span>
+      <h2>{dict.faq.title}</h2>
+    </div>
+    <Faq items={dict.faq.items.slice(0, 5)} />
+    <div class="btn-row">
+      <a class="btn btn--ghost" href={href(lang, 'pricing')}>{dict.nav.pricing}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap narrow">
+    <h2>{dict.cta.title}</h2>
+    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
+    <div class="btn-row">
+      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
+      <a class="btn btn--outline-light" href={`${href(lang, 'contact')}#questionnaire`}>{dict.cta.secondary}</a>
+    </div>
+  </div>
+</section>

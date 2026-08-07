@@ -1,0 +1,51 @@
+---
+import { href, t } from '../../i18n/utils';
+import { type Lang } from '../../site.config';
+import { PATHWAY_KEYS } from '../../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+---
+
+<section class="section section--flush">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{dict.services.eyebrow}</span>
+      <h1>{dict.services.title}</h1>
+      <p class="lede" style="margin-top:1rem">{dict.services.lede}</p>
+    </div>
+
+    <ul class="stack">
+      {
+        PATHWAY_KEYS.map((key) => {
+          const pathway = dict.pathways[key];
+          return (
+            <li class="card">
+              <span class="card__meta">{pathway.for}</span>
+              <h2 style="font-size:var(--step-2)">{pathway.name}</h2>
+              <p class="lede" style="font-size:var(--step-0)">{pathway.promise}</p>
+              <ul class="ticks" style="margin-top:0.5rem">
+                {pathway.deliverables.slice(0, 3).map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="btn-row" style="margin-top:1.25rem">
+                <a class="btn btn--ghost" href={href(lang, 'services', key)}>
+                  {dict.services.cta}
+                </a>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <div class="btn-row">
+      <a class="btn btn--primary" href={`${href(lang, 'contact')}#questionnaire`}>{dict.services.allCta}</a>
+    </div>
+  </div>
+</section>

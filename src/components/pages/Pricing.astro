@@ -1,0 +1,145 @@
+---
+import Faq from '../Faq.astro';
+import { fill, formatAmount, href, t } from '../../i18n/utils';
+import { CONTACT, PRICING, type Lang } from '../../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+
+/** Les montants ne vivent que dans site.config.ts — ici on les injecte. */
+const amounts = {
+  min: formatAmount(PRICING.packMin, PRICING.currency),
+  max: PRICING.packMax.toLocaleString('de-CH'),
+  retainer: formatAmount(PRICING.retainerFrom, PRICING.currency),
+  simple: formatAmount(PRICING.packMin, PRICING.currency),
+  standard: formatAmount(PRICING.packMid, PRICING.currency),
+  complex: formatAmount(PRICING.packMax, PRICING.currency),
+  deposit: PRICING.deposit,
+  cap: PRICING.overrunCap,
+};
+---
+
+<section class="section section--flush">
+  <div class="wrap">
+    <span class="eyebrow">{dict.pricing.eyebrow}</span>
+    <h1 style="max-width:20ch">{dict.pricing.title}</h1>
+    <p class="lede" style="margin-top:1.25rem">{dict.pricing.lede}</p>
+    <div class="notice" style="margin-top:1.75rem;max-width:52ch">
+      <p>{dict.contact.availability}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ul class="grid grid--2">
+      {
+        dict.pricing.tiers.map((tier) => (
+          <li class={`card${tier.featured ? ' card--featured' : ''}`}>
+            <span class="card__meta">{tier.meta}</span>
+            <h2 style="font-size:var(--step-2)">{tier.name}</h2>
+            <div class="stat__value">{fill(tier.price, amounts)}</div>
+            <p class="card__text">{tier.text}</p>
+            <ul class="ticks" style="margin-top:0.5rem">
+              {tier.includes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="btn-row" style="margin-top:1.25rem">
+              <a class={`btn ${tier.featured ? 'btn--primary' : 'btn--ghost'}`} href={bookHref}>
+                {tier.cta}
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.pricing.scaleTitle}</h2>
+      <p class="lede">{dict.pricing.scaleLede}</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">{dict.pricing.scaleHead.level}</th>
+            <th scope="col">{dict.pricing.scaleHead.condition}</th>
+            <th scope="col">{dict.pricing.scaleHead.price}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            dict.pricing.scale.map((row) => (
+              <tr>
+                <th scope="row">{row.level}</th>
+                <td>{row.condition}</td>
+                <td>{fill(row.price, amounts)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.pricing.rulesTitle}</h2>
+    </div>
+    <ul class="grid grid--3">
+      {
+        dict.pricing.rules.map((rule) => (
+          <li class="card">
+            <h3>{fill(rule.title, amounts)}</h3>
+            <p class="card__text">{fill(rule.text, amounts)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.pricing.notesTitle}</h2>
+    </div>
+    <ul class="ticks" style="max-width:var(--measure)">
+      {dict.pricing.notes.map((note) => <li>{note}</li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{dict.faq.eyebrow}</span>
+      <h2>{dict.faq.title}</h2>
+    </div>
+    <Faq items={dict.faq.items} />
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap narrow">
+    <h2>{dict.cta.title}</h2>
+    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
+    <div class="btn-row">
+      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
+      <a class="btn btn--outline-light" href={`${href(lang, 'contact')}#questionnaire`}>{dict.cta.secondary}</a>
+    </div>
+  </div>
+</section>

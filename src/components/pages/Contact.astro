@@ -1,0 +1,606 @@
+---
+import { href, t } from '../../i18n/utils';
+import { CONTACT, FORM, type Lang } from '../../site.config';
+import { PATHWAY_KEYS } from '../../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
+
+/** Tout ce dont le script client a besoin, sérialisé une seule fois. */
+const payload = {
+  questions: dict.qualifier.questions,
+  labels: dict.qualifier,
+  open: dict.qualifier.open,
+  form: dict.form,
+  pathways: Object.fromEntries(
+    PATHWAY_KEYS.map((key) => [
+      key,
+      {
+        name: dict.pathways[key].name,
+        promise: dict.pathways[key].promise,
+        lede: dict.pathways[key].lede,
+        url: href(lang, 'services', key),
+      },
+    ]),
+  ),
+  endpoint: FORM.endpoint,
+  email: CONTACT.email,
+  responseTime: CONTACT.responseTime,
+  subjectPrefix: 'Helvetic Vault',
+};
+---
+
+<section class="section section--flush">
+  <div class="wrap">
+    <span class="eyebrow">{dict.contact.eyebrow}</span>
+    <h1 style="max-width:20ch">{dict.contact.title}</h1>
+    <p class="lede" style="margin-top:1.25rem">{dict.contact.lede}</p>
+    <div class="notice" style="margin-top:1.75rem;max-width:52ch">
+      <p>{dict.contact.availability}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid--2" style="align-items:start">
+    <div id="questionnaire" style="scroll-margin-top:5rem">
+      <div class="qualifier" data-qualifier>
+        <div class="qualifier__progress">
+          <span data-q-counter>{dict.qualifier.step} 1 {dict.qualifier.of} {dict.qualifier.questions.length + 1}</span>
+          <span>{dict.qualifier.title}</span>
+        </div>
+        <div class="qualifier__bar"><span data-q-bar style="width:16%"></span></div>
+
+        <div data-q-body aria-live="polite">
+          <noscript>
+            <p class="card__text">
+              {dict.contact.directText} <a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            </p>
+          </noscript>
+        </div>
+
+        <div class="qualifier__actions">
+          <button class="btn btn--ghost" type="button" data-q-back hidden>{dict.qualifier.back}</button>
+          <button class="btn btn--primary" type="button" data-q-next disabled>{dict.qualifier.next}</button>
+          <button class="btn btn--ghost" type="button" data-q-restart hidden>{dict.qualifier.restart}</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2 style="font-size:var(--step-2)">{dict.contact.directTitle}</h2>
+        <p class="card__text">{dict.contact.directText}</p>
+        <ul class="footer__list" style="margin-top:0.5rem">
+          <li>
+            <span class="card__meta">{dict.contact.emailLabel}</span><br />
+            <a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </li>
+          {
+            CONTACT.phone && (
+              <li style="margin-top:0.75rem">
+                <span class="card__meta">{dict.contact.phoneLabel}</span>
+                <br />
+                <a class="link" href={phoneHref}>{CONTACT.phone}</a>
+              </li>
+            )
+          }
+          {
+            CONTACT.bookingUrl && (
+              <li style="margin-top:0.75rem">
+                <a class="btn btn--ghost" href={CONTACT.bookingUrl}>
+                  {dict.contact.bookLabel}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+        <p class="card__meta" style="margin-top:1rem">
+          {dict.contact.responsePrefix} {CONTACT.responseTime}
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:var(--gap)">
+        <h3>{dict.privacy.title}</h3>
+        <p class="card__text">{dict.privacy.sections[1].p}</p>
+        <a class="link" href={href(lang, 'privacy')}>{dict.privacy.title} →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap narrow" id="formulaire" style="scroll-margin-top:5rem">
+    <div class="section-head">
+      <h2>{dict.form.title}</h2>
+      <p class="lede" style="margin-top:0.75rem">{dict.form.lede}</p>
+    </div>
+
+    <div class="notice" style="margin-bottom:1.75rem">
+      <p>{dict.form.humanNote}</p>
+    </div>
+
+    <form data-contact-form novalidate>
+      <div class="hp" aria-hidden="true">
+        <label>
+          Ne pas remplir
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label">{dict.form.name}</span>
+        <input type="text" name="name" autocomplete="name" required aria-describedby="err-name" />
+        <span class="field__error" id="err-name" hidden></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">{dict.form.org}</span>
+        <input type="text" name="org" autocomplete="organization" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{dict.form.email}</span>
+        <input type="email" name="email" autocomplete="email" required aria-describedby="err-email" />
+        <span class="field__error" id="err-email" hidden></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">{dict.form.phone}</span>
+        <input type="tel" name="phone" autocomplete="tel" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">{dict.form.pathway}</span>
+        <select name="pathway" data-pathway-select>
+          <option value="">—</option>
+          {PATHWAY_KEYS.map((key) => <option value={key}>{dict.pathways[key].name}</option>)}
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">{dict.form.message}</span>
+        <textarea name="message" placeholder={dict.form.messagePlaceholder} required aria-describedby="err-message"
+        ></textarea>
+        <span class="field__error" id="err-message" hidden></span>
+      </label>
+
+      <label class="field field--consent">
+        <input type="checkbox" name="consent" required aria-describedby="err-consent" />
+        <span>{dict.form.consent}</span>
+      </label>
+      <span class="field__error" id="err-consent" hidden></span>
+
+      <div class="btn-row">
+        <button class="btn btn--primary" type="submit" data-submit>{dict.form.submit}</button>
+      </div>
+
+      {!FORM.endpoint && <p class="card__meta" style="margin-top:0.9rem">{dict.form.mailtoNotice}</p>}
+
+      <div class="form-status" data-status hidden role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="card__meta" style="margin-top:1.5rem">
+      {dict.privacy.sections[3].p}
+      <a class="link" href={href(lang, 'privacy')}>{dict.privacy.title}</a>
+    </p>
+  </div>
+</section>
+
+<script type="application/json" id="qualifier-data" is:inline set:html={JSON.stringify(payload)}></script>
+
+<script>
+  const raw = document.getElementById('qualifier-data');
+  if (raw && raw.textContent) {
+    const data = JSON.parse(raw.textContent);
+
+    /* ─────────── Questionnaire ─────────── */
+
+    // Poids : chaque réponse pousse vers un ou plusieurs parcours.
+    const WEIGHTS = {
+      org: {
+        artisan: { discovery: 3 },
+        service: { operations: 3 },
+        web3: { web3: 4 },
+        sme: { enterprise: 3 },
+      },
+      goal: {
+        admin: { discovery: 2, operations: 1 },
+        clients: { operations: 2 },
+        agent: { web3: 3 },
+        process: { enterprise: 2, operations: 1 },
+      },
+      level: {
+        none: { discovery: 2 },
+        some: { discovery: 1, operations: 1 },
+        building: { web3: 1, enterprise: 1 },
+      },
+      data: {
+        standard: {},
+        sensitive: { operations: 1, enterprise: 1 },
+        regulated: { web3: 2, enterprise: 1 },
+      },
+      horizon: {
+        now: {},
+        quarter: {},
+        explore: { discovery: 1 },
+      },
+    };
+
+    const root = document.querySelector('[data-qualifier]');
+    const body = root && root.querySelector('[data-q-body]');
+    const counter = root && root.querySelector('[data-q-counter]');
+    const bar = root && root.querySelector('[data-q-bar]');
+    const nextBtn = root && root.querySelector('[data-q-next]');
+    const backBtn = root && root.querySelector('[data-q-back]');
+    const restartBtn = root && root.querySelector('[data-q-restart]');
+    const pathwaySelect = document.querySelector('[data-pathway-select]');
+
+    const answers = {};
+    const notes = { blocker: '', tried: '' };
+    const TOTAL = data.questions.length + 1; // les 5 choix + l'étape ouverte
+    let index = 0;
+    let phase = 'choices'; // choices | open | result
+
+    function progress(step, label) {
+      if (counter) counter.textContent = label || data.labels.step + ' ' + step + ' ' + data.labels.of + ' ' + TOTAL;
+      if (bar) bar.style.width = (step / TOTAL) * 100 + '%';
+    }
+
+    function score() {
+      const totals = {};
+      Object.keys(data.pathways).forEach((key) => {
+        totals[key] = 0;
+      });
+      Object.keys(answers).forEach((questionId) => {
+        const table = WEIGHTS[questionId];
+        if (!table) return;
+        const weights = table[answers[questionId]] || {};
+        Object.keys(weights).forEach((pathway) => {
+          totals[pathway] = (totals[pathway] || 0) + weights[pathway];
+        });
+      });
+      return Object.keys(totals).sort((a, b) => totals[b] - totals[a])[0];
+    }
+
+    function summary() {
+      const lines = data.questions
+        .map((question) => {
+          const chosen = question.options.find((option) => option.value === answers[question.id]);
+          return chosen ? question.legend + ' : ' + chosen.label : null;
+        })
+        .filter(Boolean);
+
+      if (notes.blocker.trim()) lines.push('', data.open.blockerLabel, notes.blocker.trim());
+      if (notes.tried.trim()) lines.push('', data.open.triedLabel, notes.tried.trim());
+
+      return lines.join('\n');
+    }
+
+    function renderQuestion() {
+      phase = 'choices';
+      const question = data.questions[index];
+      if (!body || !question) return;
+
+      progress(index + 1);
+
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = question.legend;
+      fieldset.appendChild(legend);
+
+      question.options.forEach((option) => {
+        const label = document.createElement('label');
+        label.className = 'choice';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = question.id;
+        input.value = option.value;
+        input.checked = answers[question.id] === option.value;
+        input.addEventListener('change', () => {
+          answers[question.id] = option.value;
+          if (nextBtn) nextBtn.disabled = false;
+        });
+        const span = document.createElement('span');
+        span.textContent = option.label;
+        label.appendChild(input);
+        label.appendChild(span);
+        fieldset.appendChild(label);
+      });
+
+      body.replaceChildren(fieldset);
+
+      if (nextBtn) {
+        nextBtn.disabled = !answers[question.id];
+        nextBtn.hidden = false;
+        nextBtn.textContent = data.labels.next;
+      }
+      if (backBtn) backBtn.hidden = index === 0;
+      if (restartBtn) restartBtn.hidden = true;
+
+      const firstInput = fieldset.querySelector('input');
+      if (firstInput && index > 0) firstInput.focus();
+    }
+
+    /** Étape ouverte : deux questions dans les mots de la personne. */
+    function renderOpen() {
+      phase = 'open';
+      if (!body) return;
+
+      progress(TOTAL);
+
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = data.open.legend;
+      fieldset.appendChild(legend);
+
+      const hint = document.createElement('p');
+      hint.className = 'card__meta';
+      hint.style.marginBottom = '1rem';
+      hint.textContent = data.open.optional;
+      fieldset.appendChild(hint);
+
+      [
+        { key: 'blocker', label: data.open.blockerLabel, placeholder: data.open.blockerPlaceholder },
+        { key: 'tried', label: data.open.triedLabel, placeholder: data.open.triedPlaceholder },
+      ].forEach((field) => {
+        const wrap = document.createElement('label');
+        wrap.className = 'field';
+
+        const caption = document.createElement('span');
+        caption.className = 'field__label';
+        caption.textContent = field.label;
+
+        const area = document.createElement('textarea');
+        area.placeholder = field.placeholder;
+        area.value = notes[field.key];
+        area.style.minHeight = '5.5rem';
+        area.addEventListener('input', () => {
+          notes[field.key] = area.value;
+        });
+
+        wrap.appendChild(caption);
+        wrap.appendChild(area);
+        fieldset.appendChild(wrap);
+      });
+
+      body.replaceChildren(fieldset);
+
+      if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.hidden = false;
+        nextBtn.textContent = data.labels.next;
+      }
+      if (backBtn) backBtn.hidden = false;
+      if (restartBtn) restartBtn.hidden = true;
+
+      const firstArea = fieldset.querySelector('textarea');
+      if (firstArea) firstArea.focus();
+    }
+
+    function renderResult() {
+      phase = 'result';
+      const key = score();
+      const pathway = data.pathways[key];
+      if (!body || !pathway) return;
+
+      progress(TOTAL, data.labels.resultEyebrow);
+
+      const box = document.createElement('div');
+      box.className = 'result';
+
+      const eyebrow = document.createElement('span');
+      eyebrow.className = 'eyebrow eyebrow--plain';
+      eyebrow.textContent = data.labels.resultEyebrow;
+
+      const heading = document.createElement('h3');
+      heading.textContent = pathway.name;
+
+      const lead = document.createElement('p');
+      lead.className = 'card__text';
+      lead.textContent = data.labels.resultLead;
+
+      const promise = document.createElement('p');
+      promise.className = 'lede';
+      promise.style.fontSize = 'var(--step-0)';
+      promise.textContent = pathway.promise;
+
+      const row = document.createElement('div');
+      row.className = 'btn-row';
+
+      const detail = document.createElement('a');
+      detail.className = 'btn btn--ghost';
+      detail.href = pathway.url;
+      detail.textContent = data.labels.seePathway;
+
+      const go = document.createElement('a');
+      go.className = 'btn btn--primary';
+      go.href = '#formulaire';
+      go.textContent = data.labels.continue;
+
+      row.appendChild(go);
+      row.appendChild(detail);
+      box.appendChild(eyebrow);
+      box.appendChild(heading);
+      box.appendChild(lead);
+      box.appendChild(promise);
+      box.appendChild(row);
+      body.replaceChildren(box);
+
+      if (nextBtn) nextBtn.hidden = true;
+      if (backBtn) backBtn.hidden = false;
+      if (restartBtn) restartBtn.hidden = false;
+
+      if (pathwaySelect) pathwaySelect.value = key;
+
+      const messageField = document.querySelector('[data-contact-form] textarea[name="message"]');
+      if (messageField && !messageField.value.trim()) {
+        messageField.value = summary() + '\n\n';
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (phase === 'open') {
+          renderResult();
+        } else if (index < data.questions.length - 1) {
+          index += 1;
+          renderQuestion();
+        } else {
+          renderOpen();
+        }
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        if (phase === 'result') {
+          renderOpen();
+        } else if (phase === 'open') {
+          index = data.questions.length - 1;
+          renderQuestion();
+        } else if (index > 0) {
+          index -= 1;
+          renderQuestion();
+        }
+      });
+    }
+
+    if (restartBtn) {
+      restartBtn.addEventListener('click', () => {
+        Object.keys(answers).forEach((key) => delete answers[key]);
+        notes.blocker = '';
+        notes.tried = '';
+        index = 0;
+        renderQuestion();
+      });
+    }
+
+    renderQuestion();
+
+    /* ─────────── Formulaire ─────────── */
+
+    const form = document.querySelector('[data-contact-form]');
+    const status = form && form.querySelector('[data-status]');
+    const submitBtn = form && form.querySelector('[data-submit]');
+
+    function setError(name, message) {
+      const field = form.querySelector('[name="' + name + '"]');
+      const holder = document.getElementById('err-' + name);
+      if (holder) {
+        holder.textContent = message || '';
+        holder.hidden = !message;
+      }
+      if (field) field.setAttribute('aria-invalid', message ? 'true' : 'false');
+      return !message;
+    }
+
+    function validate(values) {
+      let ok = true;
+      ok = setError('name', values.name.trim() ? '' : data.form.required) && ok;
+      ok = setError('email', /.+@.+\..+/.test(values.email) ? '' : data.form.invalidEmail) && ok;
+      ok = setError('message', values.message.trim() ? '' : data.form.required) && ok;
+      ok = setError('consent', values.consent ? '' : data.form.consentRequired) && ok;
+      return ok;
+    }
+
+    function show(tone, title, text) {
+      if (!status) return;
+      status.hidden = false;
+      status.dataset.tone = tone;
+      status.replaceChildren();
+      const strong = document.createElement('strong');
+      strong.textContent = title;
+      const p = document.createElement('span');
+      p.textContent = text;
+      status.appendChild(strong);
+      status.appendChild(p);
+    }
+
+    function template(text, values) {
+      return text.replace(/\{(\w+)\}/g, (whole, key) => (key in values ? values[key] : whole));
+    }
+
+    if (form) {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const fd = new FormData(form);
+
+        if (String(fd.get('website') || '').length > 0) return; // piège à robots
+
+        const values = {
+          name: String(fd.get('name') || ''),
+          org: String(fd.get('org') || ''),
+          email: String(fd.get('email') || ''),
+          phone: String(fd.get('phone') || ''),
+          pathway: String(fd.get('pathway') || ''),
+          message: String(fd.get('message') || ''),
+          blocker: notes.blocker,
+          tried: notes.tried,
+          consent: fd.get('consent') === 'on',
+        };
+
+        if (!validate(values)) return;
+
+        const pathwayName = values.pathway && data.pathways[values.pathway] ? data.pathways[values.pathway].name : '—';
+        const subject = data.subjectPrefix + ' — ' + (values.org || values.name) + ' (' + pathwayName + ')';
+        const bodyText =
+          values.message +
+          '\n\n—\n' +
+          values.name +
+          (values.org ? ' · ' + values.org : '') +
+          '\n' +
+          values.email +
+          (values.phone ? ' · ' + values.phone : '') +
+          '\n' +
+          data.form.pathway +
+          ' : ' +
+          pathwayName;
+
+        if (!data.endpoint) {
+          window.location.href =
+            'mailto:' +
+            data.email +
+            '?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(bodyText);
+          show('success', data.form.successTitle, template(data.form.mailtoNotice, {}));
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = data.form.sending;
+        }
+
+        try {
+          const response = await fetch(data.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ ...values, subject, pathwayName }),
+          });
+          if (!response.ok) throw new Error('bad status');
+          form.reset();
+          show(
+            'success',
+            data.form.successTitle,
+            template(data.form.successText, { time: data.responseTime, email: data.email }),
+          );
+        } catch (error) {
+          show('error', data.form.errorTitle, template(data.form.errorText, { email: data.email }));
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = data.form.submit;
+          }
+        }
+      });
+    }
+  }
+</script>

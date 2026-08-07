@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/pages/Home.astro';
+import Services from '../components/pages/Services.astro';
+import Pathway from '../components/pages/Pathway.astro';
+import Method from '../components/pages/Method.astro';
+import Pricing from '../components/pages/Pricing.astro';
+import About from '../components/pages/About.astro';
+import Contact from '../components/pages/Contact.astro';
+import Legal from '../components/pages/Legal.astro';
+
+import { LANGS, t } from '../i18n/utils';
+import { PAGE_KEYS, PATHWAY_KEYS, segments, type PageKey, type PathwayKey } from '../i18n/routes';
+import type { Lang } from '../site.config';
+
+export function getStaticPaths() {
+  const routes: {
+    params: { path: string };
+    props: { lang: Lang; pageKey: PageKey; pathway?: PathwayKey };
+  }[] = [];
+
+  for (const lang of LANGS) {
+    for (const pageKey of PAGE_KEYS) {
+      routes.push({ params: { path: segments(lang, pageKey) }, props: { lang, pageKey } });
+    }
+    for (const pathway of PATHWAY_KEYS) {
+      routes.push({
+        params: { path: segments(lang, 'services', pathway) },
+        props: { lang, pageKey: 'services', pathway },
+      });
+    }
+  }
+
+  return routes;
+}
+
+const { lang, pageKey, pathway } = Astro.props;
+const dict = t(lang);
+
+/** Titre et description : le parcours prend le pas sur la page générique. */
+const seo = pathway
+  ? {
+      title: `${dict.pathways[pathway].name} — ${dict.services.eyebrow}`,
+      description: dict.pathways[pathway].promise + ' ' + dict.pathways[pathway].for,
+    }
+  : dict.seo[pageKey];
+---
+
+<Base lang={lang} pageKey={pageKey} pathway={pathway} title={seo.title} description={seo.description}>
+  {pathway && <Pathway lang={lang} pathway={pathway} />}
+  {!pathway && pageKey === 'home' && <Home lang={lang} />}
+  {!pathway && pageKey === 'services' && <Services lang={lang} />}
+  {pageKey === 'method' && <Method lang={lang} />}
+  {pageKey === 'pricing' && <Pricing lang={lang} />}
+  {pageKey === 'about' && <About lang={lang} />}
+  {pageKey === 'contact' && <Contact lang={lang} />}
+  {pageKey === 'legal' && <Legal lang={lang} kind="legal" />}
+  {pageKey === 'privacy' && <Legal lang={lang} kind="privacy" />}
+</Base>

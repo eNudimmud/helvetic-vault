@@ -1,0 +1,121 @@
+---
+import Ledger from '../Ledger.astro';
+import { href, t } from '../../i18n/utils';
+import { CONTACT, type Lang } from '../../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const proofStates = ['prepared', 'observed', 'verified'] as const;
+---
+
+<section class="section section--flush">
+  <div class="wrap">
+    <span class="eyebrow">{dict.method.eyebrow}</span>
+    <h1 style="max-width:20ch">{dict.method.title}</h1>
+    <p class="lede" style="margin-top:1.25rem">{dict.method.lede}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ul class="grid grid--3">
+      {
+        proofStates.map((state) => (
+          <li class="card">
+            <span class="tag">{dict.proof[state].label}</span>
+            <h2 style="font-size:var(--step-1)">{dict.proof[state].short}</h2>
+            <p class="card__text">{dict.proof[state].text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap grid grid--2">
+    <div>
+      <span class="eyebrow">{dict.method.ledgerTitle}</span>
+      <h2>{dict.hero.ledgerTitle}</h2>
+      <p class="lede" style="margin-top:1rem">{dict.hero.ledgerCaption}</p>
+    </div>
+    <Ledger lang={lang} id="method" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.method.stepsTitle}</h2>
+    </div>
+    <ol class="steps">
+      {
+        dict.method.steps.map((step) => (
+          <li>
+            <div class="steps__head">
+              <div class="steps__title">{step.title}</div>
+              <div class="steps__duration">{step.duration}</div>
+            </div>
+            <div class="steps__body">
+              <p class="steps__text">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.method.guaranteeTitle}</h2>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.method.guarantees.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{dict.responsibilities.eyebrow}</span>
+      <h2>{dict.responsibilities.title}</h2>
+      <p class="lede">{dict.responsibilities.lede}</p>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.responsibilities.items.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap narrow">
+    <h2>{dict.cta.title}</h2>
+    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
+    <div class="btn-row">
+      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
+      <a class="btn btn--outline-light" href={`${href(lang, 'contact')}#questionnaire`}>{dict.cta.secondary}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+---
+import { fill, href, t } from '../../i18n/utils';
+import { CONTACT, FOUNDER, type Lang } from '../../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+---
+
+<section class="section section--flush">
+  <div class="wrap">
+    <span class="eyebrow">{dict.about.eyebrow}</span>
+    <h1 style="max-width:22ch">{dict.about.title}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid--2">
+    <div>
+      <h2 style="font-size:var(--step-2)">{dict.about.founderTitle}</h2>
+      <p class="card__meta" style="margin-top:0.5rem">{FOUNDER.fullName} · {FOUNDER.address}</p>
+    </div>
+    <div>
+      {dict.about.founderBody.map((paragraph) => <p>{fill(paragraph, { since: FOUNDER.organicSince, gardener: FOUNDER.gardenerSince })}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap grid grid--2">
+    <div>
+      <h2 style="font-size:var(--step-2)">{dict.about.agentTitle}</h2>
+    </div>
+    <div>
+      {dict.about.agentBody.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.about.governanceTitle}</h2>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.about.governance.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.about.ethicsTitle}</h2>
+    </div>
+    <ul class="ticks" style="max-width:var(--measure)">
+      {dict.about.ethics.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap narrow">
+    <h2>{dict.cta.title}</h2>
+    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
+    <div class="btn-row">
+      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
+      <a class="btn btn--outline-light" href={href(lang, 'method')}>{dict.nav.method}</a>
+    </div>
+  </div>
+</section>

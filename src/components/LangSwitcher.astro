@@ -1,0 +1,31 @@
+---
+import { alternates, t } from '../i18n/utils';
+import type { Lang } from '../site.config';
+import type { PageKey, PathwayKey } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  pageKey: PageKey;
+  pathway?: PathwayKey;
+}
+
+const { lang, pageKey, pathway } = Astro.props;
+const items = alternates(pageKey, pathway);
+const dict = t(lang);
+---
+
+<nav class="langs" aria-label={dict.nav.language}>
+  {
+    items.map((item) => (
+      <a
+        href={item.url}
+        hreflang={item.htmlLang}
+        lang={item.htmlLang}
+        aria-current={item.lang === lang ? 'true' : undefined}
+      >
+        <span class="visually-hidden">{item.label}</span>
+        <span aria-hidden="true">{item.lang}</span>
+      </a>
+    ))
+  }
+</nav>

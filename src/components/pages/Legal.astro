@@ -1,0 +1,41 @@
+---
+import { fill, t } from '../../i18n/utils';
+import { CONTACT, FOUNDER, type Lang } from '../../site.config';
+
+interface Props {
+  lang: Lang;
+  kind: 'legal' | 'privacy';
+}
+
+const { lang, kind } = Astro.props;
+const dict = t(lang);
+const doc = kind === 'privacy' ? dict.privacy : dict.legal;
+const updated = new Date().toISOString().slice(0, 10);
+
+const values = {
+  legalName: FOUNDER.legalName,
+  address: FOUNDER.address,
+  email: CONTACT.email,
+  ide: FOUNDER.ide || '—',
+  vat: FOUNDER.vat || '—',
+};
+---
+
+<section class="section section--flush">
+  <div class="wrap narrow">
+    <span class="eyebrow">{doc.updated} · {updated}</span>
+    <h1>{doc.title}</h1>
+    {kind === 'privacy' && <p class="lede" style="margin-top:1.25rem">{dict.privacy.lede}</p>}
+
+    <div class="prose" style="margin-top:2.5rem">
+      {
+        doc.sections.map((section) => (
+          <>
+            <h2>{section.h}</h2>
+            <p>{fill(section.p, values)}</p>
+          </>
+        ))
+      }
+    </div>
+  </div>
+</section>

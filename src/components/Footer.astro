@@ -1,0 +1,72 @@
+---
+import { href, t } from '../i18n/utils';
+import { SITE, CONTACT, FOUNDER, SOCIAL, type Lang } from '../site.config';
+import type { PageKey, PathwayKey } from '../i18n/routes';
+import LangSwitcher from './LangSwitcher.astro';
+
+interface Props {
+  lang: Lang;
+  pageKey: PageKey;
+  pathway?: PathwayKey;
+}
+
+const { lang, pageKey, pathway } = Astro.props;
+const dict = t(lang);
+const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
+const year = new Date().getFullYear();
+
+const socials = [
+  { label: 'X', url: SOCIAL.x },
+  { label: 'LinkedIn', url: SOCIAL.linkedin },
+  { label: 'GitHub', url: SOCIAL.github },
+].filter((item) => item.url);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">{SITE.name}</div>
+        <p class="footer__tagline">{dict.footer.tagline}</p>
+      </div>
+
+      <div>
+        <div class="footer__title">{dict.footer.nav}</div>
+        <ul class="footer__list">
+          <li><a href={href(lang, 'services')}>{dict.nav.services}</a></li>
+          <li><a href={href(lang, 'method')}>{dict.nav.method}</a></li>
+          <li><a href={href(lang, 'pricing')}>{dict.nav.pricing}</a></li>
+          <li><a href={href(lang, 'about')}>{dict.nav.about}</a></li>
+          <li><a href={href(lang, 'contact')}>{dict.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__title">{dict.footer.contactNav}</div>
+        <ul class="footer__list">
+          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          {CONTACT.phone && <li><a href={phoneHref}>{CONTACT.phone}</a></li>}
+          <li>{FOUNDER.address}</li>
+          {socials.map((item) => (
+            <li><a href={item.url} rel="me noopener">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__title">{dict.footer.legalNav}</div>
+        <ul class="footer__list">
+          <li><a href={href(lang, 'legal')}>{dict.legal.title}</a></li>
+          <li><a href={href(lang, 'privacy')}>{dict.privacy.title}</a></li>
+        </ul>
+        <div class="footer__title" style="margin-top:1.5rem">{dict.footer.languageNav}</div>
+        <LangSwitcher lang={lang} pageKey={pageKey} pathway={pathway} />
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {year} {SITE.name} — {dict.footer.rights}</span>
+      <span>{dict.footer.builtWith}</span>
+    </div>
+  </div>
+</footer>

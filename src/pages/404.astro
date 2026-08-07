@@ -1,0 +1,43 @@
+---
+/**
+ * Polices auto-hébergées : aucune requête tierce, rien à déclarer côté RGPD.
+ * Si `npm install` échoue sur un de ces paquets, supprime SA ligne :
+ * la pile CSS retombe sur Inter puis sur les polices système, sans casse.
+ */
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { DICTS, href, LANGS } from '../i18n/utils';
+import { SITE } from '../site.config';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 — {SITE.name}</title>
+  </head>
+  <body>
+    <main id="main" class="section" style="min-height:70vh">
+      <div class="wrap narrow">
+        <span class="eyebrow">404</span>
+        {
+          LANGS.map((lang) => (
+            <div style="margin-bottom:2.5rem">
+              <h2 lang={DICTS[lang].htmlLang}>{DICTS[lang].notFound.title}</h2>
+              <p style="margin-top:0.75rem" lang={DICTS[lang].htmlLang}>
+                {DICTS[lang].notFound.text}
+              </p>
+              <a class="link" href={href(lang, 'home')}>
+                {DICTS[lang].notFound.cta}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </main>
+  </body>
+</html>

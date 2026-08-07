@@ -1,0 +1,35 @@
+---
+/**
+ * Raccourci /fr/diagnostic → /fr/contact/#questionnaire
+ * Sert d'URL courte à écrire sur une carte de visite, dans un e-mail
+ * de prospection ou au bas d'un compte rendu. Aucun contenu propre :
+ * un seul entonnoir, celui du questionnaire de qualification.
+ */
+import { LANGS, href, t } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+const target = `${href(lang, 'contact')}#questionnaire`;
+---
+
+<!doctype html>
+<html lang={dict.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+    <title>{dict.contact.title}</title>
+  </head>
+  <body style="font-family:system-ui;padding:3rem;background:#f6f7f3;color:#141813">
+    <p><a href={target}>{dict.contact.title} →</a></p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>
