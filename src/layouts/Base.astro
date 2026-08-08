@@ -27,7 +27,9 @@ const dict = t(lang);
 const langAlternates = alternates(pageKey, pathway);
 const canonical = absolute(href(lang, pageKey, pathway));
 // BASE_URL se termine toujours par « / » : simple concaténation, aucun regex.
-const faviconHref = import.meta.env.BASE_URL + 'favicon.svg';
+const asset = (file: string) => import.meta.env.BASE_URL + file;
+const faviconHref = asset('favicon.svg');
+const ogImage = absolute(asset('og.png'));
 const fullTitle = pageKey === 'home' ? `${SITE.name} — ${title}` : `${title} — ${SITE.name}`;
 
 const jsonLd = {
@@ -76,10 +78,17 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={dict.htmlLang.replace('-', '_')} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
     <meta name="theme-color" content="#23402b" />
     <link rel="icon" href={faviconHref} type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon-32x32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
   </head>
