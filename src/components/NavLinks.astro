@@ -1,0 +1,25 @@
+---
+/** Les mêmes liens de navigation, rendus dans la barre et dans le panneau mobile. */
+import { href, t } from '../i18n/utils';
+import type { Lang } from '../site.config';
+import type { PageKey } from '../i18n/routes';
+
+/** Pages du menu : celles dont `dict.nav` porte le libellé. */
+const keys = ['services', 'method', 'pricing', 'about', 'contact'] as const;
+
+interface Props {
+  lang: Lang;
+  current: PageKey;
+}
+
+const { lang, current } = Astro.props;
+const dict = t(lang);
+---
+
+{
+  keys.map((key) => (
+    <a href={href(lang, key)} aria-current={key === current ? 'page' : undefined}>
+      {dict.nav[key]}
+    </a>
+  ))
+}

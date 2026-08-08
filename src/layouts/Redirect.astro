@@ -1,0 +1,32 @@
+---
+/**
+ * Page de redirection sans contenu propre : balise meta refresh (compatible
+ * hébergement 100 % statique), doublée d'un script et d'un lien visible si le
+ * navigateur bloque le refresh.
+ */
+interface Props {
+  htmlLang: string;
+  title: string;
+  target: string;
+}
+
+const { htmlLang, title, target } = Astro.props;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+  </head>
+  <body style="font-family:system-ui;padding:3rem;background:#f6f7f3;color:#141813">
+    <p><a href={target}>{title} →</a></p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

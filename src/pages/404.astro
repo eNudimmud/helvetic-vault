@@ -1,13 +1,5 @@
 ---
-/**
- * Polices auto-hébergées : aucune requête tierce, rien à déclarer côté RGPD.
- * Si `npm install` échoue sur un de ces paquets, supprime SA ligne :
- * la pile CSS retombe sur Inter puis sur les polices système, sans casse.
- */
-import '@fontsource-variable/instrument-sans';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
-import '../styles/global.css';
+import '../styles/app';
 import { DICTS, href, LANGS } from '../i18n/utils';
 import { SITE } from '../site.config';
 ---

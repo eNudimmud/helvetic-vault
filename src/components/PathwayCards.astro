@@ -1,0 +1,33 @@
+---
+/** Vignettes cliquables des parcours, telles qu'elles apparaissent sur
+ *  l'accueil et au bas d'une page parcours. */
+import { href, t } from '../i18n/utils';
+import type { Lang } from '../site.config';
+import { PATHWAY_KEYS, type PathwayKey } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+  columns?: 2 | 3;
+  /** Parcours à ne pas répéter : celui de la page courante. */
+  exclude?: PathwayKey;
+}
+
+const { lang, columns = 2, exclude } = Astro.props;
+const dict = t(lang);
+const keys = PATHWAY_KEYS.filter((key) => key !== exclude);
+---
+
+<ul class={`grid grid--${columns}`}>
+  {
+    keys.map((key) => (
+      <li>
+        <a class="card card--link" href={href(lang, 'services', key)} style="height:100%">
+          <span class="card__meta">{dict.pathways[key].for}</span>
+          <h3>{dict.pathways[key].name}</h3>
+          <p class="card__text">{dict.pathways[key].promise}</p>
+          <span class="card__cta">{dict.services.cta} →</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,29 +1,8 @@
 ---
-/**
- * La racine ne contient pas de contenu : elle renvoie vers /fr/.
- * Redirection par balise meta (compatible hébergement 100 % statique),
- * doublée d'un lien visible si le navigateur bloque le refresh.
- */
+/** La racine ne contient pas de contenu : elle renvoie vers /fr/. */
+import Redirect from '../layouts/Redirect.astro';
 import { SITE } from '../site.config';
 import { href } from '../i18n/utils';
-
-const target = href(SITE.defaultLang, 'home');
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={target} />
-    <meta name="robots" content="noindex" />
-    <title>Helvetic Vault</title>
-  </head>
-  <body style="font-family:system-ui;padding:3rem;background:#f1f2ee;color:#161a13">
-    <p><a href={target}>Helvetic Vault →</a></p>
-    <script is:inline define:vars={{ target }}>
-      window.location.replace(target);
-    </script>
-  </body>
-</html>
+<Redirect htmlLang="fr" title={SITE.name} target={href(SITE.defaultLang, 'home')} />

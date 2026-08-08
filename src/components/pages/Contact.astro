@@ -1,5 +1,5 @@
 ---
-import { href, t } from '../../i18n/utils';
+import { href, t, telHref } from '../../i18n/utils';
 import { CONTACT, FORM, type Lang } from '../../site.config';
 import { PATHWAY_KEYS } from '../../i18n/routes';
 
@@ -9,7 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
+const phoneHref = telHref(CONTACT.phone);
 
 /** Tout ce dont le script client a besoin, sérialisé une seule fois. */
 const payload = {
@@ -195,6 +195,8 @@ const payload = {
 <script type="application/json" id="qualifier-data" is:inline set:html={JSON.stringify(payload)}></script>
 
 <script>
+  import { fill } from '../../i18n/interpolate';
+
   const raw = document.getElementById('qualifier-data');
   if (raw && raw.textContent) {
     const data = JSON.parse(raw.textContent);
@@ -522,10 +524,6 @@ const payload = {
       status.appendChild(p);
     }
 
-    function template(text, values) {
-      return text.replace(/\{(\w+)\}/g, (whole, key) => (key in values ? values[key] : whole));
-    }
-
     if (form) {
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -570,7 +568,7 @@ const payload = {
             encodeURIComponent(subject) +
             '&body=' +
             encodeURIComponent(bodyText);
-          show('success', data.form.successTitle, template(data.form.mailtoNotice, {}));
+          show('success', data.form.successTitle, fill(data.form.mailtoNotice, {}));
           return;
         }
 
@@ -590,10 +588,10 @@ const payload = {
           show(
             'success',
             data.form.successTitle,
-            template(data.form.successText, { time: data.responseTime, email: data.email }),
+            fill(data.form.successText, { time: data.responseTime, email: data.email }),
           );
         } catch (error) {
-          show('error', data.form.errorTitle, template(data.form.errorText, { email: data.email }));
+          show('error', data.form.errorTitle, fill(data.form.errorText, { email: data.email }));
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;

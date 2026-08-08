@@ -1,9 +1,12 @@
 ---
 import Faq from '../Faq.astro';
 import Ledger from '../Ledger.astro';
-import { href, t } from '../../i18n/utils';
-import { CONTACT, type Lang } from '../../site.config';
-import { PATHWAY_KEYS, type PathwayKey } from '../../i18n/routes';
+import CtaBand from '../CtaBand.astro';
+import PathwayCards from '../PathwayCards.astro';
+import SectionHead from '../SectionHead.astro';
+import { bookingHref, href, questionnaireHref, t } from '../../i18n/utils';
+import type { Lang } from '../../site.config';
+import type { PathwayKey } from '../../i18n/routes';
 
 interface Props {
   lang: Lang;
@@ -13,8 +16,6 @@ interface Props {
 const { lang, pathway } = Astro.props;
 const dict = t(lang);
 const data = dict.pathways[pathway];
-const others = PATHWAY_KEYS.filter((key) => key !== pathway);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 ---
 
 <section class="section section--flush">
@@ -27,8 +28,8 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
     <p class="lede" style="margin-top:1.25rem">{data.lede}</p>
     <p class="card__meta" style="margin-top:1rem">{data.for}</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href={bookHref}>{dict.nav.cta}</a>
-      <a class="btn btn--ghost" href={`${href(lang, 'contact')}#questionnaire`}>{dict.services.allCta}</a>
+      <a class="btn btn--primary" href={bookingHref(lang)}>{dict.nav.cta}</a>
+      <a class="btn btn--ghost" href={questionnaireHref(lang)}>{dict.services.allCta}</a>
     </div>
   </div>
 </section>
@@ -52,10 +53,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">{dict.faq.eyebrow}</span>
-      <h2>{dict.faq.title}</h2>
-    </div>
+    <SectionHead eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
     <Faq items={data.fears} />
   </div>
 </section>
@@ -76,34 +74,9 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">{dict.services.eyebrow}</span>
-      <h2>{dict.services.title}</h2>
-    </div>
-    <ul class="grid grid--3">
-      {
-        others.map((key) => (
-          <li>
-            <a class="card card--link" href={href(lang, 'services', key)} style="height:100%">
-              <span class="card__meta">{dict.pathways[key].for}</span>
-              <h3>{dict.pathways[key].name}</h3>
-              <p class="card__text">{dict.pathways[key].promise}</p>
-              <span class="card__cta">{dict.services.cta} →</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <SectionHead eyebrow={dict.services.eyebrow} title={dict.services.title} />
+    <PathwayCards lang={lang} columns={3} exclude={pathway} />
   </div>
 </section>
 
-<section class="section section--dark">
-  <div class="wrap narrow">
-    <h2>{dict.cta.title}</h2>
-    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
-    <div class="btn-row">
-      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
-      <a class="btn btn--outline-light" href={href(lang, 'pricing')}>{dict.nav.pricing}</a>
-    </div>
-  </div>
-</section>
+<CtaBand lang={lang} secondaryPage="pricing" />

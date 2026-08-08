@@ -1,6 +1,9 @@
 ---
+import CardGrid from '../CardGrid.astro';
+import CtaBand from '../CtaBand.astro';
+import SectionHead from '../SectionHead.astro';
 import { fill, href, t } from '../../i18n/utils';
-import { CONTACT, FOUNDER, type Lang } from '../../site.config';
+import { FOUNDER, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -8,7 +11,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 ---
 
 <section class="section section--flush">
@@ -46,40 +48,18 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.about.governanceTitle}</h2>
-    </div>
-    <ul class="grid grid--2">
-      {
-        dict.about.governance.map((item) => (
-          <li class="card">
-            <h3>{item.title}</h3>
-            <p class="card__text">{item.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <SectionHead title={dict.about.governanceTitle} />
+    <CardGrid items={dict.about.governance} />
   </div>
 </section>
 
 <section class="section section--tinted">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.about.ethicsTitle}</h2>
-    </div>
+    <SectionHead title={dict.about.ethicsTitle} />
     <ul class="ticks" style="max-width:var(--measure)">
       {dict.about.ethics.map((item) => <li>{item}</li>)}
     </ul>
   </div>
 </section>
 
-<section class="section section--dark">
-  <div class="wrap narrow">
-    <h2>{dict.cta.title}</h2>
-    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
-    <div class="btn-row">
-      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
-      <a class="btn btn--outline-light" href={href(lang, 'method')}>{dict.nav.method}</a>
-    </div>
-  </div>
-</section>
+<CtaBand lang={lang} secondaryPage="method" />

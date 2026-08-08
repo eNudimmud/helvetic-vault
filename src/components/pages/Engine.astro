@@ -1,7 +1,9 @@
 ---
 import Ledger from '../Ledger.astro';
+import CtaBand from '../CtaBand.astro';
+import SectionHead from '../SectionHead.astro';
 import { fill, href, t } from '../../i18n/utils';
-import { CONTACT, ENGINE, type Lang } from '../../site.config';
+import { ENGINE, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -9,7 +11,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 ---
 
 <section class="section section--flush">
@@ -27,9 +28,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.engine.guaranteesTitle}</h2>
-    </div>
+    <SectionHead title={dict.engine.guaranteesTitle} />
     <ul class="grid grid--2">
       {
         dict.engine.guarantees.map((item) => (
@@ -60,10 +59,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.engine.stackTitle}</h2>
-      <p class="lede">{dict.engine.stackLede}</p>
-    </div>
+    <SectionHead title={dict.engine.stackTitle} lede={dict.engine.stackLede} />
     <ul class="grid grid--3">
       {
         dict.engine.stack.map((item) => (
@@ -80,10 +76,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
 <section class="section section--tinted">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.engine.deployTitle}</h2>
-      <p class="lede">{dict.engine.deployLede}</p>
-    </div>
+    <SectionHead title={dict.engine.deployTitle} lede={dict.engine.deployLede} />
     <ul class="grid grid--2">
       {
         dict.engine.deploy.map((item) => (
@@ -109,10 +102,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
 <section class="section section--tinted">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.engine.limitsTitle}</h2>
-      <p class="lede">{dict.engine.limitsLede}</p>
-    </div>
+    <SectionHead title={dict.engine.limitsTitle} lede={dict.engine.limitsLede} />
     <ul class="ticks" style="max-width:var(--measure)">
       {dict.engine.limits.map((item) => <li>{item}</li>)}
     </ul>
@@ -122,13 +112,4 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
   </div>
 </section>
 
-<section class="section section--dark">
-  <div class="wrap narrow">
-    <h2>{dict.cta.title}</h2>
-    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
-    <div class="btn-row">
-      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
-      <a class="btn btn--outline-light" href={href(lang, 'pricing')}>{dict.nav.pricing}</a>
-    </div>
-  </div>
-</section>
+<CtaBand lang={lang} secondaryPage="pricing" />

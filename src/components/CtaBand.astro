@@ -1,0 +1,29 @@
+---
+/** Bandeau d'appel à l'action fermant chaque page : prise de rendez-vous,
+ *  puis un lien secondaire vers le questionnaire ou une page voisine. */
+import { bookingHref, href, questionnaireHref, t } from '../i18n/utils';
+import type { Lang } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  /** Sans valeur, le lien secondaire mène au questionnaire. */
+  secondaryPage?: 'method' | 'pricing';
+}
+
+const { lang, secondaryPage } = Astro.props;
+const dict = t(lang);
+const secondary = secondaryPage
+  ? { url: href(lang, secondaryPage), label: dict.nav[secondaryPage] }
+  : { url: questionnaireHref(lang), label: dict.cta.secondary };
+---
+
+<section class="section section--dark">
+  <div class="wrap narrow">
+    <h2>{dict.cta.title}</h2>
+    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
+    <div class="btn-row">
+      <a class="btn btn--light" href={bookingHref(lang)}>{dict.cta.primary}</a>
+      <a class="btn btn--outline-light" href={secondary.url}>{secondary.label}</a>
+    </div>
+  </div>
+</section>

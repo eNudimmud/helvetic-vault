@@ -1,0 +1,27 @@
+---
+/** Les trois états du journal en cartes : préparé, observé, vérifié. */
+import { PROOF_STATES, t } from '../i18n/utils';
+import type { Lang } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  /** `h2` quand les cartes portent le contenu principal de la section. */
+  level?: 'h2' | 'h3';
+}
+
+const { lang, level = 'h3' } = Astro.props;
+const dict = t(lang);
+const Heading = level;
+---
+
+<ul class="grid grid--3">
+  {
+    PROOF_STATES.map((state) => (
+      <li class="card">
+        <span class="tag">{dict.proof[state].label}</span>
+        <Heading style={level === 'h2' ? 'font-size:var(--step-1)' : undefined}>{dict.proof[state].short}</Heading>
+        <p class="card__text">{dict.proof[state].text}</p>
+      </li>
+    ))
+  }
+</ul>

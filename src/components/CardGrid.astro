@@ -1,0 +1,20 @@
+---
+/** Grille de cartes titre + texte, le motif le plus fréquent du site. */
+interface Props {
+  items: { title: string; text: string }[];
+  columns?: 2 | 3;
+}
+
+const { items, columns = 2 } = Astro.props;
+---
+
+<ul class={`grid grid--${columns}`}>
+  {
+    items.map((item) => (
+      <li class="card">
+        <h3>{item.title}</h3>
+        <p class="card__text">{item.text}</p>
+      </li>
+    ))
+  }
+</ul>

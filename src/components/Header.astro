@@ -1,8 +1,9 @@
 ---
-import { href, t } from '../i18n/utils';
-import { SITE, CONTACT, type Lang } from '../site.config';
+import { bookingHref, href, t } from '../i18n/utils';
+import { SITE, type Lang } from '../site.config';
 import type { PageKey, PathwayKey } from '../i18n/routes';
 import LangSwitcher from './LangSwitcher.astro';
+import NavLinks from './NavLinks.astro';
 
 interface Props {
   lang: Lang;
@@ -13,15 +14,7 @@ interface Props {
 const { lang, pageKey, pathway } = Astro.props;
 const dict = t(lang);
 
-const links: { key: PageKey; label: string }[] = [
-  { key: 'services', label: dict.nav.services },
-  { key: 'method', label: dict.nav.method },
-  { key: 'pricing', label: dict.nav.pricing },
-  { key: 'about', label: dict.nav.about },
-  { key: 'contact', label: dict.nav.contact },
-];
-
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = bookingHref(lang);
 ---
 
 <header class="site-header">
@@ -36,13 +29,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
     </a>
 
     <nav class="nav" aria-label={dict.nav.menu}>
-      {
-        links.map((link) => (
-          <a href={href(lang, link.key)} aria-current={link.key === pageKey ? 'page' : undefined}>
-            {link.label}
-          </a>
-        ))
-      }
+      <NavLinks lang={lang} current={pageKey} />
     </nav>
 
     <div class="header-actions">
@@ -56,13 +43,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
 
   <div class="wrap">
     <div class="mobile-nav" id="mobile-nav" data-open="false">
-      {
-        links.map((link) => (
-          <a href={href(lang, link.key)} aria-current={link.key === pageKey ? 'page' : undefined}>
-            {link.label}
-          </a>
-        ))
-      }
+      <NavLinks lang={lang} current={pageKey} />
       <a class="btn btn--primary" href={bookHref}>{dict.nav.cta}</a>
     </div>
   </div>
