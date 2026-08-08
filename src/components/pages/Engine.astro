@@ -1,0 +1,134 @@
+---
+import Ledger from '../Ledger.astro';
+import { fill, href, t } from '../../i18n/utils';
+import { CONTACT, ENGINE, type Lang } from '../../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+---
+
+<section class="section section--flush">
+  <div class="wrap">
+    <span class="eyebrow">{dict.engine.eyebrow}</span>
+    <h1 style="max-width:18ch">{dict.engine.title}</h1>
+    <p class="lede" style="margin-top:1.25rem">{dict.engine.lede}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={ENGINE.repo} rel="noopener">{dict.engine.repoCta}</a>
+      <a class="btn btn--ghost" href={href(lang, 'method')}>{dict.nav.method}</a>
+    </div>
+    <p class="hero__note">{fill(dict.engine.repoNote, { license: ENGINE.license })}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.guaranteesTitle}</h2>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.engine.guarantees.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__meta" style="line-height:1.5">{item.code}</p>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap grid grid--2" style="align-items:start">
+    <div>
+      <span class="eyebrow">{dict.method.ledgerTitle}</span>
+      <h2>{dict.hero.ledgerTitle}</h2>
+      <p class="lede" style="margin-top:1rem">{dict.hero.ledgerCaption}</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href={ENGINE.repo} rel="noopener">{dict.engine.repoCta}</a>
+      </div>
+    </div>
+    <Ledger lang={lang} id="engine" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.stackTitle}</h2>
+      <p class="lede">{dict.engine.stackLede}</p>
+    </div>
+    <ul class="grid grid--3">
+      {
+        dict.engine.stack.map((item) => (
+          <li class="card">
+            <span class="card__meta">{item.role}</span>
+            <h3>{item.name}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.deployTitle}</h2>
+      <p class="lede">{dict.engine.deployLede}</p>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.engine.deploy.map((item) => (
+          <li class="card">
+            <h3>{item.name}</h3>
+            <span class="tag">{item.flow}</span>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <h2 style="font-size:var(--step-2)">{dict.engine.ownTitle}</h2>
+    <ul class="ticks" style="margin-top:1.5rem">
+      {dict.engine.own.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.limitsTitle}</h2>
+      <p class="lede">{dict.engine.limitsLede}</p>
+    </div>
+    <ul class="ticks" style="max-width:var(--measure)">
+      {dict.engine.limits.map((item) => <li>{item}</li>)}
+    </ul>
+    <div class="notice" style="margin-top:2rem;max-width:56ch">
+      <p>{dict.engine.why}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap narrow">
+    <h2>{dict.cta.title}</h2>
+    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
+    <div class="btn-row">
+      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
+      <a class="btn btn--outline-light" href={href(lang, 'pricing')}>{dict.nav.pricing}</a>
+    </div>
+  </div>
+</section>
