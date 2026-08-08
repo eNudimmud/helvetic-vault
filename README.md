@@ -107,10 +107,10 @@ Ajouter une page : une clé dans `ROUTES` (routes.ts), le contenu dans les trois
 Un script vérifie que les trois dictionnaires ont exactement la même structure — utile après chaque ajout de texte :
 
 ```bash
-node --experimental-strip-types scripts/check-i18n.ts
+npm run check:i18n        # Node 22+ (le script lit les .ts directement)
 ```
 
-Il échoue si une clé manque ou est en trop dans `de.ts` ou `en.ts`, et signale les chaînes vides.
+Il échoue si une clé manque ou est en trop dans `de.ts` ou `en.ts`, et signale les chaînes vides. Le workflow de déploiement le lance avant le build : une traduction désalignée bloque la mise en ligne au lieu de passer inaperçue.
 
 ---
 
