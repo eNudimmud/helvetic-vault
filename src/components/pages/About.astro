@@ -37,6 +37,9 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
     </div>
     <div>
       {dict.about.agentBody.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="btn-row" style="margin-top:1.5rem">
+        <a class="btn btn--ghost" href={href(lang, 'engine')}>{dict.nav.engine}</a>
+      </div>
     </div>
   </div>
 </section>

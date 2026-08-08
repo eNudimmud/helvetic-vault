@@ -842,21 +842,36 @@ a {
 .steps li {
   counter-increment: step;
   display: grid;
-  overflow-wrap: break-word;
   grid-template-columns: 2.9rem 1fr;
+  grid-template-areas:
+    'num head'
+    'gap body';
   gap: 0 1.1rem;
   padding: 1.4rem 0;
   border-bottom: 1px solid var(--hairline);
   align-items: start;
+  overflow-wrap: break-word;
 }
 
 .steps li::before {
+  grid-area: num;
   content: counter(step, decimal-leading-zero);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--forest);
   padding-top: 0.35rem;
   letter-spacing: 0.06em;
+}
+
+.steps__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.steps__body {
+  grid-area: body;
+  min-width: 0;
+  margin-top: 0.6rem;
 }
 
 .steps__title {
@@ -879,30 +894,15 @@ a {
   font-size: 0.89rem;
   line-height: 1.55;
   margin: 0;
+  max-width: none;
 }
 
-/* Mobile : numero en colonne 1, titre ET texte en colonne 2. */
-.steps__head,
-.steps__body {
-  grid-column: 2;
-  min-width: 0;
-}
-
-.steps__body {
-  margin-top: 0.6rem;
-}
-
-/* A partir de 48rem : trois colonnes, texte a droite du titre. */
 @media (min-width: 48rem) {
   .steps li {
     grid-template-columns: 2.9rem 15rem 1fr;
-  }
-  .steps__head {
-    grid-column: 2;
+    grid-template-areas: 'num head body';
   }
   .steps__body {
-    grid-column: 3;
-    grid-row: 1;
     margin-top: 0;
   }
 }
@@ -1533,6 +1533,8 @@ a {
 .tag {
   display: inline-flex;
   align-items: center;
+  line-height: 1.45;
+  text-align: left;
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.12em;

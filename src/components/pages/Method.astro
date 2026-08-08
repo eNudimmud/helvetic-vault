@@ -71,6 +71,17 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
   </div>
 </section>
 
+<section class="section">
+  <div class="wrap narrow">
+    <span class="eyebrow">{dict.engine.eyebrow}</span>
+    <h2>{dict.engine.title}</h2>
+    <p class="lede" style="margin-top:1rem">{dict.engine.lede}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={href(lang, 'engine')}>{dict.nav.engine}</a>
+    </div>
+  </div>
+</section>
+
 <section class="section section--tinted">
   <div class="wrap">
     <div class="section-head">

@@ -7,6 +7,7 @@ const en: Dict = {
 
   nav: {
     services: 'Services',
+    engine: 'The engine',
     method: 'Method',
     pricing: 'Pricing',
     about: 'About',
@@ -205,6 +206,85 @@ const en: Dict = {
     ],
     cta: 'Book 45 minutes',
     note: 'No obligation to continue. If your project does not hold up, I say so there and then, free of charge.',
+  },
+
+  engine: {
+    eyebrow: 'The engine',
+    title: 'The method is not a sales argument. It is code you can read.',
+    lede: 'The four guarantees behind my method are not commercial promises: they are written into an execution engine whose code is public. You can download it, read it, and have your own IT people audit it.',
+    repoCta: 'View the code',
+    repoNote: '{license} licence · no account needed to read it',
+    guaranteesTitle: 'The four guarantees, in the code',
+    guarantees: [
+      {
+        title: 'Nothing goes out without a signature',
+        code: 'proposal → scope → internal work → signature → send',
+        text: 'The engine separates what is prepared from what goes out. An automation cannot produce an outbound action until a named human has signed. This is not an instruction someone can forget: it is the order of operations.',
+      },
+      {
+        title: 'Your contract outranks the tool',
+        code: 'effective scope = your scope ∩ the component\'s scope',
+        text: 'Every component declares what it needs. The engine crosses that declaration with the scope you signed and keeps only the intersection. A component can never grant itself more rights than your contract.',
+      },
+      {
+        title: 'Nothing leaves your folder',
+        code: 'a single gateway for every read and every write',
+        text: 'Directory traversal, absolute paths and symbolic links are refused. The log and the stop button are out of reach of the automations themselves.',
+      },
+      {
+        title: 'The log is chained',
+        code: 'every line carries the fingerprint of the previous one',
+        text: 'Deleting or altering a line breaks the chain, and verification reports it immediately. Failures appear alongside successes: a log with no failures is a doctored log.',
+      },
+    ],
+    ownTitle: 'What you own',
+    own: [
+      'Your instance configuration: scope, data sources, settings',
+      'The complete log of everything prepared, executed and approved',
+      'The code of the engine and the components, under a free licence',
+      'No proprietary format, no resale licence, no dependency on me',
+    ],
+    stackTitle: 'What runs, and where',
+    stackLede: 'Three components, named. None of them is a service I resell to you: two are open source, the third is free software you install on your own machine.',
+    stack: [
+      {
+        name: 'E-NKI-Engine',
+        role: 'the engine',
+        text: 'The code I wrote: scope, signature, chained log. MIT licence, public repository, handed over with the mandate.',
+      },
+      {
+        name: 'Hermes — Nous Research',
+        role: 'the language models',
+        text: 'Open-weights models. I build on them without being tied to anyone: the engine depends on no particular provider, and the model can be swapped without rewriting your automations.',
+      },
+      {
+        name: 'Obsidian',
+        role: "your instance's memory",
+        text: "Your notes and the agent's conclusions are text files on your disk, readable with any editor. Free for professional use. The day you stop everything, you keep the files.",
+      },
+    ],
+    deployTitle: 'Two modes, and what leaves in each',
+    deployLede: 'The difference is not technical, it is legal. Better to settle it before signing.',
+    deploy: [
+      {
+        name: 'Fully local',
+        flow: 'Nothing leaves your machine',
+        text: 'The model runs on your hardware. No text is transmitted to anyone. It is slower and the model is smaller — but it is the only mode in which "your data does not leave" is literally true. It is the default as soon as client or patient data is involved.',
+      },
+      {
+        name: 'Remote model',
+        flow: 'The text submitted to the model leaves · your files stay with you',
+        text: 'The model runs at a provider. Your memory and your documents stay on your disk, but whatever is submitted to the model for processing is transmitted. That requires a processing agreement and appears in your register. I will never describe this mode as "local".',
+      },
+    ],
+    limitsTitle: 'What it does not do yet',
+    limitsLede: 'A provider with nothing but strengths is not credible. Here is the real state of things, today.',
+    limits: [
+      'The components read files, not yet your business software. Each real connection is built during scoping, one at a time.',
+      'The signature carries a person\'s name, not yet a personal cryptographic key. The log is verifiable; the signer\'s identity rests on your organisation.',
+      'This is not self-service software. It is installed and operated under a mandate, with a written scope.',
+    ],
+    why: 'Why make all this public? Because a guarantee you cannot verify is not a guarantee. If you are hesitating between two providers, ask to see the other one\'s code.',
   },
 
   services: {
@@ -851,6 +931,11 @@ const en: Dict = {
       title: 'Our method — prepared, observed, verified',
       description:
         'Our trust standard: you see what the agent proposed, what it did, and who approved it. Complete logs, immediate stop, reversibility.',
+    },
+    engine: {
+      title: 'The engine — the method as public code',
+      description:
+        'The guarantees behind the method are implemented in an execution engine with public code: nothing goes out without a human signature, crossed scope, chained log.',
     },
     pricing: {
       title: 'Pricing — free assessment, transparent fixed prices',

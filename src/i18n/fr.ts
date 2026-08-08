@@ -5,6 +5,7 @@ const fr = {
 
   nav: {
     services: 'Accompagnements',
+    engine: 'Le moteur',
     method: 'Méthode',
     pricing: 'Tarifs',
     about: 'À propos',
@@ -203,6 +204,85 @@ const fr = {
     ],
     cta: 'Réserver 45 minutes',
     note: "Aucune obligation de suite. Si votre projet ne tient pas debout, je vous le dis là, gratuitement.",
+  },
+
+  engine: {
+    eyebrow: 'Le moteur',
+    title: "La méthode n'est pas un argument. C'est du code que vous pouvez lire.",
+    lede: "Les quatre garanties de ma méthode ne sont pas des promesses commerciales : elles sont écrites dans un moteur d'exécution dont le code est public. Vous pouvez le télécharger, le lire, le faire auditer par votre informaticien.",
+    repoCta: 'Voir le code',
+    repoNote: 'Licence {license} · aucune inscription nécessaire pour consulter',
+    guaranteesTitle: 'Les quatre garanties, dans le code',
+    guarantees: [
+      {
+        title: 'Rien ne part sans signature',
+        code: 'proposition → périmètre → travail interne → signature → envoi',
+        text: "Le moteur sépare ce qui se prépare de ce qui sort. Une automatisation ne peut pas produire d'envoi tant qu'un humain nommé n'a pas signé. Ce n'est pas une consigne qu'on peut oublier : c'est l'ordre des opérations.",
+      },
+      {
+        title: 'Votre contrat prime sur l\'outil',
+        code: 'périmètre effectif = votre périmètre ∩ celui de la brique',
+        text: "Chaque brique déclare ce dont elle a besoin. Le moteur croise cette déclaration avec le périmètre que vous avez signé et ne retient que l'intersection. Une brique ne peut jamais s'accorder plus de droits que votre contrat.",
+      },
+      {
+        title: 'Rien ne sort de votre dossier',
+        code: 'un seul point de passage pour toute lecture et toute écriture',
+        text: "Les remontées de répertoire, les chemins absolus et les liens symboliques sont refusés. Le journal et le bouton d'arrêt sont hors de portée des automatisations elles-mêmes.",
+      },
+      {
+        title: 'Le journal est chaîné',
+        code: "chaque ligne porte l'empreinte de la précédente",
+        text: "Supprimer ou modifier une ligne rompt la chaîne, et la vérification le signale immédiatement. Les échecs y figurent au même titre que les succès : un journal sans échec est un journal truqué.",
+      },
+    ],
+    ownTitle: 'Ce que vous possédez',
+    own: [
+      'La configuration de votre instance : périmètre, sources de données, réglages',
+      'Le journal complet de tout ce qui a été préparé, exécuté et validé',
+      'Le code du moteur et des briques, sous licence libre',
+      'Aucun format propriétaire, aucune licence de revente, aucune dépendance à moi',
+    ],
+    stackTitle: 'Ce qui tourne, et où',
+    stackLede: "Trois briques, nommées. Aucune n'est un service que je vous revends : deux sont sous licence libre, la troisième est un logiciel gratuit que vous installez chez vous.",
+    stack: [
+      {
+        name: 'E-NKI-Engine',
+        role: 'le moteur',
+        text: "Le code que j'ai écrit : périmètre, signature, journal chaîné. Licence MIT, dépôt public, remis avec le mandat.",
+      },
+      {
+        name: 'Hermes — Nous Research',
+        role: 'les modèles de langage',
+        text: "Des modèles à poids ouverts. Je m'appuie dessus sans être lié à personne : le moteur ne dépend d'aucun fournisseur en particulier, et le modèle se remplace sans réécrire vos automatisations.",
+      },
+      {
+        name: 'Obsidian',
+        role: 'la mémoire de votre instance',
+        text: "Vos notes et les conclusions de l'agent sont des fichiers texte sur votre disque, lisibles avec n'importe quel éditeur. Gratuit pour un usage professionnel. Le jour où vous arrêtez tout, vous gardez les fichiers.",
+      },
+    ],
+    deployTitle: 'Deux modes, et ce qui sort dans chacun',
+    deployLede: "La différence n'est pas technique, elle est juridique. Autant la poser clairement avant de signer.",
+    deploy: [
+      {
+        name: 'Tout en local',
+        flow: 'Rien ne sort de votre machine',
+        text: "Le modèle tourne sur votre matériel. Aucun texte n'est transmis à qui que ce soit. C'est plus lent et le modèle est plus petit — mais c'est le seul mode où « vos données ne sortent pas » est littéralement vrai. C'est le mode par défaut dès qu'il y a des données de clients ou de patients.",
+      },
+      {
+        name: 'Modèle distant',
+        flow: 'Le texte soumis au modèle sort · vos fichiers restent chez vous',
+        text: "Le modèle tourne chez un fournisseur. Votre mémoire et vos documents restent sur votre disque, mais ce qui est soumis au modèle pour être traité, lui, est transmis. Cela exige un contrat de sous-traitance et figure à votre registre. Je ne présenterai jamais ce mode comme « local ».",
+      },
+    ],
+    limitsTitle: "Ce que ça ne fait pas encore",
+    limitsLede: "Un prestataire qui n'a que des forces n'est pas crédible. Voici l'état réel, aujourd'hui.",
+    limits: [
+      "Les briques lisent des fichiers, pas encore vos logiciels métier. Chaque connexion réelle est développée au cadrage, une par une.",
+      "La signature porte un nom de personne, pas encore une clé cryptographique personnelle. Le journal est vérifiable ; l'identité du signataire repose sur votre organisation.",
+      "Ce n'est pas un logiciel en libre-service. Il est installé et exploité dans le cadre d'un mandat, avec un périmètre écrit.",
+    ],
+    why: "Pourquoi rendre tout ça public ? Parce qu'une garantie qu'on ne peut pas vérifier n'est pas une garantie. Si vous hésitez entre deux prestataires, demandez à voir le code de l'autre.",
   },
 
   services: {
@@ -847,6 +927,11 @@ const fr = {
       title: 'Notre méthode — préparé, observé, vérifié',
       description:
         "Notre standard de confiance : vous voyez ce que l'agent a proposé, ce qu'il a fait, et qui l'a validé. Journal intégral, arrêt immédiat, réversibilité.",
+    },
+    engine: {
+      title: "Le moteur — la méthode en code public",
+      description:
+        "Les garanties de la méthode sont implémentées dans un moteur d'exécution au code public : rien ne part sans signature humaine, périmètre croisé, journal chaîné.",
     },
     pricing: {
       title: 'Tarifs — diagnostic offert, forfaits transparents',

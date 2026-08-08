@@ -8,6 +8,7 @@ const de: Dict = {
 
   nav: {
     services: 'Leistungen',
+    engine: 'Die Maschine',
     method: 'Methode',
     pricing: 'Preise',
     about: 'Über uns',
@@ -206,6 +207,85 @@ const de: Dict = {
     ],
     cta: '45 Minuten reservieren',
     note: 'Keine Folgeverpflichtung. Wenn Ihr Vorhaben nicht trägt, sage ich es Ihnen dort, kostenlos.',
+  },
+
+  engine: {
+    eyebrow: 'Die Maschine',
+    title: 'Die Methode ist kein Verkaufsargument. Sie ist Code, den Sie lesen können.',
+    lede: 'Die vier Garantien meiner Methode sind keine Versprechen: Sie stehen in einer Ausführungsmaschine, deren Code öffentlich ist. Sie können ihn herunterladen, lesen und von Ihrer Informatik prüfen lassen.',
+    repoCta: 'Code ansehen',
+    repoNote: 'Lizenz {license} · kein Konto nötig, um ihn einzusehen',
+    guaranteesTitle: 'Die vier Garantien, im Code',
+    guarantees: [
+      {
+        title: 'Nichts geht raus ohne Unterschrift',
+        code: 'Vorschlag → Perimeter → interne Arbeit → Unterschrift → Versand',
+        text: 'Die Maschine trennt, was vorbereitet wird, von dem, was hinausgeht. Eine Automatisierung kann nichts versenden, solange kein benannter Mensch unterzeichnet hat. Das ist keine Anweisung, die man vergessen kann: es ist die Reihenfolge der Operationen.',
+      },
+      {
+        title: 'Ihr Vertrag geht dem Werkzeug vor',
+        code: 'wirksamer Perimeter = Ihr Perimeter ∩ jener des Bausteins',
+        text: 'Jeder Baustein deklariert, was er braucht. Die Maschine kreuzt diese Deklaration mit dem von Ihnen unterzeichneten Perimeter und behält nur die Schnittmenge. Ein Baustein kann sich nie mehr Rechte nehmen als Ihr Vertrag.',
+      },
+      {
+        title: 'Nichts verlässt Ihren Ordner',
+        code: 'ein einziger Durchgang für jedes Lesen und Schreiben',
+        text: 'Verzeichniswechsel nach oben, absolute Pfade und symbolische Links werden abgewiesen. Das Protokoll und der Not-Aus liegen ausserhalb der Reichweite der Automatisierungen selbst.',
+      },
+      {
+        title: 'Das Protokoll ist verkettet',
+        code: 'jede Zeile trägt den Fingerabdruck der vorherigen',
+        text: 'Eine Zeile zu löschen oder zu ändern bricht die Kette, und die Prüfung meldet es sofort. Fehlschläge stehen darin wie Erfolge: ein Protokoll ohne Fehler ist gefälscht.',
+      },
+    ],
+    ownTitle: 'Was Sie besitzen',
+    own: [
+      'Die Konfiguration Ihrer Instanz: Perimeter, Datenquellen, Einstellungen',
+      'Das vollständige Protokoll von allem Vorbereiteten, Ausgeführten und Freigegebenen',
+      'Den Code der Maschine und der Bausteine, unter freier Lizenz',
+      'Kein proprietäres Format, keine Weiterverkaufslizenz, keine Abhängigkeit von mir',
+    ],
+    stackTitle: 'Was läuft, und wo',
+    stackLede: 'Drei Bausteine, beim Namen genannt. Keiner ist ein Dienst, den ich Ihnen weiterverkaufe: zwei stehen unter freier Lizenz, der dritte ist eine kostenlose Software, die Sie bei sich installieren.',
+    stack: [
+      {
+        name: 'E-NKI-Engine',
+        role: 'die Maschine',
+        text: 'Der Code, den ich geschrieben habe: Perimeter, Unterschrift, verkettetes Protokoll. MIT-Lizenz, öffentliches Repository, mit dem Mandat übergeben.',
+      },
+      {
+        name: 'Hermes — Nous Research',
+        role: 'die Sprachmodelle',
+        text: 'Modelle mit offenen Gewichten. Ich stütze mich darauf, ohne an jemanden gebunden zu sein: die Maschine hängt von keinem bestimmten Anbieter ab, und das Modell lässt sich ersetzen, ohne Ihre Automatisierungen neu zu schreiben.',
+      },
+      {
+        name: 'Obsidian',
+        role: 'das Gedächtnis Ihrer Instanz',
+        text: 'Ihre Notizen und die Schlussfolgerungen des Agenten sind Textdateien auf Ihrer Festplatte, lesbar mit jedem Editor. Kostenlos für den beruflichen Einsatz. Wenn Sie alles beenden, behalten Sie die Dateien.',
+      },
+    ],
+    deployTitle: 'Zwei Modi, und was in jedem hinausgeht',
+    deployLede: 'Der Unterschied ist nicht technisch, sondern rechtlich. Besser, man klärt ihn vor der Unterschrift.',
+    deploy: [
+      {
+        name: 'Vollständig lokal',
+        flow: 'Nichts verlässt Ihren Rechner',
+        text: 'Das Modell läuft auf Ihrer Hardware. Kein Text wird an irgendjemanden übermittelt. Es ist langsamer und das Modell ist kleiner — aber es ist der einzige Modus, in dem «Ihre Daten gehen nicht hinaus» wörtlich stimmt. Standard, sobald Kunden- oder Patientendaten im Spiel sind.',
+      },
+      {
+        name: 'Entferntes Modell',
+        flow: 'Der an das Modell übergebene Text geht hinaus · Ihre Dateien bleiben bei Ihnen',
+        text: 'Das Modell läuft bei einem Anbieter. Ihr Gedächtnis und Ihre Dokumente bleiben auf Ihrer Festplatte, aber was dem Modell zur Bearbeitung übergeben wird, wird übermittelt. Das verlangt einen Auftragsverarbeitungsvertrag und steht in Ihrem Verzeichnis. Ich werde diesen Modus nie als «lokal» bezeichnen.',
+      },
+    ],
+    limitsTitle: 'Was es noch nicht kann',
+    limitsLede: 'Ein Anbieter, der nur Stärken hat, ist nicht glaubwürdig. Hier der reale Stand, heute.',
+    limits: [
+      'Die Bausteine lesen Dateien, noch nicht Ihre Fachsoftware. Jede echte Anbindung wird beim Scoping entwickelt, eine nach der anderen.',
+      'Die Unterschrift trägt einen Personennamen, noch keinen persönlichen kryptografischen Schlüssel. Das Protokoll ist prüfbar; die Identität des Unterzeichnenden beruht auf Ihrer Organisation.',
+      'Es ist keine Selbstbedienungssoftware. Sie wird im Rahmen eines Mandats installiert und betrieben, mit schriftlichem Perimeter.',
+    ],
+    why: 'Warum das alles öffentlich machen? Weil eine Garantie, die man nicht prüfen kann, keine Garantie ist. Wenn Sie zwischen zwei Anbietern schwanken, verlangen Sie den Code des anderen.',
   },
 
   services: {
@@ -853,6 +933,11 @@ const de: Dict = {
       title: 'Unsere Methode — vorbereitet, beobachtet, geprüft',
       description:
         'Unser Vertrauensstandard: Sie sehen, was der Agent vorgeschlagen hat, was er getan hat und wer es freigegeben hat. Vollständiges Protokoll, sofortiger Stopp, Umkehrbarkeit.',
+    },
+    engine: {
+      title: 'Die Maschine — die Methode als öffentlicher Code',
+      description:
+        'Die Garantien der Methode stehen in einer Ausführungsmaschine mit öffentlichem Code: nichts geht ohne menschliche Unterschrift raus, gekreuzter Perimeter, verkettetes Protokoll.',
     },
     pricing: {
       title: 'Preise — kostenlose Erstanalyse, transparente Pauschalen',

@@ -5,6 +5,7 @@ export const ROUTES = {
   home: { fr: '', de: '', en: '' },
   services: { fr: 'accompagnements', de: 'leistungen', en: 'services' },
   method: { fr: 'methode', de: 'methode', en: 'method' },
+  engine: { fr: 'moteur', de: 'maschine', en: 'engine' },
   pricing: { fr: 'tarifs', de: 'preise', en: 'pricing' },
   about: { fr: 'a-propos', de: 'ueber-uns', en: 'about' },
   contact: { fr: 'contact', de: 'kontakt', en: 'contact' },

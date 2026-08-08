@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Home from '../components/pages/Home.astro';
 import Services from '../components/pages/Services.astro';
 import Pathway from '../components/pages/Pathway.astro';
+import Engine from '../components/pages/Engine.astro';
 import Method from '../components/pages/Method.astro';
 import Pricing from '../components/pages/Pricing.astro';
 import About from '../components/pages/About.astro';
@@ -50,6 +51,7 @@ const seo = pathway
   {pathway && <Pathway lang={lang} pathway={pathway} />}
   {!pathway && pageKey === 'home' && <Home lang={lang} />}
   {!pathway && pageKey === 'services' && <Services lang={lang} />}
+  {pageKey === 'engine' && <Engine lang={lang} />}
   {pageKey === 'method' && <Method lang={lang} />}
   {pageKey === 'pricing' && <Pricing lang={lang} />}
   {pageKey === 'about' && <About lang={lang} />}
