@@ -52,7 +52,7 @@ export const CONTACT: {
   bookingUrl: string;
   responseTime: string;
 } = {
-  email: 'contact@helveticvault.ch',
+  email: 'helveticvault@gmail.com',
   /** Format international. Laisser vide pour masquer le bloc téléphone. */
   phone: '',
   /** Lien de prise de rendez-vous (Cal.com, Calendly…). Vide → bascule sur l'e-mail. */
