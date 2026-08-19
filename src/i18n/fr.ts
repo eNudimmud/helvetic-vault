@@ -521,6 +521,35 @@ const fr = {
     ],
   },
 
+  dasa: {
+    eyebrow: 'Le cadre de diagnostic',
+    title: 'Avant d\'automatiser, on nomme le vrai problème.',
+    lede: 'Ce cadre ne remplace pas la méthode — il la précise. Il vient du podcast Koerner Office (Ryan Schuetter, août 2026) et il dit ce que notre diagnostic gratuit cherche déjà à faire.',
+    letters: [
+      {
+        letter: 'D',
+        title: 'Diagnoser',
+        text: 'Identifier le vrai problème, pas le symptôme. Une tâche répétitive n\'est pas un problème : le problème est souvent ce qu\'elle casse ailleurs, ou ce qu\'elle empêche de voir.',
+      },
+      {
+        letter: 'A',
+        title: 'Articuler',
+        text: 'Mettre le problème en mots clairs pour la personne qui le vit. Ce qui arrive ici, c\'est le moment où le client recommence à parler avec sa propre voix — pas avec le vocabulaire de l\'outil qu\'il a installé.',
+      },
+      {
+        letter: 'S',
+        title: 'Systématiser',
+        text: 'Transformer une décision ad hoc en procédure récurrente, avant d\'automatiser. Si tu automates le chaos, tu scales le chaos. Le système vient avant l\'IA — pas après.',
+      },
+      {
+        letter: 'A',
+        title: 'Automatiser / IA',
+        text: 'Implémenter l\'outil sur un système propre. Ici on arrive enfin à l\'IA, aux scripts, aux connecteurs. Mais seulement si les trois lettres avant ont été faites — sinon on reconstruit.',
+      },
+    ],
+    note: 'Le diagnostic gratuit (45 min) est le premier pas de ce cadre. On fait D et A ensemble, en visio ou sur place, avant de décider si S et le dernier A valent la peine pour vous.',
+  },
+
   pricing: {
     eyebrow: 'Tarifs',
     title: 'Des forfaits annoncés à l\'avance. Pas d\'abonnement logiciel caché.',
