@@ -82,17 +82,18 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
   </div>
 </section>
 
+{dict.dasa && (
 <section class="section section--tinted">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">{dict.method.dasa.eyebrow}</span>
-      <h2>{dict.method.dasa.title}</h2>
-      <p class="lede">{dict.method.dasa.lede}</p>
+      <span class="eyebrow">{dict.dasa.eyebrow}</span>
+      <h2>{dict.dasa.title}</h2>
+      <p class="lede">{dict.dasa.lede}</p>
     </div>
 
     <ul class="grid grid--2">
       {
-        dict.method.dasa.letters.map((item) => (
+        dict.dasa.letters.map((item) => (
           <li class="card">
             <span class="tag">{item.letter}</span>
             <h3>{item.title}</h3>
@@ -102,9 +103,10 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
       }
     </ul>
 
-    <p class="card__meta" style="margin-top:1rem">{dict.method.dasa.note}</p>
+    <p class="card__meta" style="margin-top:1rem">{dict.dasa.note}</p>
   </div>
 </section>
+)}
 
 <section class="section section--tinted">
   <div class="wrap">
