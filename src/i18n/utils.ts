@@ -1,11 +1,16 @@
 import fr, { type Dict } from './fr';
 import de from './de';
 import en from './en';
-import { SITE, type Lang } from '../site.config';
+import { CONTACT, SITE, type Lang } from '../site.config';
 import { segments, type PageKey, type PathwayKey } from './routes';
+
+export { fill } from './interpolate';
 
 export const DICTS: Record<Lang, Dict> = { fr, de, en };
 export const LANGS = SITE.langs as readonly Lang[];
+
+/** Les trois états du journal, dans l'ordre d'affichage. */
+export const PROOF_STATES = ['prepared', 'observed', 'verified'] as const;
 
 export function t(lang: Lang): Dict {
   return DICTS[lang] ?? DICTS[SITE.defaultLang];
@@ -24,6 +29,21 @@ export function absolute(pathname: string): string {
   return `${SITE.origin.replace(/\/+$/, '')}${pathname}`;
 }
 
+/** Prise de rendez-vous : le lien externe s'il existe, sinon la page contact. */
+export function bookingHref(lang: Lang): string {
+  return CONTACT.bookingUrl || href(lang, 'contact');
+}
+
+/** Questionnaire de qualification, en bas de la page contact. */
+export function questionnaireHref(lang: Lang): string {
+  return `${href(lang, 'contact')}#questionnaire`;
+}
+
+/** `tel:` sans espaces. Chaîne vide si aucun numéro n'est configuré. */
+export function telHref(phone: string): string {
+  return phone ? 'tel:' + phone.split(' ').join('') : '';
+}
+
 /** Liste complète des variantes de langue d'une même page. */
 export function alternates(key: PageKey, pathway?: PathwayKey) {
   return LANGS.map((lang) => ({
@@ -32,13 +52,6 @@ export function alternates(key: PageKey, pathway?: PathwayKey) {
     label: DICTS[lang].label,
     url: href(lang, key, pathway),
   }));
-}
-
-/** Remplace {clé} par sa valeur. Les clés absentes restent visibles pour être repérées. */
-export function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (whole, key: string) =>
-    key in values ? String(values[key]) : whole,
-  );
 }
 
 export function formatAmount(value: number, currency: string): string {

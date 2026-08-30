@@ -1,5 +1,5 @@
 ---
-import { href, t } from '../i18n/utils';
+import { href, t, telHref } from '../i18n/utils';
 import { SITE, CONTACT, FOUNDER, SOCIAL, type Lang } from '../site.config';
 import type { PageKey, PathwayKey } from '../i18n/routes';
 import LangSwitcher from './LangSwitcher.astro';
@@ -12,7 +12,7 @@ interface Props {
 
 const { lang, pageKey, pathway } = Astro.props;
 const dict = t(lang);
-const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
+const phoneHref = telHref(CONTACT.phone);
 const year = new Date().getFullYear();
 
 const socials = [

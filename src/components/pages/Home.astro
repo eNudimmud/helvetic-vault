@@ -1,9 +1,13 @@
 ---
 import Ledger from '../Ledger.astro';
 import Faq from '../Faq.astro';
-import { fill, href, t } from '../../i18n/utils';
-import { CONTACT, FOUNDER, type Lang } from '../../site.config';
-import { PATHWAY_KEYS } from '../../i18n/routes';
+import CardGrid from '../CardGrid.astro';
+import CtaBand from '../CtaBand.astro';
+import PathwayCards from '../PathwayCards.astro';
+import ProofCards from '../ProofCards.astro';
+import SectionHead from '../SectionHead.astro';
+import { bookingHref, fill, href, questionnaireHref, t } from '../../i18n/utils';
+import { FOUNDER, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -11,8 +15,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
-const proofStates = ['prepared', 'observed', 'verified'] as const;
+const bookHref = bookingHref(lang);
 ---
 
 <section class="hero">
@@ -23,7 +26,7 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
       <p class="lede">{dict.hero.lede}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href={bookHref}>{dict.hero.ctaPrimary}</a>
-        <a class="btn btn--ghost" href={`${href(lang, 'contact')}#questionnaire`}>
+        <a class="btn btn--ghost" href={questionnaireHref(lang)}>
           {dict.hero.ctaSecondary}
         </a>
       </div>
@@ -90,22 +93,9 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
 
 <section class="section section--tinted">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">{dict.diagnostic.eyebrow}</span>
-      <h2>{dict.diagnostic.title}</h2>
-      <p class="lede">{dict.diagnostic.lede}</p>
-    </div>
+    <SectionHead eyebrow={dict.diagnostic.eyebrow} title={dict.diagnostic.title} lede={dict.diagnostic.lede} />
 
-    <ul class="grid grid--2">
-      {
-        dict.diagnostic.items.map((item) => (
-          <li class="card">
-            <h3>{item.title}</h3>
-            <p class="card__text">{item.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <CardGrid items={dict.diagnostic.items} />
 
     <div class="btn-row">
       <a class="btn btn--primary" href={bookHref}>{dict.diagnostic.cta}</a>
@@ -116,23 +106,9 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
 
 <section class="section section--dark">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">{dict.method.eyebrow}</span>
-      <h2>{dict.method.title}</h2>
-      <p class="lede">{dict.method.lede}</p>
-    </div>
+    <SectionHead eyebrow={dict.method.eyebrow} title={dict.method.title} lede={dict.method.lede} />
 
-    <ul class="grid grid--3">
-      {
-        proofStates.map((state) => (
-          <li class="card">
-            <span class="tag">{dict.proof[state].label}</span>
-            <h3>{dict.proof[state].short}</h3>
-            <p class="card__text">{dict.proof[state].text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <ProofCards lang={lang} />
 
     <div class="btn-row">
       <a class="btn btn--ghost" href={href(lang, 'method')}>{dict.nav.method}</a>
@@ -142,39 +118,19 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
 
 <section class="section section--tinted">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">{dict.services.eyebrow}</span>
-      <h2>{dict.services.title}</h2>
-      <p class="lede">{dict.services.lede}</p>
-    </div>
+    <SectionHead eyebrow={dict.services.eyebrow} title={dict.services.title} lede={dict.services.lede} />
 
-    <ul class="grid grid--2">
-      {
-        PATHWAY_KEYS.map((key) => (
-          <li>
-            <a class="card card--link" href={href(lang, 'services', key)} style="height:100%">
-              <span class="card__meta">{dict.pathways[key].for}</span>
-              <h3>{dict.pathways[key].name}</h3>
-              <p class="card__text">{dict.pathways[key].promise}</p>
-              <span class="card__cta">{dict.services.cta} →</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <PathwayCards lang={lang} />
 
     <div class="btn-row">
-      <a class="btn btn--primary" href={`${href(lang, 'contact')}#questionnaire`}>{dict.services.allCta}</a>
+      <a class="btn btn--primary" href={questionnaireHref(lang)}>{dict.services.allCta}</a>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">{dict.faq.eyebrow}</span>
-      <h2>{dict.faq.title}</h2>
-    </div>
+    <SectionHead eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
     <Faq items={dict.faq.items.slice(0, 5)} />
     <div class="btn-row">
       <a class="btn btn--ghost" href={href(lang, 'pricing')}>{dict.nav.pricing}</a>
@@ -182,13 +138,4 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
   </div>
 </section>
 
-<section class="section section--dark">
-  <div class="wrap narrow">
-    <h2>{dict.cta.title}</h2>
-    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
-    <div class="btn-row">
-      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
-      <a class="btn btn--outline-light" href={`${href(lang, 'contact')}#questionnaire`}>{dict.cta.secondary}</a>
-    </div>
-  </div>
-</section>
+<CtaBand lang={lang} />

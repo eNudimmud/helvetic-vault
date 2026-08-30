@@ -1,5 +1,5 @@
 ---
-import { href, t } from '../../i18n/utils';
+import { href, questionnaireHref, t } from '../../i18n/utils';
 import { type Lang } from '../../site.config';
 import { PATHWAY_KEYS } from '../../i18n/routes';
 
@@ -45,7 +45,7 @@ const dict = t(lang);
     </ul>
 
     <div class="btn-row">
-      <a class="btn btn--primary" href={`${href(lang, 'contact')}#questionnaire`}>{dict.services.allCta}</a>
+      <a class="btn btn--primary" href={questionnaireHref(lang)}>{dict.services.allCta}</a>
     </div>
   </div>
 </section>

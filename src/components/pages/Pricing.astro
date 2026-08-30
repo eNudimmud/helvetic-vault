@@ -1,7 +1,10 @@
 ---
 import Faq from '../Faq.astro';
-import { fill, formatAmount, href, t } from '../../i18n/utils';
-import { CONTACT, PRICING, type Lang } from '../../site.config';
+import CardGrid from '../CardGrid.astro';
+import CtaBand from '../CtaBand.astro';
+import SectionHead from '../SectionHead.astro';
+import { bookingHref, fill, formatAmount, t } from '../../i18n/utils';
+import { PRICING, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -9,7 +12,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = bookingHref(lang);
 
 /** Les montants ne vivent que dans site.config.ts — ici on les injecte. */
 const amounts = {
@@ -22,6 +25,11 @@ const amounts = {
   deposit: PRICING.deposit,
   cap: PRICING.overrunCap,
 };
+
+const rules = dict.pricing.rules.map((rule) => ({
+  title: fill(rule.title, amounts),
+  text: fill(rule.text, amounts),
+}));
 ---
 
 <section class="section section--flush">
@@ -64,10 +72,7 @@ const amounts = {
 
 <section class="section section--tinted">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.pricing.scaleTitle}</h2>
-      <p class="lede">{dict.pricing.scaleLede}</p>
-    </div>
+    <SectionHead title={dict.pricing.scaleTitle} lede={dict.pricing.scaleLede} />
 
     <div class="table-wrap">
       <table class="table">
@@ -96,27 +101,14 @@ const amounts = {
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.pricing.rulesTitle}</h2>
-    </div>
-    <ul class="grid grid--3">
-      {
-        dict.pricing.rules.map((rule) => (
-          <li class="card">
-            <h3>{fill(rule.title, amounts)}</h3>
-            <p class="card__text">{fill(rule.text, amounts)}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <SectionHead title={dict.pricing.rulesTitle} />
+    <CardGrid columns={3} items={rules} />
   </div>
 </section>
 
 <section class="section section--tinted">
   <div class="wrap">
-    <div class="section-head">
-      <h2>{dict.pricing.notesTitle}</h2>
-    </div>
+    <SectionHead title={dict.pricing.notesTitle} />
     <ul class="ticks" style="max-width:var(--measure)">
       {dict.pricing.notes.map((note) => <li>{note}</li>)}
     </ul>
@@ -125,21 +117,9 @@ const amounts = {
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">{dict.faq.eyebrow}</span>
-      <h2>{dict.faq.title}</h2>
-    </div>
+    <SectionHead eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
     <Faq items={dict.faq.items} />
   </div>
 </section>
 
-<section class="section section--dark">
-  <div class="wrap narrow">
-    <h2>{dict.cta.title}</h2>
-    <p class="lede" style="margin-top:1rem">{dict.cta.text}</p>
-    <div class="btn-row">
-      <a class="btn btn--light" href={bookHref}>{dict.cta.primary}</a>
-      <a class="btn btn--outline-light" href={`${href(lang, 'contact')}#questionnaire`}>{dict.cta.secondary}</a>
-    </div>
-  </div>
-</section>
+<CtaBand lang={lang} />
