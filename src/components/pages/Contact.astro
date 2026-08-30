@@ -2,6 +2,7 @@
 import { href, t } from '../../i18n/utils';
 import { CONTACT, FORM, type Lang } from '../../site.config';
 import { PATHWAY_KEYS } from '../../i18n/routes';
+import { jsonForScript } from '../../lib/serialize';
 
 interface Props {
   lang: Lang;
@@ -10,6 +11,17 @@ interface Props {
 const { lang } = Astro.props;
 const dict = t(lang);
 const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
+
+/**
+ * Le formulaire n'envoie qu'en https : une URL en http laisserait passer les
+ * coordonnées en clair, un schéma exotique (javascript:, data:) serait exécuté
+ * par le navigateur. Toute autre valeur retombe sur le mode mailto.
+ */
+const rawEndpoint = FORM.endpoint.trim();
+const endpoint = /^https:\/\//i.test(rawEndpoint) ? rawEndpoint : '';
+if (rawEndpoint && !endpoint) {
+  console.warn(`[contact] FORM.endpoint ignoré (https requis) : ${rawEndpoint}`);
+}
 
 /** Tout ce dont le script client a besoin, sérialisé une seule fois. */
 const payload = {
@@ -28,7 +40,7 @@ const payload = {
       },
     ]),
   ),
-  endpoint: FORM.endpoint,
+  endpoint,
   email: CONTACT.email,
   responseTime: CONTACT.responseTime,
   subjectPrefix: 'Helvetic Vault',
@@ -135,24 +147,24 @@ const payload = {
 
       <label class="field">
         <span class="field__label">{dict.form.name}</span>
-        <input type="text" name="name" autocomplete="name" required aria-describedby="err-name" />
+        <input type="text" name="name" autocomplete="name" required maxlength="120" aria-describedby="err-name" />
         <span class="field__error" id="err-name" hidden></span>
       </label>
 
       <label class="field">
         <span class="field__label">{dict.form.org}</span>
-        <input type="text" name="org" autocomplete="organization" />
+        <input type="text" name="org" autocomplete="organization" maxlength="120" />
       </label>
 
       <label class="field">
         <span class="field__label">{dict.form.email}</span>
-        <input type="email" name="email" autocomplete="email" required aria-describedby="err-email" />
+        <input type="email" name="email" autocomplete="email" required maxlength="254" aria-describedby="err-email" />
         <span class="field__error" id="err-email" hidden></span>
       </label>
 
       <label class="field">
         <span class="field__label">{dict.form.phone}</span>
-        <input type="tel" name="phone" autocomplete="tel" />
+        <input type="tel" name="phone" autocomplete="tel" maxlength="32" />
       </label>
 
       <label class="field">
@@ -165,8 +177,12 @@ const payload = {
 
       <label class="field">
         <span class="field__label">{dict.form.message}</span>
-        <textarea name="message" placeholder={dict.form.messagePlaceholder} required aria-describedby="err-message"
-        ></textarea>
+        <textarea
+          name="message"
+          placeholder={dict.form.messagePlaceholder}
+          required
+          maxlength="5000"
+          aria-describedby="err-message"></textarea>
         <span class="field__error" id="err-message" hidden></span>
       </label>
 
@@ -180,7 +196,7 @@ const payload = {
         <button class="btn btn--primary" type="submit" data-submit>{dict.form.submit}</button>
       </div>
 
-      {!FORM.endpoint && <p class="card__meta" style="margin-top:0.9rem">{dict.form.mailtoNotice}</p>}
+      {!endpoint && <p class="card__meta" style="margin-top:0.9rem">{dict.form.mailtoNotice}</p>}
 
       <div class="form-status" data-status hidden role="status" aria-live="polite"></div>
     </form>
@@ -192,7 +208,7 @@ const payload = {
   </div>
 </section>
 
-<script type="application/json" id="qualifier-data" is:inline set:html={JSON.stringify(payload)}></script>
+<script type="application/json" id="qualifier-data" is:inline set:html={jsonForScript(payload)}></script>
 
 <script>
   const raw = document.getElementById('qualifier-data');

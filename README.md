@@ -13,7 +13,7 @@ npm run build      # génère dist/
 npm run preview    # sert dist/ en local
 ```
 
-Depuis Termux, `npm install && npm run build` fonctionne tel quel (Node 18+).
+Depuis Termux, `npm install && npm run build` fonctionne tel quel (Node 22.12+, requis par Astro 7).
 Si tu ne veux rien construire sur le téléphone : pousse le dépôt sur GitHub et laisse le workflow `.github/workflows/deploy.yml` faire le build (§4).
 
 ---
@@ -46,14 +46,14 @@ Trois modes, sans changer une ligne de code :
 
 1. **`FORM.endpoint` vide (défaut).** Le formulaire valide les champs, construit un message complet et ouvre l'application de messagerie. Aucun service tiers, aucune donnée qui transite ailleurs. Fonctionne immédiatement.
 2. **Formspree.** Créer un formulaire, coller l'URL `https://formspree.io/f/xxxxxxxx` dans `FORM.endpoint`. Envoi en `POST` JSON, sans rechargement.
-3. **Endpoint maison** (n8n, Baserow, worker). N'importe quelle URL qui accepte du JSON en `POST`. Charge utile envoyée :
+3. **Endpoint maison** (n8n, Baserow, worker). N'importe quelle URL **en `https://`** qui accepte du JSON en `POST` — une URL en `http://` ou dans un autre schéma est ignorée et le formulaire retombe sur `mailto:`. Charge utile envoyée :
 
 ```json
 { "name": "", "org": "", "email": "", "phone": "", "pathway": "discovery",
   "pathwayName": "Découverte", "message": "", "consent": true, "subject": "" }
 ```
 
-Un champ piège (`website`) bloque les robots basiques. Il est masqué et ignoré côté serveur si rempli.
+Un champ piège (`website`) bloque les robots basiques. Il est masqué et, s'il est rempli, l'envoi est abandonné côté navigateur.
 
 ---
 
@@ -86,6 +86,7 @@ src/
     routes.ts               ← slugs localisés (/fr/tarifs, /de/preise, /en/pricing)
     fr.ts  de.ts  en.ts     ← 100 % du texte du site, structure strictement identique
     utils.ts                ← URLs, hreflang, interpolation {clé}
+  lib/serialize.ts          ← JSON échappé pour les blocs <script> (JSON-LD, données)
   layouts/Base.astro        ← head, SEO, hreflang, JSON-LD, header, footer
   components/
     Ledger.astro            ← journal préparé / observé / vérifié
@@ -121,5 +122,6 @@ Il échoue si une clé manque ou est en trop dans `de.ts` ou `en.ts`, et signale
 - **Aucun cookie, aucun traceur.** La page « Protection des données » peut donc dire la vérité sans bandeau de consentement.
 - **CSS écrit à la main**, ~700 lignes, chargé en une fois. Pas de framework, donc pas de purge, pas de build CSS, pas de dérive de version.
 - **Pas de wallet, pas de token, pas de crypto visible.** Le rail on-chain est un domaine de compétence évoqué dans le parcours Web3, jamais un élément d'interface.
+- **En-têtes de sécurité** dans `public/_headers` (`nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS). Lu par Netlify et Cloudflare Pages ; GitHub Pages ne sait pas servir d'en-têtes, le fichier y est inerte. Pas de `Content-Security-Policy` : Astro insère un script module en ligne, une politique stricte casserait le menu mobile. Si tu passes sur un hébergeur à en-têtes, ajoute-la avec `script-src 'self' 'unsafe-inline'` et, si `FORM.endpoint` est rempli, son origine dans `connect-src`.
 - **Accessibilité** : lien d'évitement, focus visible, `prefers-reduced-motion` respecté, accordéons `<details>` natifs, formulaire avec erreurs liées par `aria-describedby`, questionnaire utilisable au clavier.
 - **Une seule animation** : la révélation en cascade des trois états du journal, au chargement du héros. Elle raconte la méthode. Rien d'autre ne bouge.

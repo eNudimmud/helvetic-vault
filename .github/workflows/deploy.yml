@@ -26,13 +26,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - uses: actions/configure-pages@v5
         id: pages
 
-      - run: npm ci || npm install
+      # `npm ci` seul : le lockfile fait foi. Un repli sur `npm install` installerait
+      # des versions non verrouillees, y compris une dependance transitive compromise.
+      - run: npm ci
 
       - run: npm run build
         env:
