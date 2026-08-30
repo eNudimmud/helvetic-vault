@@ -9,7 +9,12 @@ Aucune photo : grille modulaire, marque, bande d'états préparé/observé/véri
   apple-touch-icon.png   180 × 180  — icône d'accueil iOS
   favicon-32x32.png       32 × 32   — repli pour les navigateurs sans SVG
 """
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
+
+# Sorties toujours dans public/ du dépôt, quel que soit le dossier d'appel.
+OUT = Path(__file__).resolve().parent.parent / 'public'
 
 FOREST = (20, 67, 47)
 LIGHT = (232, 235, 228)
@@ -24,7 +29,29 @@ MONO = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'
 
 
 def font(path, size):
-    return ImageFont.truetype(path, size)
+    """Police obligatoire : sans elle les images seraient fausses, on s'arrête net."""
+    try:
+        return ImageFont.truetype(path, size)
+    except OSError as error:
+        raise SystemExit(
+            f"Police introuvable : {path}\n"
+            f"  {error}\n"
+            "  Installe-la (Debian/Ubuntu : apt install fonts-liberation fonts-dejavu-core) "
+            "ou corrige le chemin en tête de ce script."
+        ) from error
+
+
+def save(img, name, size=None):
+    """Écrit dans public/ et signale l'échec au lieu de le laisser passer."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = img.convert('RGB')
+    if size:
+        out = out.resize((size, size), Image.LANCZOS)
+    try:
+        out.save(OUT / name, 'PNG', optimize=True)
+    except OSError as error:
+        raise SystemExit(f"Écriture impossible dans {OUT / name} : {error}") from error
+    print(f"✓ public/{name}")
 
 
 def grid(img, unit):
@@ -99,8 +126,7 @@ f_note = font(MONO, 20)
 note = 'PME SUISSES · VAUD'
 d.text((1200 - 72 - d.textlength(note, font=f_note), 540), note, font=f_note, fill=MUTED)
 
-og.convert('RGB').save('public/og.png', 'PNG', optimize=True)
-print('✓ public/og.png            1200 × 630')
+save(og, 'og.png')
 
 # ──────────────────── thumbnail.png — 1200 × 1200 ────────────────────
 th = Image.new('RGBA', (1200, 1200), FOREST + (255,))
@@ -117,15 +143,11 @@ for i, c in enumerate(ST):
     cx = 510 + i * 90
     d.ellipse([cx - 17, 950 - 17, cx + 17, 950 + 17], fill=c)
 
-th.convert('RGB').save('public/thumbnail.png', 'PNG', optimize=True)
-print('✓ public/thumbnail.png     1200 × 1200')
+save(th, 'thumbnail.png')
 
 # ─────────────────── icônes — 180 × 180 et 32 × 32 ───────────────────
 for size, name in ((180, 'apple-touch-icon.png'), (32, 'favicon-32x32.png')):
     ico = Image.new('RGBA', (512, 512), FOREST + (255,))
     d = ImageDraw.Draw(ico)
     mark(d, 96, 96, 320)
-    ico.convert('RGB').resize((size, size), Image.LANCZOS).save(
-        f'public/{name}', 'PNG', optimize=True
-    )
-    print(f'✓ public/{name:22} {size} × {size}')
+    save(ico, name, size)

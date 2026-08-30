@@ -26,13 +26,17 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - uses: actions/configure-pages@v5
         id: pages
 
-      - run: npm ci || npm install
+      # Pas de repli sur `npm install` : un lockfile incohérent doit arrêter le build,
+      # pas se résoudre en silence avec d'autres versions que celles vérifiées.
+      - run: npm ci
+
+      - run: npm run check:i18n
 
       - run: npm run build
         env:

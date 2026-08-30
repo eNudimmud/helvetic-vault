@@ -8,7 +8,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check:i18n": "node --experimental-strip-types scripts/check-i18n.ts"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.0.0",

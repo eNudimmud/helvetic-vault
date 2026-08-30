@@ -64,6 +64,12 @@ const payload = {
           </noscript>
         </div>
 
+        <div class="notice" data-q-fallback hidden>
+          <p>
+            {dict.contact.directText} <a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </p>
+        </div>
+
         <div class="qualifier__actions">
           <button class="btn btn--ghost" type="button" data-q-back hidden>{dict.qualifier.back}</button>
           <button class="btn btn--primary" type="button" data-q-next disabled>{dict.qualifier.next}</button>
@@ -182,6 +188,13 @@ const payload = {
 
       {!FORM.endpoint && <p class="card__meta" style="margin-top:0.9rem">{dict.form.mailtoNotice}</p>}
 
+      <div class="notice" data-form-fallback hidden style="margin-top:0.9rem">
+        <p>
+          {dict.contact.directText}{' '}
+          <a class="link" data-fallback-mail href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </p>
+      </div>
+
       <div class="form-status" data-status hidden role="status" aria-live="polite"></div>
     </form>
 
@@ -195,10 +208,51 @@ const payload = {
 <script type="application/json" id="qualifier-data" is:inline set:html={JSON.stringify(payload)}></script>
 
 <script>
-  const raw = document.getElementById('qualifier-data');
-  if (raw && raw.textContent) {
-    const data = JSON.parse(raw.textContent);
+  /** Affiche un repli déjà rendu côté serveur (adresse e-mail directe). */
+  function reveal(selector) {
+    document.querySelectorAll(selector).forEach((element) => {
+      element.hidden = false;
+    });
+  }
 
+  /**
+   * Dernier recours si les données du questionnaire sont absentes ou illisibles :
+   * le formulaire reste utilisable et ouvre le client mail au lieu de ne rien faire.
+   */
+  function attachMailtoFallback() {
+    const form = document.querySelector('[data-contact-form]');
+    const mail = document.querySelector('[data-fallback-mail]');
+    if (!form || !mail) return;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fd = new FormData(form);
+      const body = ['name', 'org', 'email', 'phone', 'pathway', 'message']
+        .map((key) => key + ' : ' + String(fd.get(key) || ''))
+        .join('\n');
+      window.location.href =
+        mail.href + '?subject=' + encodeURIComponent('Helvetic Vault') + '&body=' + encodeURIComponent(body);
+    });
+  }
+
+  const raw = document.getElementById('qualifier-data');
+  let data = null;
+
+  if (!raw || !raw.textContent) {
+    console.error('[contact] bloc de données « qualifier-data » absent du document.');
+  } else {
+    try {
+      data = JSON.parse(raw.textContent);
+    } catch (error) {
+      console.error('[contact] données du questionnaire illisibles :', error);
+    }
+  }
+
+  if (!data) {
+    reveal('[data-q-fallback]');
+    reveal('[data-form-fallback]');
+    attachMailtoFallback();
+  } else {
     /* ─────────── Questionnaire ─────────── */
 
     // Poids : chaque réponse pousse vers un ou plusieurs parcours.
@@ -282,10 +336,22 @@ const payload = {
       return lines.join('\n');
     }
 
+    /** Le questionnaire ne peut plus avancer : on montre la voie directe. */
+    function failQualifier(reason) {
+      console.error('[contact] questionnaire interrompu : ' + reason);
+      reveal('[data-q-fallback]');
+      [nextBtn, backBtn, restartBtn].forEach((btn) => {
+        if (btn) btn.hidden = true;
+      });
+    }
+
     function renderQuestion() {
       phase = 'choices';
       const question = data.questions[index];
-      if (!body || !question) return;
+      if (!body || !question) {
+        failQualifier('étape ' + index + ' introuvable');
+        return;
+      }
 
       progress(index + 1);
 
@@ -330,7 +396,10 @@ const payload = {
     /** Étape ouverte : deux questions dans les mots de la personne. */
     function renderOpen() {
       phase = 'open';
-      if (!body) return;
+      if (!body) {
+        failQualifier('conteneur du questionnaire absent');
+        return;
+      }
 
       progress(TOTAL);
 
@@ -386,8 +455,11 @@ const payload = {
     function renderResult() {
       phase = 'result';
       const key = score();
-      const pathway = data.pathways[key];
-      if (!body || !pathway) return;
+      const pathway = key ? data.pathways[key] : undefined;
+      if (!body || !pathway) {
+        failQualifier('aucun parcours ne correspond aux réponses');
+        return;
+      }
 
       progress(TOTAL, data.labels.resultEyebrow);
 
@@ -526,9 +598,34 @@ const payload = {
       return text.replace(/\{(\w+)\}/g, (whole, key) => (key in values ? values[key] : whole));
     }
 
+    /** Remet le bouton dans son état de départ, quoi qu'il arrive. */
+    function releaseSubmit() {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = data.form.submit;
+      }
+    }
+
+    /** Échec d'envoi : trace technique en console, voie directe à l'écran. */
+    function reportFailure(error) {
+      console.error('[contact] envoi du formulaire impossible :', error);
+      show('error', data.form.errorTitle, template(data.form.errorText, { email: data.email }));
+    }
+
+    const SEND_TIMEOUT_MS = 15000;
+
     if (form) {
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        try {
+          await submitForm();
+        } catch (error) {
+          releaseSubmit();
+          reportFailure(error);
+        }
+      });
+
+      async function submitForm() {
         const fd = new FormData(form);
 
         if (String(fd.get('website') || '').length > 0) return; // piège à robots
@@ -579,13 +676,20 @@ const payload = {
           submitBtn.textContent = data.form.sending;
         }
 
+        // Sans délai maximum, un endpoint muet laisserait le bouton bloqué sur « envoi ».
+        const abort = new AbortController();
+        const timer = setTimeout(() => abort.abort(), SEND_TIMEOUT_MS);
+
         try {
           const response = await fetch(data.endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ ...values, subject, pathwayName }),
+            signal: abort.signal,
           });
-          if (!response.ok) throw new Error('bad status');
+          if (!response.ok) {
+            throw new Error('réponse ' + response.status + ' ' + response.statusText + ' de ' + data.endpoint);
+          }
           form.reset();
           show(
             'success',
@@ -593,14 +697,14 @@ const payload = {
             template(data.form.successText, { time: data.responseTime, email: data.email }),
           );
         } catch (error) {
-          show('error', data.form.errorTitle, template(data.form.errorText, { email: data.email }));
+          reportFailure(
+            abort.signal.aborted ? new Error('délai de ' + SEND_TIMEOUT_MS + ' ms dépassé') : error,
+          );
         } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = data.form.submit;
-          }
+          clearTimeout(timer);
+          releaseSubmit();
         }
-      });
+      }
     }
   }
 </script>
