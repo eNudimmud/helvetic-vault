@@ -2,12 +2,18 @@
 import Alps from '../Alps.astro';
 import { href, t } from '../../i18n/utils';
 import { landing } from '../../i18n/landing';
-import { CONTACT, FOUNDER, type Lang } from '../../site.config';
+import { CONTACT, FOUNDER, PRICING, type Lang } from '../../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = landing[lang];
-const nav = t(lang).nav;
+const { nav, pricing } = t(lang);
+const fee = (amount: number) => amount.toLocaleString('de-CH');
+const commitments = [
+  [copy.report, pricing.tiers[0].includes[1]],
+  [copy.delivery, pricing.tiers[1].includes[3]],
+  [copy.support, pricing.tiers[1].includes[4]],
+];
 const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
 ---
 <section class="wrap opening">
@@ -16,19 +22,30 @@ const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
     <h1>{copy.title} <em>{copy.benefit}</em></h1>
     <p>{copy.intro}</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href={contact}>{copy.action} ↗</a>
-      <a class="jump" href="#estimate">{copy.estimate} ↓</a>
+      <a class="btn btn--primary" href="#estimate">{copy.estimate} ↓</a>
+      <a class="jump" href={contact}>{copy.action} ↗</a>
     </div>
-    <small>{copy.offer}</small>
+    <aside>
+      <strong>{copy.offer}</strong>
+      <p>{copy.assessment}</p>
+      <a href={href(lang,'about')}>{FOUNDER.fullName} · {FOUNDER.address} ↗</a>
+    </aside>
   </div>
   <div class="art"><Alps /></div>
 </section>
 
 <section id="estimate">
   <div class="wrap calculator">
-    <div>
-      <h2>{copy.gain}</h2>
-      <output for="cases minutes" aria-live="polite">10 h</output>
+    <div class="label">{copy.sample}</div>
+    <div class="results">
+      <div>
+        <h2>{copy.gain}</h2>
+        <output for="cases minutes" aria-live="polite">10 h</output>
+      </div>
+      <div>
+        <h2>{copy.value}</h2>
+        <output for="cases minutes rate" id="value" aria-live="polite">CHF 600</output>
+      </div>
     </div>
     <label>{copy.volume} <b>60</b>
       <input type="range" min="1" max="500" value="60" id="cases" aria-label={copy.volume} />
@@ -36,8 +53,27 @@ const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
     <label>{copy.minutes} <b>10</b>
       <input type="range" min="0" max="60" value="10" id="minutes" aria-label={copy.minutes} />
     </label>
+    <label>{copy.rate} <b>60</b>
+      <input type="range" min="0" max="300" step="5" value="60" id="rate" aria-label={copy.rate} />
+    </label>
     <small>{copy.note}</small>
+    <details>
+      <summary>{copy.compare}</summary>
+      <h3>{copy.scope} · CHF {fee(PRICING.packMin)} – {fee(PRICING.packMax)}</h3>
+      <p>{copy.caveat}</p>
+      <a href={href(lang,'pricing')}>{nav.pricing} →</a>
+    </details>
   </div>
+</section>
+
+<section class="wrap block">
+  <h2>{copy.proof}</h2>
+  <div class="examples">
+    {commitments.map(([stage,term])=><article>
+      <span>{stage}</span><h3>{term}</h3>
+    </article>)}
+  </div>
+  <a href={href(lang,'method')}>{nav.method} →</a>
 </section>
 
 <section class="wrap block">
@@ -55,7 +91,7 @@ const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
     <h3>{copy.local}</h3><p>{copy.localText}</p>
     <h3>{copy.cloud}</h3><p>{copy.cloudText}</p>
     <p>{copy.tools}</p>
-    <a href={href(lang,'method')}>{nav.method} →</a>
+
   </div>
 </section>
 <section class="wrap block pair">
@@ -66,17 +102,19 @@ const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
       <a class="btn btn--primary" href={contact}>{copy.action} ↗</a>
       <a href={href(lang,'pricing')}>{nav.pricing} →</a>
     </div>
-    <small><a href={href(lang,'about')}>{FOUNDER.fullName} · {FOUNDER.address}</a></small>
+
   </div>
 </section>
 
 <script>
   const calculator = document.querySelector('.calculator')!;
   const sliders = calculator.querySelectorAll<HTMLInputElement>('input');
+  const money = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 2 });
   const update = () => {
     sliders.forEach(input => input.closest('label')!.querySelector('b')!.textContent = input.value);
     const total = sliders[0].valueAsNumber * sliders[1].valueAsNumber;
     const minutes = total % 60;
+    calculator.querySelector<HTMLOutputElement>('#value')!.value = 'CHF ' + money.format(total * sliders[2].valueAsNumber / 60);
     calculator.querySelector('output')!.value = Math.floor(total / 60) + ' h' + (minutes ? ' ' + minutes + ' min' : '');
   };
   calculator.addEventListener('input', update);
@@ -87,7 +125,17 @@ const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
 <style>
   .opening,.pair,.examples,.calculator {display:grid;gap:clamp(2rem,4vw,4rem)}
   .opening,.block {padding-block:clamp(3rem,6vw,6rem)}
-  .opening {align-items:center}
+  .opening {align-items:center;padding-block:clamp(2rem,4vw,4rem)}
+  aside {margin-top:1.6rem;border-left:2px solid var(--accent);padding-left:1rem;font-size:.92rem}
+  .opening aside p {margin:.35rem 0;font-size:.94rem;max-width:56ch}
+  aside a {font-size:.85rem}
+  .calculator .label {color:#ff9278;grid-column:1/-1;margin:0}
+  .results {display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:1rem;border-bottom:1px solid #53534c;padding-bottom:1.45rem;margin-bottom:.5rem}
+  .calculator details {grid-column:1/-1;border-top:1px solid #53534c;margin-top:.5rem}
+  summary {cursor:pointer;padding:1rem 0;font-weight:600}
+  details p,details a {color:#e5e5de}
+  @media(max-width:600px){.results {grid-template-columns:1fr}}
+  @media(max-width:849px){.opening .art {max-width:310px}}
   .label,article span {font:600 .77rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
   .label {margin-bottom:1.35rem}
   .label:before {content:'+';margin-right:.65rem;font-size:1.25em}
