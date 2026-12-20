@@ -524,6 +524,19 @@ const de: Dict = {
     ],
   },
 
+  dasa: {
+    eyebrow: 'Die Erstanalyse',
+    title: 'Welches Problem soll die Automatisierung lösen?',
+    lede: 'Diese vier Schritte nach Ryan Schuetter (Koerner Office, August 2026) strukturieren unser Erstgespräch.',
+    letters: [
+      { letter: 'D', title: 'Diagnose', text: 'Wir prüfen, wo eine wiederkehrende Aufgabe andere Arbeiten aufhält und warum.' },
+      { letter: 'A', title: 'Ausformulieren', text: 'Sie beschreiben das Problem in Ihren eigenen Worten und sagen, was sich ändern soll.' },
+      { letter: 'S', title: 'Systematisieren', text: 'Wir halten den Ablauf, die Regeln und die Ausnahmen fest, damit das Team bei jedem Vorgang gleich vorgehen kann.' },
+      { letter: 'A', title: 'Automatisieren', text: 'Erst dann verbinden wir Ihre Werkzeuge und setzen dort KI ein, wo sie hilft.' },
+    ],
+    note: 'Im kostenlosen Erstgespräch (45 Minuten) bearbeiten wir die ersten beiden Schritte per Video oder vor Ort. Danach entscheiden wir gemeinsam, ob sich die weiteren Schritte lohnen.',
+  },
+
   pricing: {
     eyebrow: 'Preise',
     title: 'Im Voraus angekündigte Pauschalen. Kein verstecktes Software-Abo.',

@@ -523,6 +523,19 @@ const en: Dict = {
     ],
   },
 
+  dasa: {
+    eyebrow: 'The initial assessment',
+    title: 'What problem should automation solve?',
+    lede: 'These four steps from Ryan Schuetter (Koerner Office, August 2026) guide our initial assessment.',
+    letters: [
+      { letter: 'D', title: 'Diagnose', text: 'We look at what a recurring task holds up elsewhere in your business and why.' },
+      { letter: 'A', title: 'Articulate', text: 'You describe the problem in your own words and explain what needs to change.' },
+      { letter: 'S', title: 'Systematise', text: 'We document the steps, rules and exceptions so your team can handle each case consistently.' },
+      { letter: 'A', title: 'Automate', text: 'Once the process is clear, we connect your tools and use AI where it helps.' },
+    ],
+    note: 'The free 45-minute assessment covers the first two steps by video or on site. We then decide together whether the next two are worth pursuing.',
+  },
+
   pricing: {
     eyebrow: 'Pricing',
     title: 'Fixed prices announced upfront. No hidden software subscription.',

@@ -9,6 +9,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
+const prompt = {
+  fr: 'Quelle tâche souhaitez-vous automatiser et à quelle fréquence ? Le questionnaire est facultatif. Merci de ne joindre aucune donnée confidentielle.',
+  en: 'Which task would you like to automate and how often do you do it? The questionnaire is optional. Leave out confidential details.',
+  de: 'Welche Aufgabe möchten Sie automatisieren und wie oft fällt sie an? Der Fragebogen ist freiwillig. Bitte keine vertraulichen Daten angeben.',
+}[lang];
 const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
 
 /** Tout ce dont le script client a besoin, sérialisé une seule fois. */
@@ -118,7 +123,7 @@ const payload = {
   <div class="wrap narrow" id="formulaire" style="scroll-margin-top:5rem">
     <div class="section-head">
       <h2>{dict.form.title}</h2>
-      <p class="lede" style="margin-top:0.75rem">{dict.form.lede}</p>
+      <p class="lede" style="margin-top:0.75rem">{prompt}</p>
     </div>
 
     <div class="notice" style="margin-bottom:1.75rem">
