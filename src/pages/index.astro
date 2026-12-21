@@ -5,9 +5,11 @@
  * doublée d'un lien visible si le navigateur bloque le refresh.
  */
 import { SITE } from '../site.config';
-import { href } from '../i18n/utils';
+import { absolute, href, t } from '../i18n/utils';
 
 const target = href(SITE.defaultLang, 'home');
+const seo = t(SITE.defaultLang).seo.home;
+const image = absolute(import.meta.env.BASE_URL + 'vault-fr.jpg');
 ---
 
 <!doctype html>
@@ -16,7 +18,14 @@ const target = href(SITE.defaultLang, 'home');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={target} />
+    <link rel="canonical" href={absolute(target)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={absolute(target)} />
+    <meta property="og:title" content={SITE.name + ' — ' + seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
     <meta name="robots" content="noindex" />
     <title>Helvetic Vault</title>
   </head>
