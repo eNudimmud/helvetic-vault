@@ -1,4 +1,5 @@
 ---
+import { landing, fields } from '../../i18n/landing';
 import { href, t } from '../../i18n/utils';
 import { CONTACT, FORM, type Lang } from '../../site.config';
 import { PATHWAY_KEYS } from '../../i18n/routes';
@@ -10,15 +11,24 @@ interface Props {
 const { lang } = Astro.props;
 const dict = t(lang);
 const prompt = {
-  fr: 'Quelle tâche souhaitez-vous automatiser et à quelle fréquence ? Le questionnaire est facultatif. Merci de ne joindre aucune donnée confidentielle.',
-  en: 'Which task would you like to automate and how often do you do it? The questionnaire is optional. Leave out confidential details.',
-  de: 'Welche Aufgabe möchten Sie automatisieren und wie oft fällt sie an? Der Fragebogen ist freiwillig. Bitte keine vertraulichen Daten angeben.',
+  fr: 'Que voudriez-vous pouvoir déléguer ou réaliser ? Parlez-moi du résultat recherché et de vos outils, sans données confidentielles. Le questionnaire est facultatif.',
+  en: 'What would you like to delegate or make possible? Describe your goal and your tools without confidential details. The questionnaire is optional.',
+  de: 'Was möchten Sie delegieren oder erreichen? Beschreiben Sie Ihr Ziel und Ihre Werkzeuge ohne vertrauliche Daten. Der Fragebogen ist freiwillig.',
 }[lang];
+const copy = landing[lang];
 const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
 
 /** Tout ce dont le script client a besoin, sérialisé une seule fois. */
 const payload = {
-  questions: dict.qualifier.questions,
+  areas: Object.fromEntries(fields.map(key => [key, copy.subject.replace('{area}', copy.areas[key][0])])),
+  questions: dict.qualifier.questions.map(q => q.id === 'goal' ? {
+    ...q,
+    options: [
+      ...fields.map(key => ({value:key,label:copy.areas[key][0]})),
+      ...q.options.filter(opt => opt.value === 'agent' || opt.value === 'process'),
+      { value: 'other', label: copy.anything },
+    ],
+  } : q),
   labels: dict.qualifier,
   open: dict.qualifier.open,
   form: dict.form,
@@ -45,6 +55,10 @@ const payload = {
     <span class="eyebrow">{dict.contact.eyebrow}</span>
     <h1 style="max-width:20ch">{dict.contact.title}</h1>
     <p class="lede" style="margin-top:1.25rem">{dict.contact.lede}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#formulaire">{dict.form.title} ↓</a>
+      <a class="btn btn--ghost" href="#questionnaire">{dict.services.allCta} ↓</a>
+    </div>
     <div class="notice" style="margin-top:1.75rem;max-width:52ch">
       <p>{dict.contact.availability}</p>
     </div>
@@ -204,6 +218,11 @@ const payload = {
   if (raw && raw.textContent) {
     const data = JSON.parse(raw.textContent);
 
+    const area = new URLSearchParams(location.search).get('area');
+    const message = document.querySelector<HTMLTextAreaElement>('[data-contact-form] textarea[name="message"]');
+    const subject = area && Object.prototype.hasOwnProperty.call(data.areas, area) ? data.areas[area] : '';
+    if (message && !message.value && subject) message.value = subject + '\n\n';
+
     /* ─────────── Questionnaire ─────────── */
 
     // Poids : chaque réponse pousse vers un ou plusieurs parcours.
@@ -215,20 +234,25 @@ const payload = {
         sme: { enterprise: 3 },
       },
       goal: {
-        admin: { discovery: 2, operations: 1 },
-        clients: { operations: 2 },
+        sales: { operations: 1 },
+        research: { operations: 1 },
+        creative: { operations: 1 },
+        planning: { operations: 1 },
+        operations: { operations: 2 },
+        support: { operations: 1 },
+        engineering: { operations: 1, enterprise: 1 },
         agent: { web3: 3 },
         process: { enterprise: 2, operations: 1 },
       },
       level: {
         none: { discovery: 2 },
         some: { discovery: 1, operations: 1 },
-        building: { web3: 1, enterprise: 1 },
+        building: { enterprise: 1 },
       },
       data: {
         standard: {},
         sensitive: { operations: 1, enterprise: 1 },
-        regulated: { web3: 2, enterprise: 1 },
+        regulated: { enterprise: 1 },
       },
       horizon: {
         now: {},
@@ -444,8 +468,8 @@ const payload = {
       if (pathwaySelect) pathwaySelect.value = key;
 
       const messageField = document.querySelector('[data-contact-form] textarea[name="message"]');
-      if (messageField && !messageField.value.trim()) {
-        messageField.value = summary() + '\n\n';
+      if (messageField && (!messageField.value.trim() || messageField.value.trim() === subject)) {
+        messageField.value = [subject, summary()].filter(Boolean).join('\n\n') + '\n\n';
       }
     }
 

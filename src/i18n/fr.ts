@@ -243,7 +243,7 @@ const fr = {
       'Aucun format propriétaire, aucune licence de revente, aucune dépendance à moi',
     ],
     stackTitle: 'Ce qui tourne, et où',
-    stackLede: "Trois briques, nommées. Aucune n'est un service que je vous revends : deux sont sous licence libre, la troisième est un logiciel gratuit que vous installez chez vous.",
+    stackLede: "Je combine un système de contrôle, des agents IA et une base de connaissances que vos équipes peuvent reprendre.",
     stack: [
       {
         name: 'E-NKI-Engine',
@@ -251,9 +251,9 @@ const fr = {
         text: "Le code que j'ai écrit : périmètre, signature, journal chaîné. Licence MIT, dépôt public, remis avec le mandat.",
       },
       {
-        name: 'Hermes — Nous Research',
-        role: 'les modèles de langage',
-        text: "Des modèles à poids ouverts. Je m'appuie dessus sans être lié à personne : le moteur ne dépend d'aucun fournisseur en particulier, et le modèle se remplace sans réécrire vos automatisations.",
+        name: 'Hermes Agent — Nous Research',
+        role: "la coordination des agents",
+        text: "Hermes répartit le travail entre agents spécialisés, réutilise les procédures validées et reprend le suivi à l’échéance. Je développe les connexions à vos outils et choisis avec vous les modèles adaptés à chaque mission.",
       },
       {
         name: 'Obsidian',
@@ -262,17 +262,17 @@ const fr = {
       },
     ],
     deployTitle: 'Deux modes, et ce qui sort dans chacun',
-    deployLede: "La différence n'est pas technique, elle est juridique. Autant la poser clairement avant de signer.",
+    deployLede: "On peut combiner les deux modes en séparant les tâches et les accès. Le choix du modèle et les données transmises sont définis pour chaque étape.",
     deploy: [
       {
         name: 'Tout en local',
-        flow: 'Rien ne sort de votre machine',
-        text: "Le modèle tourne sur votre matériel. Aucun texte n'est transmis à qui que ce soit. C'est plus lent et le modèle est plus petit — mais c'est le seul mode où « vos données ne sortent pas » est littéralement vrai. C'est le mode par défaut dès qu'il y a des données de clients ou de patients.",
+        flow: "Traitement sur votre infrastructure",
+        text: "Le modèle fonctionne sur votre matériel. Pour un fonctionnement entièrement local, nous vérifions aussi le stockage, les sauvegardes, les connexions des outils et les services auxiliaires.",
       },
       {
         name: 'Modèle distant',
-        flow: 'Le texte soumis au modèle sort · vos fichiers restent chez vous',
-        text: "Le modèle tourne chez un fournisseur. Votre mémoire et vos documents restent sur votre disque, mais ce qui est soumis au modèle pour être traité, lui, est transmis. Cela exige un contrat de sous-traitance et figure à votre registre. Je ne présenterai jamais ce mode comme « local ».",
+        flow: "Transmission au fournisseur choisi",
+        text: "Le fournisseur reçoit les données soumises au modèle, y compris les extraits de documents. Avant le déploiement, nous précisons ce qui peut être transmis et les conditions de traitement.",
       },
     ],
     limitsTitle: "Ce que ça ne fait pas encore",
@@ -287,8 +287,8 @@ const fr = {
 
   services: {
     eyebrow: 'Accompagnements',
-    title: 'Quatre parcours. Vous êtes forcément dans l\'un d\'eux.',
-    lede: "Chaque parcours part d'une situation réelle, pas d'un catalogue de technologies. Si vous hésitez entre deux, le questionnaire de qualification tranche en trois minutes.",
+    title: "Quel accompagnement vous convient ?",
+    lede: "Vous pouvez commencer par une tâche, relier plusieurs métiers ou construire un système sur mesure. Ces parcours servent de points de départ.",
     cta: 'Voir le parcours',
     deliverablesTitle: 'Ce que vous recevez',
     examplesTitle: 'Exemples concrets',
@@ -299,8 +299,8 @@ const fr = {
     discovery: {
       name: 'Découverte',
       for: 'Artisan · indépendant · commerce de proximité · exploitation agricole',
-      promise: "Vous n'y connaissez rien en IA, et ce n'est pas un problème.",
-      lede: "On ne commence pas par la technologie. On commence par la liste des choses qui vous prennent du temps le dimanche soir.",
+      promise: "Déléguer une première mission à l’IA.",
+      lede: "On identifie un résultat utile, les outils à relier et les décisions que vous souhaitez garder.",
       fears: [
         {
           q: 'Est-ce que je vais perdre le contrôle de mon entreprise ?',
@@ -334,8 +334,8 @@ const fr = {
     },
     operations: {
       name: 'Opérations',
-      for: "Bureau d'architectes · fiduciaire · cabinet · commerce avec équipe",
-      promise: 'Vos processus tournent pendant que vous travaillez, sans casser ce qui marche déjà.',
+      for: "Création · vente · terrain · gestion · service client",
+      promise: "Relier vos équipes et vos outils, de la demande au résultat.",
       lede: "Vous avez déjà des outils et des habitudes. L'enjeu n'est pas de tout remplacer, c'est de brancher l'automatisation entre les outils existants sans interrompre l'activité.",
       fears: [
         {
@@ -407,7 +407,7 @@ const fr = {
     },
     enterprise: {
       name: 'Entreprise',
-      for: 'PME de 20 à 100 personnes · processus historiques · plusieurs services',
+      for: "Plusieurs équipes, sites ou systèmes",
       promise: 'Un périmètre étroit, prouvé sur un service, puis étendu — jamais un big bang.',
       lede: "Le risque chez vous n'est pas technique, il est organisationnel : un système historique que personne ne veut toucher, un ROI difficile à défendre, et une gouvernance à tenir.",
       fears: [
@@ -445,19 +445,19 @@ const fr = {
 
   method: {
     eyebrow: 'Notre méthode',
-    title: "Un agent qui affirme n'est pas une preuve. Un agent qui montre son travail, oui.",
-    lede: "La grille préparé / observé / vérifié est notre standard interne. Elle sépare ce que le système a l'intention de faire, ce qu'il a fait, et ce qu'un humain a contrôlé. C'est ce qui rend une automatisation défendable.",
+    title: "Vous pouvez vérifier chaque étape.",
+    lede: "Nous définissons le résultat attendu et la façon de le mesurer. Vous voyez ce que l’agent prépare, ce qu’il fait et ce qui nécessite une validation.",
     stepsTitle: 'Le déroulé, du premier appel à la mise en service',
     steps: [
       {
         title: 'Diagnostic',
         duration: '45 min · offert',
-        text: "On regarde votre semaine type et on liste ce qui est répétitif. Vous repartez avec une cartographie écrite, même si on ne travaille pas ensemble.",
+        text: "On définit le résultat recherché et les contraintes. Je vous remets un bilan écrit sous trois jours, même si vous ne poursuivez pas.",
       },
       {
         title: 'Cadrage',
         duration: '1 semaine',
-        text: "Un seul processus est choisi : celui qui a le meilleur rapport temps gagné / risque. Le périmètre, les limites de l'agent et les indicateurs sont écrits avant toute ligne de code.",
+        text: "Nous choisissons une première mission et les indicateurs utiles, comme les rendez-vous obtenus, les créations validées ou les délais tenus. Les autorisations sont écrites avant le développement.",
       },
       {
         title: 'Construction',
@@ -702,14 +702,14 @@ const fr = {
 
   contact: {
     eyebrow: 'Contact',
-    title: 'Trois minutes pour savoir par où commencer.',
-    lede: "Répondez à cinq questions : je vous oriente vers le bon parcours et je prépare l'entretien avec votre contexte en tête. Aucun compte à créer.",
+    title: "Parlons de votre projet.",
+    lede: "Décrivez votre idée librement ou laissez-vous guider par cinq questions.",
     directTitle: 'Ou directement',
     directText: 'Si vous savez déjà ce que vous voulez, écrivez-moi.',
     emailLabel: 'E-mail',
     phoneLabel: 'Téléphone',
     bookLabel: 'Réserver un créneau',
-    availability: "Diagnostics toute l'année. Nouveaux chantiers à partir de novembre : je suis en pleine saison de récolte jusque-là, et je préfère l'annoncer que vous le faire subir.",
+    availability: "Diagnostic offert toute l’année. Nous confirmons ensemble la date de démarrage avant tout engagement.",
     responsePrefix: 'Réponse sous',
   },
 
@@ -737,19 +737,19 @@ const fr = {
         id: 'org',
         legend: 'Votre structure, aujourd\'hui',
         options: [
-          { value: 'artisan', label: 'Indépendant, artisan, commerce ou exploitation — moins de 5 personnes' },
-          { value: 'service', label: 'PME de service avec une équipe — 5 à 20 personnes' },
+          { value: 'artisan', label: "Indépendant ou équipe de moins de 5 personnes" },
+          { value: 'service', label: "Équipe de 5 à 19 personnes" },
           { value: 'web3', label: 'Startup blockchain, DAO ou protocole' },
-          { value: 'sme', label: 'Entreprise de 20 à 100 personnes, plusieurs services' },
+          { value: 'sme', label: "Entreprise de 20 personnes ou plus" },
         ],
       },
       {
         id: 'goal',
-        legend: 'Ce qui vous prend le plus de temps',
+        legend: "Quel résultat recherchez-vous en priorité ?",
         options: [
           { value: 'admin', label: 'Administratif : commandes, factures, saisie, paperasse' },
           { value: 'clients', label: 'Relation client : devis, relances, réservations, support' },
-          { value: 'agent', label: 'Surveillance et opérations autonomes, y compris on-chain' },
+          { value: 'agent', label: "Automatisation Web3 et opérations sur blockchain" },
           { value: 'process', label: 'Processus internes entre plusieurs outils ou services' },
         ],
       },
@@ -791,7 +791,7 @@ const fr = {
     email: 'E-mail',
     phone: 'Téléphone (facultatif)',
     message: 'Votre situation en quelques lignes',
-    messagePlaceholder: 'Ce qui vous prend du temps, ce que vous avez déjà essayé, votre échéance…',
+    messagePlaceholder: "Le résultat que vous visez, vos outils actuels, ce qui vous freine…",
     pathway: 'Parcours',
     consent:
       "J'accepte que ces informations soient utilisées pour me recontacter. Elles ne sont ni revendues, ni utilisées à d'autres fins.",
@@ -855,7 +855,7 @@ const fr = {
   },
 
   footer: {
-    tagline: 'On ne se précipite pas, on cultive.',
+    tagline: "Votre IA. Vos règles.",
     nav: 'Navigation',
     legalNav: 'Informations légales',
     contactNav: 'Contact',
@@ -943,9 +943,8 @@ const fr = {
 
   seo: {
     home: {
-      title: 'Automatisation par agents IA pour PME suisses',
-      description:
-        "Accompagnement des PME suisses vers l'automatisation par agents IA. Diagnostic offert, forfaits annoncés à l'avance, chaque livrable vérifié et signé par un humain. Canton de Vaud.",
+      title: "Agents IA sur mesure pour entreprises suisses",
+      description: "Votre IA. Vos règles. De la prospection à la création visuelle et au pilotage de projets, automatisez votre activité en local, dans le cloud ou en mode hybride.",
     },
     services: {
       title: 'Nos accompagnements — quatre parcours',

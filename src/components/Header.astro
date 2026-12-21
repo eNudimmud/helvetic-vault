@@ -2,6 +2,7 @@
 import { href, t } from '../i18n/utils';
 import { SITE, CONTACT, type Lang } from '../site.config';
 import type { PageKey, PathwayKey } from '../i18n/routes';
+import { landing } from '../i18n/landing';
 import LangSwitcher from './LangSwitcher.astro';
 
 interface Props {
@@ -13,7 +14,8 @@ interface Props {
 const { lang, pageKey, pathway } = Astro.props;
 const dict = t(lang);
 
-const links: { key: PageKey; label: string }[] = [
+const links: { key: PageKey; label: string; hash?: string }[] = [
+  { key: 'home', label: landing[lang].themes, hash: '#automations' },
   { key: 'services', label: dict.nav.services },
   { key: 'method', label: dict.nav.method },
   { key: 'pricing', label: dict.nav.pricing },
@@ -37,7 +39,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact') + '#formulaire';
     <nav class="nav" aria-label={dict.nav.menu}>
       {
         links.map((link) => (
-          <a href={href(lang, link.key)} aria-current={link.key === pageKey ? 'page' : undefined}>
+          <a href={(link.hash && pageKey === 'home' ? '' : href(lang, link.key)) + (link.hash ?? '')} aria-current={!link.hash && link.key === pageKey ? 'page' : undefined}>
             {link.label}
           </a>
         ))
@@ -57,7 +59,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact') + '#formulaire';
     <div class="mobile-nav" id="mobile-nav" data-open="false">
       {
         links.map((link) => (
-          <a href={href(lang, link.key)} aria-current={link.key === pageKey ? 'page' : undefined}>
+          <a href={(link.hash && pageKey === 'home' ? '' : href(lang, link.key)) + (link.hash ?? '')} aria-current={!link.hash && link.key === pageKey ? 'page' : undefined}>
             {link.label}
           </a>
         ))
@@ -72,6 +74,17 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact') + '#formulaire';
   const panel = document.getElementById('mobile-nav');
 
   if (toggle && panel) {
+    const close = () => {
+      panel.dataset.open = 'false';
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+    panel.addEventListener('click', close);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && panel.dataset.open === 'true') {
+        close();
+        toggle.focus();
+      }
+    });
     toggle.addEventListener('click', () => {
       const open = panel.dataset.open === 'true';
       panel.dataset.open = open ? 'false' : 'true';

@@ -245,7 +245,7 @@ const en: Dict = {
       'No proprietary format, no resale licence, no dependency on me',
     ],
     stackTitle: 'What runs, and where',
-    stackLede: 'Three components, named. None of them is a service I resell to you: two are open source, the third is free software you install on your own machine.',
+    stackLede: "I combine execution controls, AI agents and a knowledge base your team can maintain.",
     stack: [
       {
         name: 'E-NKI-Engine',
@@ -253,9 +253,9 @@ const en: Dict = {
         text: 'The code I wrote: scope, signature, chained log. MIT licence, public repository, handed over with the mandate.',
       },
       {
-        name: 'Hermes — Nous Research',
-        role: 'the language models',
-        text: 'Open-weights models. I build on them without being tied to anyone: the engine depends on no particular provider, and the model can be swapped without rewriting your automations.',
+        name: 'Hermes Agent — Nous Research',
+        role: "agent coordination",
+        text: "Hermes coordinates specialised agents, reuses approved procedures and follows up on schedule. I build connections to your tools and help you select a model for each job.",
       },
       {
         name: 'Obsidian',
@@ -264,17 +264,17 @@ const en: Dict = {
       },
     ],
     deployTitle: 'Two modes, and what leaves in each',
-    deployLede: 'The difference is not technical, it is legal. Better to settle it before signing.',
+    deployLede: "The two approaches can work together with separate tasks and permissions. We specify the model and data flows for each step.",
     deploy: [
       {
         name: 'Fully local',
-        flow: 'Nothing leaves your machine',
-        text: 'The model runs on your hardware. No text is transmitted to anyone. It is slower and the model is smaller — but it is the only mode in which "your data does not leave" is literally true. It is the default as soon as client or patient data is involved.',
+        flow: "Processing on your infrastructure",
+        text: "The model runs on your hardware. For an entirely local setup, we also check storage, backups, connected tools and supporting services.",
       },
       {
         name: 'Remote model',
-        flow: 'The text submitted to the model leaves · your files stay with you',
-        text: 'The model runs at a provider. Your memory and your documents stay on your disk, but whatever is submitted to the model for processing is transmitted. That requires a processing agreement and appears in your register. I will never describe this mode as "local".',
+        flow: "Processing by your chosen provider",
+        text: "The provider receives the inputs sent to the model, including document excerpts. Before deployment, we specify what can be transmitted and the processing terms.",
       },
     ],
     limitsTitle: 'What it does not do yet',
@@ -289,8 +289,8 @@ const en: Dict = {
 
   services: {
     eyebrow: 'Services',
-    title: "Four pathways. One of them is yours.",
-    lede: "Each pathway starts from a real situation, not a technology catalogue. If you're hesitating between two, the qualification questionnaire settles it in three minutes.",
+    title: "What kind of support do you need?",
+    lede: "Start with one task, connect teams or build a custom system. These options give you a starting point.",
     cta: 'View this pathway',
     deliverablesTitle: 'What you get',
     examplesTitle: 'Concrete examples',
@@ -301,8 +301,8 @@ const en: Dict = {
     discovery: {
       name: 'Discovery',
       for: 'Craftspeople · sole traders · local shops · farms',
-      promise: "You know nothing about AI, and that's fine.",
-      lede: "We don't start with technology. We start with the list of things eating your Sunday evening.",
+      promise: "Delegate a first assignment to AI.",
+      lede: "We agree on a useful outcome, which tools to connect and what stays in your hands.",
       fears: [
         {
           q: 'Will I lose control of my business?',
@@ -336,8 +336,8 @@ const en: Dict = {
     },
     operations: {
       name: 'Operations',
-      for: 'Architecture practices · accountants · firms · shops with staff',
-      promise: "Your processes run while you work, without breaking what already works.",
+      for: "Creative · sales · field operations · administration · support",
+      promise: "Connect teams and tools from request to delivery.",
       lede: "You already have tools and habits. The point isn't to replace them, it's to slot automation between the existing tools without interrupting the business.",
       fears: [
         {
@@ -409,7 +409,7 @@ const en: Dict = {
     },
     enterprise: {
       name: 'Enterprise',
-      for: 'SMEs of 20 to 100 people · legacy processes · several departments',
+      for: "Multiple teams, sites or systems",
       promise: 'A narrow perimeter, proven in one department, then extended — never a big bang.',
       lede: 'Your risk is organisational rather than technical: a legacy system nobody wants to touch, a hard-to-defend ROI, and governance that has to hold.',
       fears: [
@@ -447,19 +447,19 @@ const en: Dict = {
 
   method: {
     eyebrow: 'Our method',
-    title: 'An agent that asserts is not evidence. An agent that shows its work is.',
-    lede: 'The prepared / observed / verified grid is our internal standard. It separates what the system intended to do, what it did, and what a human checked. That is what makes an automation defensible.',
+    title: "You can verify every step.",
+    lede: "We define a target and how to measure it. You see what the agent prepares, what it does and what requires approval.",
     stepsTitle: 'How it runs, from the first call to going live',
     steps: [
       {
         title: 'Assessment',
         duration: '45 min · free',
-        text: "We look at your typical week and list what repeats. You leave with a written map, whether or not we work together.",
+        text: "We define your goal and constraints. Within three days I send a written assessment, even if you stop there.",
       },
       {
         title: 'Scoping',
         duration: '1 week',
-        text: "One process is chosen: the best ratio of time saved to risk. Scope, agent boundaries and success indicators are written down before a line of code exists.",
+        text: "We select the first assignment and agree on the right measures, such as meetings booked, output approved or deadlines met. We document permissions before development.",
       },
       {
         title: 'Build',
@@ -688,14 +688,14 @@ const en: Dict = {
 
   contact: {
     eyebrow: 'Contact',
-    title: 'Three minutes to know where to start.',
-    lede: 'Answer five questions: I point you to the right pathway and prepare the call with your context in mind. No account to create.',
+    title: "Let’s talk about your project.",
+    lede: "Tell me about your idea or use five questions to get started.",
     directTitle: 'Or directly',
     directText: 'If you already know what you want, write to me.',
     emailLabel: 'Email',
     phoneLabel: 'Phone',
     bookLabel: 'Book a slot',
-    availability: 'Assessments all year round. New projects from November: I am in the middle of harvest season until then, and I would rather say so than have you find out.',
+    availability: "Free consultations year-round. We confirm the start date before you commit.",
     responsePrefix: 'Reply within',
   },
 
@@ -723,19 +723,19 @@ const en: Dict = {
         id: 'org',
         legend: 'Your organisation today',
         options: [
-          { value: 'artisan', label: 'Sole trader, craftsperson, shop or farm — fewer than 5 people' },
-          { value: 'service', label: 'Service SME with a team — 5 to 20 people' },
+          { value: 'artisan', label: "Independent professional or team of fewer than 5" },
+          { value: 'service', label: "Team of 5 to 19" },
           { value: 'web3', label: 'Blockchain startup, DAO or protocol' },
-          { value: 'sme', label: 'Company of 20 to 100 people, several departments' },
+          { value: 'sme', label: "Company of 20 or more" },
         ],
       },
       {
         id: 'goal',
-        legend: 'What takes up most of your time',
+        legend: "Which outcome matters most to you?",
         options: [
           { value: 'admin', label: 'Admin: orders, invoices, data entry, paperwork' },
           { value: 'clients', label: 'Client relationship: quotes, follow-ups, bookings, support' },
-          { value: 'agent', label: 'Monitoring and autonomous operations, including on-chain' },
+          { value: 'agent', label: "Web3 and blockchain automation" },
           { value: 'process', label: 'Internal processes across several tools or departments' },
         ],
       },
@@ -777,7 +777,7 @@ const en: Dict = {
     email: 'Email',
     phone: 'Phone (optional)',
     message: 'Your situation in a few lines',
-    messagePlaceholder: "What takes your time, what you've already tried, your timeline…",
+    messagePlaceholder: "Your goal, current tools and what is holding you back…",
     pathway: 'Pathway',
     consent:
       'I agree that these details may be used to get back to me. They are never sold or used for anything else.',
@@ -843,7 +843,7 @@ const en: Dict = {
   },
 
   footer: {
-    tagline: "We don't rush, we cultivate.",
+    tagline: "Your AI. Your rules.",
     nav: 'Navigation',
     legalNav: 'Legal',
     contactNav: 'Contact',
@@ -931,9 +931,8 @@ const en: Dict = {
 
   seo: {
     home: {
-      title: 'AI agent automation for Swiss SMEs',
-      description:
-        'Helping Swiss SMEs automate with AI agents. Free assessment, fixed prices announced upfront, every deliverable checked and signed by a human. Canton of Vaud.',
+      title: "Custom AI agents for Swiss businesses",
+      description: "Your AI. Your rules. Automate sales, creative production and project coordination with custom AI agents on your infrastructure, in the cloud or both.",
     },
     services: {
       title: 'Our services — four pathways',
