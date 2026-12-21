@@ -44,20 +44,6 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
   </div>
 </section>
 
-<section class="section section--dark">
-  <div class="wrap grid grid--2" style="align-items:start">
-    <div>
-      <span class="eyebrow">{dict.method.ledgerTitle}</span>
-      <h2>{dict.hero.ledgerTitle}</h2>
-      <p class="lede" style="margin-top:1rem">{dict.hero.ledgerCaption}</p>
-      <div class="btn-row">
-        <a class="btn btn--light" href={ENGINE.repo} rel="noopener">{dict.engine.repoCta}</a>
-      </div>
-    </div>
-    <Ledger lang={lang} id="engine" />
-  </div>
-</section>
-
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -104,6 +90,13 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
     <ul class="ticks" style="margin-top:1.5rem">
       {dict.engine.own.map((item) => <li>{item}</li>)}
     </ul>
+    <div class="faq" style="margin-top:2rem">
+      <details>
+        <summary>{dict.method.ledgerTitle}</summary>
+        <p class="faq__answer">{dict.hero.ledgerCaption}</p>
+        <Ledger lang={lang} id="engine" />
+      </details>
+    </div>
   </div>
 </section>
 

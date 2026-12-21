@@ -25,8 +25,7 @@ const fr = {
     ctaSecondary: 'Je ne sais pas par où commencer',
     note: 'Diagnostic offert · 45 minutes · sans engagement',
     ledgerTitle: "Trois exemples, tirés de la même exploitation",
-    ledgerCaption:
-      "C'est la seule chose que je vends : vous voyez ce que l'agent a proposé, ce qu'il a réellement fait, et qui l'a validé.",
+    ledgerCaption: "Ces trois exemples agricoles illustrent la différence entre une action proposée, son exécution et la vérification humaine.",
   },
 
   ledger: {
@@ -298,7 +297,7 @@ const fr = {
   pathways: {
     discovery: {
       name: 'Découverte',
-      for: 'Artisan · indépendant · commerce de proximité · exploitation agricole',
+      for: "Indépendants et petites équipes",
       promise: "Déléguer une première mission à l’IA.",
       lede: "On identifie un résultat utile, les outils à relier et les décisions que vous souhaitez garder.",
       fears: [
@@ -308,7 +307,7 @@ const fr = {
         },
         {
           q: 'Est-ce que ça va remplacer mes employés ?',
-          a: "Ce n'est pas ce que je vends. J'automatise de la saisie, de la relance, de la mise en forme — les tâches que personne n'a envie de faire. La main-d'œuvre qualifiée reste le goulot d'étranglement, et elle le restera.",
+          a: "Vous choisissez ce que vous déléguez. Les agents peuvent prendre en charge une mission complète, et vos collaborateurs gardent la main sur les décisions et les exceptions que vous leur réservez.",
         },
         {
           q: 'Je n\'y comprends rien à l\'informatique.',
@@ -320,16 +319,16 @@ const fr = {
         },
       ],
       deliverables: [
-        'Cartographie de vos tâches répétitives, chiffrée en heures par mois',
-        'Un premier processus automatisé de bout en bout (le plus rentable, pas le plus spectaculaire)',
+        "Un objectif et des indicateurs définis avec vous",
+        "Une première mission automatisée de bout en bout",
         'Une page de mode d\'emploi en français simple, sans jargon',
         'Un bouton d\'arrêt : vous coupez tout, seul, en une action',
       ],
       examples: [
-        'Commandes clients reçues par e-mail, WhatsApp et téléphone → une seule liste consolidée chaque matin',
-        'Bons de livraison et factures générés et envoyés automatiquement',
-        'Relance des impayés, rédigée mais jamais envoyée sans votre accord',
-        'Suivi des heures et des livraisons, prêt pour le fiduciaire en fin de mois',
+        "Repérer les prospects pertinents et préparer une prise de contact adaptée",
+        "Décliner un visuel validé dans les formats de votre campagne",
+        "Rassembler les informations utiles avant chaque rendez-vous",
+        "Transformer les décisions d’une réunion en tâches et suivre les échéances",
       ],
     },
     operations: {
@@ -356,17 +355,17 @@ const fr = {
         },
       ],
       deliverables: [
-        'Automatisation de 2 à 4 processus métier (devis, facturation, relances, réservations, support de premier niveau)',
-        'Intégration avec vos outils actuels plutôt que remplacement',
+        "Automatisation de 2 à 4 processus choisis avec vos équipes",
+        "Connexion à vos logiciels existants",
         'Registre des traitements et documentation de conformité nLPD / RGPD',
         'Tableau de bord mensuel préparé / observé / vérifié',
       ],
       examples: [
-        'Prise de rendez-vous et rappels automatiques, avec gestion des annulations',
-        'Devis générés depuis un formulaire, relancés à J+7 et J+21',
-        'Réponses de premier niveau rédigées par l\'agent, envoyées par votre équipe',
-        'Rapprochement des paiements et relance des impayés',
-        'Soumissions, métrés et procès-verbaux de chantier : extraction, mise en forme, relances',
+        "Vente · qualifier les prospects, préparer les offres et suivre les réponses",
+        "Communication · du brief à la production des images et vidéos, avec validation avant diffusion",
+        "Chantiers · recalculer le planning après un retard de livraison et prévenir les équipes concernées",
+        "Veille · croiser les sources et attribuer les actions à mener",
+        "Service client · retrouver le contexte, préparer la réponse et suivre la résolution",
       ],
     },
     web3: {
@@ -408,8 +407,8 @@ const fr = {
     enterprise: {
       name: 'Entreprise',
       for: "Plusieurs équipes, sites ou systèmes",
-      promise: 'Un périmètre étroit, prouvé sur un service, puis étendu — jamais un big bang.',
-      lede: "Le risque chez vous n'est pas technique, il est organisationnel : un système historique que personne ne veut toucher, un ROI difficile à défendre, et une gouvernance à tenir.",
+      promise: "Déployer ce qui fonctionne à l’échelle de l’entreprise.",
+      lede: "On mesure les résultats sur un premier service. Chaque équipe peut ensuite reprendre le processus avec ses propres outils, accès et règles de validation.",
       fears: [
         {
           q: 'Notre système historique ne s\'intègre à rien.',
@@ -494,7 +493,7 @@ const fr = {
         text: 'Code, configuration et documentation vous appartiennent. Vous pouvez repartir avec, ou revenir en arrière.',
       },
     ],
-    ledgerTitle: 'Extrait de journal réel',
+    ledgerTitle: "Comment lire un journal d’activité ?",
   },
 
   responsibilities: {
@@ -802,7 +801,9 @@ const fr = {
     successText: 'Vous recevez une réponse sous {time}. Si rien n\'arrive, vérifiez vos indésirables puis écrivez directement à {email}.',
     errorTitle: 'L\'envoi a échoué',
     errorText: 'Le formulaire n\'a pas pu joindre le serveur. Écrivez directement à {email} — le message est conservé ci-dessous, vous pouvez le copier.',
-    mailtoNotice: 'Le message s\'ouvre dans votre application de messagerie, pré-rempli. Il ne part qu\'après votre validation.',
+    mailtoButton: "Ouvrir ma messagerie",
+    mailtoReady: "Brouillon prêt à envoyer",
+    mailtoNotice: "Validez l’envoi dans votre messagerie. Si elle ne s’ouvre pas, copiez votre texte et écrivez à {email}.",
     required: 'Champ obligatoire',
     invalidEmail: 'Adresse e-mail incomplète',
     consentRequired: 'Merci de cocher cette case pour pouvoir vous répondre.',
@@ -818,7 +819,7 @@ const fr = {
       },
       {
         q: 'Combien de temps avant de voir un résultat concret ?',
-        a: 'Deux à quatre semaines pour un premier processus en fonctionnement parallèle. Le diagnostic, lui, donne déjà une cartographie chiffrée en 45 minutes.',
+        a: "Le diagnostic dure 45 minutes. Vous recevez le bilan écrit sous trois jours. Pour un premier essai en parallèle de votre activité, comptez généralement deux à quatre semaines selon les outils à connecter.",
       },
       {
         q: 'Que se passe-t-il si vous n\'êtes plus disponible ?',
@@ -849,7 +850,7 @@ const fr = {
 
   cta: {
     title: 'Le diagnostic est offert et il ne vous engage à rien.',
-    text: "Quarante-cinq minutes, une cartographie écrite de ce qui est automatisable chez vous, et un chiffre. Vous en faites ce que vous voulez.",
+    text: "En 45 minutes, nous définissons le résultat recherché. Sous trois jours, vous recevez un bilan écrit des gains à vérifier et des coûts à prévoir.",
     primary: 'Prendre rendez-vous',
     secondary: 'Passer le questionnaire',
   },
@@ -972,9 +973,8 @@ const fr = {
         "Un maraîcher bio du Canton de Vaud qui développe des agents IA, testés sur sa propre exploitation avant d'être proposés à ses clients.",
     },
     contact: {
-      title: 'Contact — trouvez votre parcours en 3 minutes',
-      description:
-        'Questionnaire de qualification en cinq questions, puis un entretien de 45 minutes offert. Aucun compte à créer.',
+      title: "Contact — votre projet d’automatisation IA",
+      description: "Décrivez votre projet librement ou en cinq questions. Premier entretien de 45 minutes offert, sans engagement.",
     },
     legal: { title: 'Mentions légales', description: 'Mentions légales du site Helvetic Vault.' },
     privacy: {

@@ -1,6 +1,6 @@
 ---
 import { landing, fields } from '../../i18n/landing';
-import { href, t } from '../../i18n/utils';
+import { fill, href, t } from '../../i18n/utils';
 import { CONTACT, FORM, type Lang } from '../../site.config';
 import { PATHWAY_KEYS } from '../../i18n/routes';
 
@@ -144,7 +144,10 @@ const payload = {
       <p>{dict.form.humanNote}</p>
     </div>
 
-    <form data-contact-form novalidate>
+    <noscript>
+      <p>{dict.contact.directText} <a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+    </noscript>
+    <form data-contact-form method="post" novalidate hidden>
       <div class="hp" aria-hidden="true">
         <label>
           Ne pas remplir
@@ -196,10 +199,10 @@ const payload = {
       <span class="field__error" id="err-consent" hidden></span>
 
       <div class="btn-row">
-        <button class="btn btn--primary" type="submit" data-submit>{dict.form.submit}</button>
+        <button class="btn btn--primary" type="submit" data-submit>{FORM.endpoint ? dict.form.submit : dict.form.mailtoButton}</button>
       </div>
 
-      {!FORM.endpoint && <p class="card__meta" style="margin-top:0.9rem">{dict.form.mailtoNotice}</p>}
+      {!FORM.endpoint && <p class="card__meta" style="margin-top:0.9rem">{fill(dict.form.mailtoNotice, { email: CONTACT.email })}</p>}
 
       <div class="form-status" data-status hidden role="status" aria-live="polite"></div>
     </form>
@@ -261,6 +264,7 @@ const payload = {
       },
     };
 
+    let generatedMessage = subject;
     const root = document.querySelector('[data-qualifier]');
     const body = root && root.querySelector('[data-q-body]');
     const counter = root && root.querySelector('[data-q-counter]');
@@ -467,9 +471,9 @@ const payload = {
 
       if (pathwaySelect) pathwaySelect.value = key;
 
-      const messageField = document.querySelector('[data-contact-form] textarea[name="message"]');
-      if (messageField && (!messageField.value.trim() || messageField.value.trim() === subject)) {
-        messageField.value = [subject, summary()].filter(Boolean).join('\n\n') + '\n\n';
+      if (message && (!message.value.trim() || message.value.trim() === generatedMessage)) {
+        generatedMessage = [subject, summary()].filter(Boolean).join('\n\n').trim();
+        message.value = generatedMessage + '\n\n';
       }
     }
 
@@ -505,6 +509,9 @@ const payload = {
         Object.keys(answers).forEach((key) => delete answers[key]);
         notes.blocker = '';
         notes.tried = '';
+        if (message && message.value.trim() === generatedMessage) message.value = subject;
+        generatedMessage = subject;
+        if (pathwaySelect) pathwaySelect.value = '';
         index = 0;
         renderQuestion();
       });
@@ -556,6 +563,7 @@ const payload = {
     }
 
     if (form) {
+      form.hidden = false;
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const fd = new FormData(form);
@@ -599,7 +607,7 @@ const payload = {
             encodeURIComponent(subject) +
             '&body=' +
             encodeURIComponent(bodyText);
-          show('success', data.form.successTitle, template(data.form.mailtoNotice, {}));
+          show('draft', data.form.mailtoReady, template(data.form.mailtoNotice, { email: data.email }));
           return;
         }
 

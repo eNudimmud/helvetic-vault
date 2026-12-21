@@ -28,8 +28,7 @@ const de: Dict = {
     ctaSecondary: 'Ich weiss nicht, wo ich anfangen soll',
     note: 'Erstanalyse kostenlos · 45 Minuten · unverbindlich',
     ledgerTitle: 'Drei Beispiele aus demselben Betrieb',
-    ledgerCaption:
-      'Das ist das Einzige, was ich verkaufe: Sie sehen, was der Agent vorgeschlagen hat, was er tatsächlich getan hat und wer es freigegeben hat.',
+    ledgerCaption: "Drei Beispiele aus der Landwirtschaft zeigen den Unterschied zwischen Vorschlag, Ausführung und menschlicher Prüfung.",
   },
 
   ledger: {
@@ -301,7 +300,7 @@ const de: Dict = {
   pathways: {
     discovery: {
       name: 'Einstieg',
-      for: 'Handwerk · Selbstständige · lokaler Detailhandel · Landwirtschaft',
+      for: "Selbstständige und kleine Teams",
       promise: "Eine erste Aufgabe an KI delegieren.",
       lede: "Wir bestimmen das Ziel, die nötigen Werkzeuge und die Entscheidungen, die bei Ihnen bleiben.",
       fears: [
@@ -311,7 +310,7 @@ const de: Dict = {
         },
         {
           q: 'Ersetzt das meine Angestellten?',
-          a: 'Das verkaufe ich nicht. Ich automatisiere Erfassung, Nachfassen, Formatieren — Aufgaben, die niemand gerne macht. Qualifizierte Arbeitskraft bleibt der Engpass, und das wird so bleiben.',
+          a: "Sie entscheiden, was Sie delegieren. Agenten können ganze Aufträge ausführen. Ihr Team behält die vereinbarten Entscheidungen und Ausnahmefälle in der Hand.",
         },
         {
           q: 'Ich verstehe nichts von Informatik.',
@@ -323,16 +322,16 @@ const de: Dict = {
         },
       ],
       deliverables: [
-        'Aufstellung Ihrer wiederkehrenden Aufgaben, beziffert in Stunden pro Monat',
-        'Ein erster Prozess, durchgehend automatisiert (der rentabelste, nicht der spektakulärste)',
+        "Gemeinsam festgelegtes Ziel mit messbaren Kriterien",
+        "Ein erster durchgängig automatisierter Auftrag",
         'Eine Seite Anleitung in einfacher Sprache, ohne Fachjargon',
         'Ein Not-Aus: Sie stoppen alles selbst, mit einer Aktion',
       ],
       examples: [
-        'Bestellungen aus E-Mail, WhatsApp und Telefon → jeden Morgen eine einzige konsolidierte Liste',
-        'Lieferscheine und Rechnungen automatisch erstellt und versendet',
-        'Mahnungen verfasst, aber nie ohne Ihre Freigabe versendet',
-        'Stunden- und Lieferübersicht, am Monatsende bereit für die Treuhand',
+        "Passende Interessenten finden und persönliche Anschreiben vorbereiten",
+        "Ein freigegebenes Motiv für alle Kampagnenformate aufbereiten",
+        "Vor jedem Termin die relevanten Informationen zusammentragen",
+        "Beschlüsse aus Sitzungen in Aufgaben umsetzen und Fristen überwachen",
       ],
     },
     operations: {
@@ -359,17 +358,17 @@ const de: Dict = {
         },
       ],
       deliverables: [
-        'Automatisierung von 2 bis 4 Geschäftsprozessen (Offerten, Fakturierung, Mahnwesen, Terminbuchung, First-Level-Support)',
-        'Integration in Ihre bestehenden Werkzeuge statt Ersatz',
+        "Automatisierung von 2 bis 4 gemeinsam gewählten Abläufen",
+        "Anbindung an Ihre bestehenden Programme",
         'Bearbeitungsverzeichnis und Konformitätsdokumentation revDSG / DSGVO',
         'Monatliches Dashboard vorbereitet / beobachtet / geprüft',
       ],
       examples: [
-        'Terminbuchung und automatische Erinnerungen, inklusive Absagen',
-        'Offerten aus einem Formular erzeugt, nachgefasst an Tag 7 und Tag 21',
-        'First-Level-Antworten vom Agenten verfasst, von Ihrem Team versendet',
-        'Zahlungsabgleich und Mahnwesen',
-        'Submissionen, Ausmasse und Bauprotokolle: Extraktion, Aufbereitung, Nachfassen',
+        "Vertrieb · Kontakte qualifizieren, Offerten erstellen und Antworten prüfen",
+        "Kommunikation · Bilder und Videos nach Briefing erstellen und vor Veröffentlichung freigeben lassen",
+        "Baustellen · nach Lieferverzug neu planen und betroffene Teams informieren",
+        "Recherche · Quellen abgleichen und Folgeaufgaben zuweisen",
+        "Kundendienst · Vorgeschichte abrufen, Antwort vorbereiten und Lösung nachverfolgen",
       ],
     },
     web3: {
@@ -411,8 +410,8 @@ const de: Dict = {
     enterprise: {
       name: 'Unternehmen',
       for: "Mehrere Teams, Standorte oder Systeme",
-      promise: 'Ein enger Perimeter, an einer Abteilung bewiesen, dann ausgeweitet — nie ein Big Bang.',
-      lede: 'Ihr Risiko ist nicht technischer, sondern organisatorischer Natur: ein Altsystem, das niemand anfassen will, ein schwer belegbarer ROI und eine Governance, die halten muss.',
+      promise: "Bewährte Abläufe im ganzen Unternehmen einsetzen.",
+      lede: "Wir messen die Ergebnisse in einer Abteilung. Weitere Teams können den Ablauf mit eigenen Werkzeugen, Zugriffsrechten und Freigaberegeln übernehmen.",
       fears: [
         {
           q: 'Unser Altsystem lässt sich mit nichts verbinden.',
@@ -497,7 +496,7 @@ const de: Dict = {
         text: 'Code, Konfiguration und Dokumentation gehören Ihnen. Sie können damit weiterziehen oder zurückkehren.',
       },
     ],
-    ledgerTitle: 'Echter Protokollauszug',
+    ledgerTitle: "Wie lese ich ein Aktivitätsprotokoll?",
   },
 
   responsibilities: {
@@ -791,8 +790,9 @@ const de: Dict = {
     errorTitle: 'Senden fehlgeschlagen',
     errorText:
       'Das Formular konnte den Server nicht erreichen. Schreiben Sie direkt an {email} — die Nachricht bleibt unten stehen und kann kopiert werden.',
-    mailtoNotice:
-      'Die Nachricht öffnet sich vorausgefüllt in Ihrem Mailprogramm. Sie wird erst nach Ihrer Bestätigung versendet.',
+    mailtoButton: "E-Mail-Programm öffnen",
+    mailtoReady: "Entwurf bereit zum Senden",
+    mailtoNotice: "Senden Sie den Entwurf in Ihrem E-Mail-Programm. Falls es sich nicht öffnet, kopieren Sie Ihre Nachricht und schreiben Sie an {email}.",
     required: 'Pflichtfeld',
     invalidEmail: 'Unvollständige E-Mail-Adresse',
     consentRequired: 'Bitte kreuzen Sie dieses Feld an, damit ich Ihnen antworten darf.',
@@ -808,7 +808,7 @@ const de: Dict = {
       },
       {
         q: 'Wie lange bis zu einem konkreten Ergebnis?',
-        a: 'Zwei bis vier Wochen bis zum ersten Prozess im Parallelbetrieb. Die Erstanalyse liefert bereits nach 45 Minuten eine bezifferte Aufstellung.',
+        a: "Das Erstgespräch dauert 45 Minuten. Sie erhalten den Bericht innerhalb von drei Tagen. Für einen ersten Parallelbetrieb rechnen wir je nach Schnittstellen mit zwei bis vier Wochen.",
       },
       {
         q: 'Was, wenn Sie nicht mehr verfügbar sind?',
@@ -839,7 +839,7 @@ const de: Dict = {
 
   cta: {
     title: 'Die Erstanalyse ist kostenlos und verpflichtet Sie zu nichts.',
-    text: 'Fünfundvierzig Minuten, eine schriftliche Aufstellung dessen, was bei Ihnen automatisierbar ist, und eine Zahl. Was Sie damit tun, bleibt Ihnen überlassen.',
+    text: "Im 45-minütigen Gespräch bestimmen wir das Ziel. Innerhalb von drei Tagen erhalten Sie eine schriftliche Einschätzung des erwarteten Nutzens und der Kosten.",
     primary: 'Termin vereinbaren',
     secondary: 'Zum Fragebogen',
   },
@@ -962,9 +962,8 @@ const de: Dict = {
         'Ein Bio-Gemüsebauer aus dem Kanton Waadt, der KI-Agenten entwickelt und sie auf dem eigenen Betrieb testet, bevor er sie Kundinnen und Kunden vorschlägt.',
     },
     contact: {
-      title: 'Kontakt — Ihr Weg in 3 Minuten',
-      description:
-        'Qualifizierungsfragebogen mit fünf Fragen, danach ein kostenloses Gespräch von 45 Minuten. Kein Konto nötig.',
+      title: "Kontakt — Ihr KI-Projekt",
+      description: "Beschreiben Sie Ihr Projekt direkt oder beantworten Sie fünf Fragen. Kostenloses, unverbindliches Erstgespräch von 45 Minuten.",
     },
     legal: { title: 'Impressum', description: 'Impressum der Website Helvetic Vault.' },
     privacy: {

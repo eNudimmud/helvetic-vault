@@ -27,8 +27,7 @@ const en: Dict = {
     ctaSecondary: "I don't know where to start",
     note: 'Free assessment · 45 minutes · no commitment',
     ledgerTitle: 'Three examples, from the same farm',
-    ledgerCaption:
-      "This is the only thing I sell: you see what the agent proposed, what it actually did, and who signed off on it.",
+    ledgerCaption: "These three farming examples distinguish a proposed action, the result of running it and the human check.",
   },
 
   ledger: {
@@ -300,7 +299,7 @@ const en: Dict = {
   pathways: {
     discovery: {
       name: 'Discovery',
-      for: 'Craftspeople · sole traders · local shops · farms',
+      for: "Independent professionals and small teams",
       promise: "Delegate a first assignment to AI.",
       lede: "We agree on a useful outcome, which tools to connect and what stays in your hands.",
       fears: [
@@ -310,7 +309,7 @@ const en: Dict = {
         },
         {
           q: 'Will this replace my staff?',
-          a: "That's not what I sell. I automate data entry, follow-ups, formatting — the tasks nobody wants. Skilled labour remains the bottleneck, and it will stay that way.",
+          a: "You decide what to delegate. Agents can handle a complete assignment while your team retains the decisions and exceptions you specify.",
         },
         {
           q: 'I know nothing about computers.',
@@ -322,16 +321,16 @@ const en: Dict = {
         },
       ],
       deliverables: [
-        'A map of your repetitive tasks, costed in hours per month',
-        'One process automated end to end (the most profitable one, not the flashiest)',
+        "An objective and measures of success agreed with you",
+        "One complete assignment automated from start to finish",
         'A one-page guide in plain language, no jargon',
         'A stop button: you shut everything down yourself, in one action',
       ],
       examples: [
-        'Orders arriving by email, WhatsApp and phone → one consolidated list every morning',
-        'Delivery notes and invoices generated and sent automatically',
-        'Overdue payment reminders drafted, never sent without your approval',
-        'Hours and deliveries tracked, ready for your accountant at month end',
+        "Identify promising leads and prepare personalised outreach",
+        "Adapt an approved visual for every campaign format",
+        "Gather relevant information ahead of every meeting",
+        "Turn meeting decisions into tasks and track deadlines",
       ],
     },
     operations: {
@@ -358,17 +357,17 @@ const en: Dict = {
         },
       ],
       deliverables: [
-        'Automation of 2 to 4 business processes (quotes, invoicing, reminders, bookings, first-line support)',
-        'Integration with your current tools rather than replacement',
+        "Automation of 2 to 4 processes selected with your teams",
+        "Connections to your existing software",
         'Records register and FADP / GDPR compliance documentation',
         'Monthly prepared / observed / verified dashboard',
       ],
       examples: [
-        'Bookings and automatic reminders, cancellations handled',
-        'Quotes generated from a form, followed up on day 7 and day 21',
-        'First-line replies drafted by the agent, sent by your team',
-        'Payment reconciliation and overdue chasing',
-        'Tenders, quantity take-offs and site minutes: extraction, formatting, follow-up',
+        "Sales · qualify leads, prepare proposals and track replies",
+        "Communications · produce campaign images and videos from a brief, with sign-off before release",
+        "Construction · reschedule work after a late delivery and notify affected teams",
+        "Research · cross-check sources and assign follow-up actions",
+        "Support · recover the context, prepare a reply and track resolution",
       ],
     },
     web3: {
@@ -410,8 +409,8 @@ const en: Dict = {
     enterprise: {
       name: 'Enterprise',
       for: "Multiple teams, sites or systems",
-      promise: 'A narrow perimeter, proven in one department, then extended — never a big bang.',
-      lede: 'Your risk is organisational rather than technical: a legacy system nobody wants to touch, a hard-to-defend ROI, and governance that has to hold.',
+      promise: "Scale proven workflows across the business.",
+      lede: "We measure results in one department. Other teams can then adopt the process using their own tools, permissions and approval rules.",
       fears: [
         {
           q: 'Our legacy system integrates with nothing.',
@@ -496,7 +495,7 @@ const en: Dict = {
         text: 'Code, configuration and documentation belong to you. You can walk away with them, or roll back.',
       },
     ],
-    ledgerTitle: 'Real log extract',
+    ledgerTitle: "How do I read an activity log?",
   },
 
   responsibilities: {
@@ -790,7 +789,9 @@ const en: Dict = {
     errorTitle: 'Sending failed',
     errorText:
       "The form couldn't reach the server. Write directly to {email} — your message is kept below and can be copied.",
-    mailtoNotice: 'The message opens pre-filled in your mail app. It is only sent once you confirm.',
+    mailtoButton: "Open my email app",
+    mailtoReady: "Draft ready to send",
+    mailtoNotice: "Confirm sending in your email app. If it does not open, copy your message and email {email}.",
     required: 'Required field',
     invalidEmail: 'Incomplete email address',
     consentRequired: 'Please tick this box so I am allowed to reply.',
@@ -806,7 +807,7 @@ const en: Dict = {
       },
       {
         q: 'How long before I see a concrete result?',
-        a: 'Two to four weeks for a first process running in parallel. The assessment itself already gives you a costed map in 45 minutes.',
+        a: "The assessment takes 45 minutes. You receive a written summary within three days. A first trial alongside your current process typically takes two to four weeks, depending on integrations.",
       },
       {
         q: 'What happens if you are no longer available?',
@@ -837,7 +838,7 @@ const en: Dict = {
 
   cta: {
     title: 'The assessment is free and commits you to nothing.',
-    text: 'Forty-five minutes, a written map of what can be automated in your business, and a number. What you do with it is up to you.',
+    text: "We agree on the outcome during a 45-minute call. Within three days you receive a written assessment of benefits to verify and expected costs.",
     primary: 'Book a call',
     secondary: 'Take the questionnaire',
   },
@@ -960,9 +961,8 @@ const en: Dict = {
         'An organic market gardener from the Canton of Vaud who builds AI agents and tests them on his own farm before proposing them to clients.',
     },
     contact: {
-      title: 'Contact — find your pathway in 3 minutes',
-      description:
-        'A five-question qualification form, then a free 45-minute call. No account to create.',
+      title: "Contact — your AI automation project",
+      description: "Describe your project directly or answer five questions. Free 45-minute initial consultation with no obligation.",
     },
     legal: { title: 'Legal notice', description: 'Legal notice for the Helvetic Vault website.' },
     privacy: {
