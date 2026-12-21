@@ -21,8 +21,8 @@
   --forest-2: #a52c16;
   --leaf: #d43e23;
   --amber: #b07d1f;
-  --on-forest: #dbe4d6;
-  --on-forest-2: #94a68c;
+  --on-forest: #f9f7f1;
+  --on-forest-2: #ccc9c5;
 
   /* Sémantique : uniquement la grille de preuve */
   --st-1: var(--graphite-2);
@@ -1548,7 +1548,7 @@ a {
 .brand { font-size: 1.18rem; letter-spacing: -.045em }
 .brand__mark { width: 31px; height: 31px }
 .btn--primary { border-radius: 4px }
-.btn--primary:hover { background:#af301c; border-color:#af301c }
+.btn--primary:hover { color:white; background:#af301c; border-color:#af301c }
 @media(max-width: 44rem) {
   .header-actions .btn { display:none }
   .site-header__inner,.header-actions { gap:.4rem }
@@ -1572,4 +1572,31 @@ a {
     --accent:#ff9278;
   }
   .btn--primary:hover {color:white}
+}
+
+.rubric {
+  display:flex;align-items:center;gap:.75rem;color:var(--accent);
+  font:600 clamp(.7rem,1vw,.8rem)/1.45 var(--font-mono);
+  letter-spacing:.085em;text-transform:uppercase;margin-bottom:1.35rem;
+}
+.rubric::before {
+  content:'';display:block;width:1.9rem;height:.65rem;flex:none;transform:skew(-25deg);
+  background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px);
+}
+.site-header {
+  --paper:#050505;--ink:#f9f7f1;--hairline:#383836;--hairline-soft:#2c2b29;
+  --forest:#f9f7f1;--graphite:#dad9d5;--graphite-2:#d2d1cb;
+  color-scheme:dark;color:var(--ink);background:rgb(5 5 5 / 97%);
+}
+.site-header .nav {gap:1.22rem}
+.site-header .btn {border-radius:2px}
+.site-header .btn:hover {background:#ff4c32;border-color:#ff4c32;color:#050505}
+.site-header .langs {border:none;gap:.12rem}
+.site-header .langs a {border-radius:2px;font-size:.74rem;padding:.53rem .42rem}
+.site-header .langs a[aria-current='true'] {background:#2e2e2d;color:#fff}
+.site-header .nav a:hover,.site-header .langs a:hover {color:#ff6954}
+.site-footer {--forest:#090909;--on-forest:#f8f6f0}
+@media(max-width:819px){
+  .site-header__inner {min-height:61px}
+  .mobile-nav[data-open='true'] {max-height:calc(100dvh - 62px);overflow-y:auto}
 }

@@ -1,174 +1,150 @@
 ---
-import Alps from '../Alps.astro';
+import Capabilities from '../Capabilities.astro';
+import Swarm from '../Swarm.astro';
+import Share from '../Share.astro';
 import { href, t } from '../../i18n/utils';
 import { landing } from '../../i18n/landing';
-import { CONTACT, FOUNDER, PRICING, type Lang } from '../../site.config';
+import { CONTACT, FOUNDER, type Lang } from '../../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = landing[lang];
 const { nav, pricing } = t(lang);
-const fee = (amount: number) => amount.toLocaleString('de-CH');
-const commitments = [
-  [copy.report, pricing.tiers[0].includes[1]],
-  [copy.delivery, pricing.tiers[1].includes[3]],
-  [copy.support, pricing.tiers[1].includes[4]],
-];
+const proofs = [pricing.tiers[0].includes[1], pricing.tiers[1].includes[3], pricing.tiers[1].includes[4]];
 const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<section class="wrap opening">
-  <div>
-    <div class="label">{copy.label}</div>
-    <h1>{copy.title} <em>{copy.benefit}</em></h1>
-    <p>{copy.intro}</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="#estimate">{copy.estimate} ↓</a>
-      <a class="jump" href={contact}>{copy.action} ↗</a>
-    </div>
-    <aside>
-      <strong>{copy.offer}</strong>
-      <p>{copy.assessment}</p>
-      <a href={href(lang,'about')}>{FOUNDER.fullName} · {FOUNDER.address} ↗</a>
-    </aside>
-  </div>
-  <div class="art"><Alps /></div>
-</section>
-
-<section id="estimate">
-  <div class="wrap calculator">
-    <div class="label">{copy.sample}</div>
-    <div class="results">
-      <div>
-        <h2>{copy.gain}</h2>
-        <output for="cases minutes" aria-live="polite">10 h</output>
+<section class="manifesto">
+  <div class="wrap opening">
+    <picture>
+      <source media="(max-width: 690px)" srcset={base + '/helvetia-small.webp'}/>
+      <img src={base + '/helvetia.webp'} alt={copy.alt} width="1536" height="1024" fetchpriority="high"/>
+    </picture>
+    <div class="statement">
+      <div class="rubric">{copy.label}</div>
+      <h1>{copy.headline[0]} <em>{copy.headline[1]}</em></h1>
+      <p>{copy.intro}</p>
+      <div class="btn-row">
+        <a class="btn fire" href="#automations">{copy.explore} <span aria-hidden="true">↓</span></a>
+        <a class="jump" href={contact}>{copy.contact} ↗</a>
       </div>
-      <div>
-        <h2>{copy.value}</h2>
-        <output for="cases minutes rate" id="value" aria-live="polite">CHF 600</output>
+      <small>{copy.offer}</small>
+    </div>
+  </div>
+  <div class="wrap belt">
+    <ul>{copy.guarantees.map(item => <li>{item}</li>)}</ul>
+    <Share lang={lang}/>
+  </div>
+</section>
+
+<Capabilities lang={lang}/>
+
+<section class="sovereign" id="hermes">
+  <div class="wrap pair">
+    <div>
+      <div class="rubric">{copy.independence}</div>
+      <h2>{copy.control}</h2>
+      <Swarm/>
+    </div>
+    <div>
+      <p class="agent">{copy.agent}</p>
+      {copy.choices.map(([title,description]) => <div class="authority">
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </div>)}
+      <a class="jump" href={href(lang,'engine')}>{copy.inside} →</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap consultation">
+  <div class="pair">
+    <div>
+      <div class="rubric">{copy.diagnostic}</div>
+      <h2>{copy.invitation}</h2>
+    </div>
+    <div>
+      <p>{copy.promise}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={contact}>{copy.contact} ↗</a>
+        <a class="jump" href={href(lang,'method')}>{nav.method}</a>
+        <a class="jump" href={href(lang,'pricing')}>{nav.pricing}</a>
       </div>
+      <a class="signature" href={href(lang,'about')}>{FOUNDER.fullName} · {FOUNDER.address} ↗</a>
     </div>
-    <label>{copy.volume} <b>60</b>
-      <input type="range" min="1" max="500" value="60" id="cases" aria-label={copy.volume} />
-    </label>
-    <label>{copy.minutes} <b>10</b>
-      <input type="range" min="0" max="60" value="10" id="minutes" aria-label={copy.minutes} />
-    </label>
-    <label>{copy.rate} <b>60</b>
-      <input type="range" min="0" max="300" step="5" value="60" id="rate" aria-label={copy.rate} />
-    </label>
-    <small>{copy.note}</small>
-    <details>
-      <summary>{copy.compare}</summary>
-      <h3>{copy.scope} · CHF {fee(PRICING.packMin)} – {fee(PRICING.packMax)}</h3>
-      <p>{copy.caveat}</p>
-      <a href={href(lang,'pricing')}>{nav.pricing} →</a>
-    </details>
   </div>
+  <ul class="proof">
+    {copy.steps.map((step,i)=><li><span>{step}</span><strong>{proofs[i]}</strong></li>)}
+  </ul>
 </section>
-
-<section class="wrap block">
-  <h2>{copy.proof}</h2>
-  <div class="examples">
-    {commitments.map(([stage,term])=><article>
-      <span>{stage}</span><h3>{term}</h3>
-    </article>)}
-  </div>
-  <a href={href(lang,'method')}>{nav.method} →</a>
-</section>
-
-<section class="wrap block">
-  <h2>{copy.cases}</h2>
-  <div class="examples">
-    {copy.examples.map(([title,text],i)=><article>
-      <span>0{i+1}</span><h3>{title}</h3><p>{text}</p>
-    </article>)}
-  </div>
-  <a href={href(lang,'services')}>{nav.services} →</a>
-</section>
-<section class="wrap block pair">
-  <div><div class="label">{copy.control}</div><h2>{copy.choice}</h2></div>
-  <div>
-    <h3>{copy.local}</h3><p>{copy.localText}</p>
-    <h3>{copy.cloud}</h3><p>{copy.cloudText}</p>
-    <p>{copy.tools}</p>
-
-  </div>
-</section>
-<section class="wrap block pair">
-  <h2>{copy.start}</h2>
-  <div>
-    <p>{copy.closing}</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href={contact}>{copy.action} ↗</a>
-      <a href={href(lang,'pricing')}>{nav.pricing} →</a>
-    </div>
-
-  </div>
-</section>
-
-<script>
-  const calculator = document.querySelector('.calculator')!;
-  const sliders = calculator.querySelectorAll<HTMLInputElement>('input');
-  const money = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 2 });
-  const update = () => {
-    sliders.forEach(input => input.closest('label')!.querySelector('b')!.textContent = input.value);
-    const total = sliders[0].valueAsNumber * sliders[1].valueAsNumber;
-    const minutes = total % 60;
-    calculator.querySelector<HTMLOutputElement>('#value')!.value = 'CHF ' + money.format(total * sliders[2].valueAsNumber / 60);
-    calculator.querySelector('output')!.value = Math.floor(total / 60) + ' h' + (minutes ? ' ' + minutes + ' min' : '');
-  };
-  calculator.addEventListener('input', update);
-  window.addEventListener('pageshow', update);
-  update();
-</script>
 
 <style>
-  .opening,.pair,.examples,.calculator {display:grid;gap:clamp(2rem,4vw,4rem)}
-  .opening,.block {padding-block:clamp(3rem,6vw,6rem)}
-  .opening {align-items:center;padding-block:clamp(2rem,4vw,4rem)}
-  aside {margin-top:1.6rem;border-left:2px solid var(--accent);padding-left:1rem;font-size:.92rem}
-  .opening aside p {margin:.35rem 0;font-size:.94rem;max-width:56ch}
-  aside a {font-size:.85rem}
-  .calculator .label {color:#ff9278;grid-column:1/-1;margin:0}
-  .results {display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:1rem;border-bottom:1px solid #53534c;padding-bottom:1.45rem;margin-bottom:.5rem}
-  .calculator details {grid-column:1/-1;border-top:1px solid #53534c;margin-top:.5rem}
-  summary {cursor:pointer;padding:1rem 0;font-weight:600}
-  details p,details a {color:#e5e5de}
-  @media(max-width:600px){.results {grid-template-columns:1fr}}
-  @media(max-width:849px){.opening .art {max-width:310px}}
-  .label,article span {font:600 .77rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-  .label {margin-bottom:1.35rem}
-  .label:before {content:'+';margin-right:.65rem;font-size:1.25em}
-  h1 {font-size:clamp(2.65rem,5.05vw,4.55rem);letter-spacing:-.06em;line-height:1.02}
-  em {display:block;font:italic 1.04em/.98 Georgia,serif;letter-spacing:-.052em;text-wrap:balance}
-  .opening p {margin:1.6rem 0;font-size:clamp(1.06rem,1.35vw,1.21rem);max-width:48ch}
-  p {color:var(--graphite)}
-  small {display:block;margin-top:1rem;font-size:.83rem;color:var(--graphite)}
-  .btn-row {align-items:center;gap:1.25rem}
-  .jump {font-weight:600;font-size:.94rem;text-underline-offset:5px}
-  .btn {padding:1rem 1.25rem}
-  #estimate {background:#1b1c1a;color:#faf8ef;scroll-margin-top:5rem}
-  .calculator {padding-block:2.6rem;align-items:center;row-gap:1rem}
-  .calculator h2,label {font:500 1rem var(--font-sans);letter-spacing:0}
-  output {display:block;font-size:clamp(2.6rem,4vw,3.7rem);line-height:1.2;letter-spacing:-.05em;margin-top:.4rem}
-  label {display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center}
-  b {font:500 1.25rem var(--font-mono);color:#ff8267}
-  input {width:100%;margin:0;grid-column:1/-1;height:32px;cursor:pointer;accent-color:#fc6042}
-  .calculator small {grid-column:1/-1;color:#c7c7bf;margin:0}
-  .block {border-bottom:1px solid var(--hairline)}
-  .block h2 {text-wrap:balance}
-  .examples {margin:2.5rem 0}
-  article {border-top:1px solid var(--hairline);padding-top:1rem}
-  article h3 {margin-top:1.25rem;font-size:1.65rem}
-  h3+p {margin-top:.6rem}
-  .pair p {margin-bottom:1.6rem}
-  @media(min-width: 850px){
-    .opening {grid-template-columns:1.06fr 1fr;gap:2vw}
-    .calculator,.examples {grid-template-columns:repeat(3,minmax(0,1fr))}
-    .pair {grid-template-columns:1fr 1fr}
+  .manifesto,.sovereign {background:#050505;color:#fcf9f1;--accent:#ff533b;--forest:#fff}
+  .manifesto {overflow:clip}
+  .opening {position:relative;isolation:isolate;display:grid;align-items:center}
+  picture {display:block;position:absolute;z-index:-1;width:77%;right:-10%;top:0;bottom:0}
+  img {width:100%;height:100%;object-fit:cover;object-position:61% 53%;
+    mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0 / .16) 13%,#000 33%,#000 90%,transparent 100%),linear-gradient(180deg,#000 82%, transparent 100%);
+    mask-composite:intersect}
+  .statement {padding-block:clamp(3.3rem,5.2vw,5.8rem);width:50%}
+  .statement .rubric {margin-bottom:clamp(1.5rem,2vw,2rem)}
+  h1 {font-size:clamp(4rem,8.3vw,7.95rem);letter-spacing:-.067em;word-spacing:.055em;line-height:.93;font-weight:690}
+  em {display:block;color:var(--accent);font:italic 1.02em/.99 Georgia,'Times New Roman',serif;letter-spacing:-.057em}
+  .statement p {max-width:40ch;width:87%;font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.45;color:#e3e0da;margin:1.7rem 0 1.9rem;text-wrap:pretty}
+  .btn-row {align-items:center;gap:1.35rem;margin:0}
+  .btn {border-radius:3px;padding:1rem 1.25rem}
+  .fire {background:#ff4c32;color:#100a07;font-weight:700;gap:.85rem}
+  .fire span {font-size:1.1rem;line-height:1}
+  .fire:hover {background:#fff6e9}
+  .jump {font-weight:600;font-size:.96rem;text-underline-offset:5px;text-decoration-thickness:1px}
+  .jump:hover {color:var(--accent)}
+  small,.signature {font-size:.87rem;display:block;margin-top:1.15rem;color:#bfbbb4}
+  .belt {display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding-block:1rem;border-top:1px solid #393835;color:#d7d5ce}
+  .belt ul {display:flex;flex-wrap:wrap;gap:.5rem clamp(1rem,3.4vw,3rem)}
+  .belt li {display:flex;align-items:center;gap:.72rem;font-size:.92rem;font-weight:520}
+  .belt li::before {content:'';width:11px;height:11px;flex:none;background:linear-gradient(var(--accent),var(--accent)) center/3px 100% no-repeat,linear-gradient(var(--accent),var(--accent)) center/100% 3px no-repeat}
+  .pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(2rem,7vw,7rem)}
+  .sovereign,.consultation {padding-block:clamp(3.3rem,7vw,7rem)}
+  .sovereign {background:#101010}
+  h2 {font-size:clamp(2.35rem,4.6vw,4.4rem);line-height:1.01;letter-spacing:-.056em;hyphens:auto}
+  .agent,.consultation p {font-size:var(--step-1);line-height:1.48;margin-bottom:1.65rem}
+  .authority {border-top:1px solid #3e3d3b;padding-block:1.1rem}
+  .authority p {margin:.4rem 0 0;color:#c9c7c2;font-size:1rem}
+  .sovereign .jump {display:inline-block;margin-top:.8rem}
+  .signature {color:var(--graphite);text-decoration:none}
+  .signature:hover {text-decoration:underline}
+  .proof {display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:clamp(2.5rem,5vw,5rem);border-top:1px solid var(--hairline);padding-top:1.75rem}
+  .proof span {color:var(--accent);font:550 .78rem var(--font-mono)}
+  .proof strong {display:block;font-size:var(--step-1);line-height:1.16;letter-spacing:-.03em;font-weight:600;margin-top:.45rem}
+  @media(min-width:820px) and (max-width:1070px){
+    .statement {width:55%}
+    picture {width:78%;right:-11%}
+    img {object-position:60% 50%;mask-image:linear-gradient(90deg,transparent 2%,rgb(0 0 0 / .1) 23%,#000 44%),linear-gradient(180deg,#000 80%,transparent 100%)}
+    .btn-row {gap:1.1rem}
   }
-  @media(max-width:849px){
-    .opening {padding-bottom:0}
-    .art {max-width:460px;width:100%;margin:auto}
+  @media(max-width:819px){
+    .pair {grid-template-columns:1fr;gap:1.6rem}
+    .opening {display:flex;flex-direction:column;align-items:stretch}
+    picture {position:relative;inset:auto;width:calc(100% + 2 * var(--pad-x));margin-inline:calc(-1 * var(--pad-x));height:clamp(13rem,62vw,24rem)}
+    img {object-position:57% 42%;mask-image:linear-gradient(180deg,#000 57%,rgb(0 0 0 / .28) 82%,transparent 100%);mask-composite:add}
+    .statement {width:100%;padding:0 0 2rem;margin-top:-2.6rem}
+    .statement .rubric {margin-bottom:1rem;color:#fff7e9}
+    h1 {font-size:clamp(3.5rem,16.6vw,6.7rem)}
+    .statement p {width:100%;margin:1.15rem 0 1.35rem;font-size:1.04rem;max-width:54ch}
+    .belt {gap:.4rem}
+    .belt ul {display:grid;gap:.25rem}
+    .belt li {font-size:.86rem}
+    .proof {gap:1.45rem;grid-template-columns:1fr}
+    .btn-row {gap:1rem}
+  }
+  @media(max-width:490px){
+    .manifesto .btn {padding:.9rem .85rem;gap:.42rem;font-size:.88rem}
+    .manifesto .jump {font-size:.88rem}
+    small {font-size:.8rem}
+    .statement .btn-row {gap:.8rem}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .statement h1 em {animation:reveal .52s ease-out both}
+    @keyframes reveal {from{transform:translateY(.16em);opacity:.25} to{transform:none;opacity:1}}
   }
 </style>
