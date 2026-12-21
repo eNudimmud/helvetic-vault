@@ -1,0 +1,21 @@
+---
+// A banknote-like relief. Each successive contour shifts the ridge towards the valley.
+const ridge = [278,264,245,220,234,211,189,169,182,145,143,121,75,99,119,159,166,200,194,215,223,247,219,202,181,197,216,208,189,177,200];
+const contours = Array.from({ length: 83 }, (_, i) => {
+  const t = i / 82;
+  const points = Array.from({length: 151}, (_, x) => {
+    const k = Math.min(29, Math.floor(x / 5));
+    const peak = ridge[k] + (ridge[k+1]-ridge[k]) * (x/5-k);
+    const rock = 5*Math.sin(4*x+t*12) + 3*Math.cos(1.4*x-t*9);
+    const wave = 39*Math.sin(x/19+t*6) + 23*Math.cos(x/11-t*8);
+    const y = (peak+rock)*(1-t) + 425*t + wave*Math.sin(t*Math.PI);
+    return Math.round(y);
+  });
+  return 'M0 '+points[0]+'l'+points.slice(1).map((y,j)=>'4 '+(y-points[j])).join(' ');
+});
+---
+<svg viewBox="0 0 600 426" aria-hidden="true">
+  <circle cx="350" cy="163" r="150" fill="#ef4429"/>
+  <path d={contours[0]+'V426H0Z'} fill="var(--paper)"/>
+  <path d={contours.join('')} fill="none" stroke="currentColor" stroke-width="1.45"/>
+</svg>

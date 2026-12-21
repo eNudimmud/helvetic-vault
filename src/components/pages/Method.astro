@@ -1,5 +1,4 @@
 ---
-import Ledger from '../Ledger.astro';
 import { href, t } from '../../i18n/utils';
 import { CONTACT, type Lang } from '../../site.config';
 
@@ -34,17 +33,6 @@ const proofStates = ['prepared', 'observed', 'verified'] as const;
         ))
       }
     </ul>
-  </div>
-</section>
-
-<section class="section section--dark">
-  <div class="wrap grid grid--2">
-    <div>
-      <span class="eyebrow">{dict.method.ledgerTitle}</span>
-      <h2>{dict.hero.ledgerTitle}</h2>
-      <p class="lede" style="margin-top:1rem">{dict.hero.ledgerCaption}</p>
-    </div>
-    <Ledger lang={lang} id="method" />
   </div>
 </section>
 

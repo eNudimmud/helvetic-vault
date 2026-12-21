@@ -1,5 +1,6 @@
 ---
-import { href, t } from '../../i18n/utils';
+import { landing, fields } from '../../i18n/landing';
+import { fill, href, t } from '../../i18n/utils';
 import { CONTACT, FORM, type Lang } from '../../site.config';
 import { PATHWAY_KEYS } from '../../i18n/routes';
 
@@ -9,11 +10,25 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
+const prompt = {
+  fr: 'Que voudriez-vous pouvoir déléguer ou réaliser ? Parlez-moi du résultat recherché et de vos outils, sans données confidentielles. Le questionnaire est facultatif.',
+  en: 'What would you like to delegate or make possible? Describe your goal and your tools without confidential details. The questionnaire is optional.',
+  de: 'Was möchten Sie delegieren oder erreichen? Beschreiben Sie Ihr Ziel und Ihre Werkzeuge ohne vertrauliche Daten. Der Fragebogen ist freiwillig.',
+}[lang];
+const copy = landing[lang];
 const phoneHref = CONTACT.phone ? 'tel:' + CONTACT.phone.split(' ').join('') : '';
 
 /** Tout ce dont le script client a besoin, sérialisé une seule fois. */
 const payload = {
-  questions: dict.qualifier.questions,
+  areas: Object.fromEntries(fields.map(key => [key, copy.subject.replace('{area}', copy.areas[key][0])])),
+  questions: dict.qualifier.questions.map(q => q.id === 'goal' ? {
+    ...q,
+    options: [
+      ...fields.map(key => ({value:key,label:copy.areas[key][0]})),
+      ...q.options.filter(opt => opt.value === 'agent' || opt.value === 'process'),
+      { value: 'other', label: copy.anything },
+    ],
+  } : q),
   labels: dict.qualifier,
   open: dict.qualifier.open,
   form: dict.form,
@@ -40,6 +55,10 @@ const payload = {
     <span class="eyebrow">{dict.contact.eyebrow}</span>
     <h1 style="max-width:20ch">{dict.contact.title}</h1>
     <p class="lede" style="margin-top:1.25rem">{dict.contact.lede}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#formulaire">{dict.form.title} ↓</a>
+      <a class="btn btn--ghost" href="#questionnaire">{dict.services.allCta} ↓</a>
+    </div>
     <div class="notice" style="margin-top:1.75rem;max-width:52ch">
       <p>{dict.contact.availability}</p>
     </div>
@@ -118,14 +137,17 @@ const payload = {
   <div class="wrap narrow" id="formulaire" style="scroll-margin-top:5rem">
     <div class="section-head">
       <h2>{dict.form.title}</h2>
-      <p class="lede" style="margin-top:0.75rem">{dict.form.lede}</p>
+      <p class="lede" style="margin-top:0.75rem">{prompt}</p>
     </div>
 
     <div class="notice" style="margin-bottom:1.75rem">
       <p>{dict.form.humanNote}</p>
     </div>
 
-    <form data-contact-form novalidate>
+    <noscript>
+      <p>{dict.contact.directText} <a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+    </noscript>
+    <form data-contact-form method="post" novalidate hidden>
       <div class="hp" aria-hidden="true">
         <label>
           Ne pas remplir
@@ -177,10 +199,10 @@ const payload = {
       <span class="field__error" id="err-consent" hidden></span>
 
       <div class="btn-row">
-        <button class="btn btn--primary" type="submit" data-submit>{dict.form.submit}</button>
+        <button class="btn btn--primary" type="submit" data-submit>{FORM.endpoint ? dict.form.submit : dict.form.mailtoButton}</button>
       </div>
 
-      {!FORM.endpoint && <p class="card__meta" style="margin-top:0.9rem">{dict.form.mailtoNotice}</p>}
+      {!FORM.endpoint && <p class="card__meta" style="margin-top:0.9rem">{fill(dict.form.mailtoNotice, { email: CONTACT.email })}</p>}
 
       <div class="form-status" data-status hidden role="status" aria-live="polite"></div>
     </form>
@@ -199,6 +221,11 @@ const payload = {
   if (raw && raw.textContent) {
     const data = JSON.parse(raw.textContent);
 
+    const area = new URLSearchParams(location.search).get('area');
+    const message = document.querySelector<HTMLTextAreaElement>('[data-contact-form] textarea[name="message"]');
+    const subject = area && Object.prototype.hasOwnProperty.call(data.areas, area) ? data.areas[area] : '';
+    if (message && !message.value && subject) message.value = subject + '\n\n';
+
     /* ─────────── Questionnaire ─────────── */
 
     // Poids : chaque réponse pousse vers un ou plusieurs parcours.
@@ -210,20 +237,25 @@ const payload = {
         sme: { enterprise: 3 },
       },
       goal: {
-        admin: { discovery: 2, operations: 1 },
-        clients: { operations: 2 },
+        sales: { operations: 1 },
+        research: { operations: 1 },
+        creative: { operations: 1 },
+        planning: { operations: 1 },
+        operations: { operations: 2 },
+        support: { operations: 1 },
+        engineering: { operations: 1, enterprise: 1 },
         agent: { web3: 3 },
         process: { enterprise: 2, operations: 1 },
       },
       level: {
         none: { discovery: 2 },
         some: { discovery: 1, operations: 1 },
-        building: { web3: 1, enterprise: 1 },
+        building: { enterprise: 1 },
       },
       data: {
         standard: {},
         sensitive: { operations: 1, enterprise: 1 },
-        regulated: { web3: 2, enterprise: 1 },
+        regulated: { enterprise: 1 },
       },
       horizon: {
         now: {},
@@ -232,6 +264,7 @@ const payload = {
       },
     };
 
+    let generatedMessage = subject;
     const root = document.querySelector('[data-qualifier]');
     const body = root && root.querySelector('[data-q-body]');
     const counter = root && root.querySelector('[data-q-counter]');
@@ -438,9 +471,9 @@ const payload = {
 
       if (pathwaySelect) pathwaySelect.value = key;
 
-      const messageField = document.querySelector('[data-contact-form] textarea[name="message"]');
-      if (messageField && !messageField.value.trim()) {
-        messageField.value = summary() + '\n\n';
+      if (message && (!message.value.trim() || message.value.trim() === generatedMessage)) {
+        generatedMessage = [subject, summary()].filter(Boolean).join('\n\n').trim();
+        message.value = generatedMessage + '\n\n';
       }
     }
 
@@ -476,6 +509,9 @@ const payload = {
         Object.keys(answers).forEach((key) => delete answers[key]);
         notes.blocker = '';
         notes.tried = '';
+        if (message && message.value.trim() === generatedMessage) message.value = subject;
+        generatedMessage = subject;
+        if (pathwaySelect) pathwaySelect.value = '';
         index = 0;
         renderQuestion();
       });
@@ -527,6 +563,7 @@ const payload = {
     }
 
     if (form) {
+      form.hidden = false;
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const fd = new FormData(form);
@@ -570,7 +607,7 @@ const payload = {
             encodeURIComponent(subject) +
             '&body=' +
             encodeURIComponent(bodyText);
-          show('success', data.form.successTitle, template(data.form.mailtoNotice, {}));
+          show('draft', data.form.mailtoReady, template(data.form.mailtoNotice, { email: data.email }));
           return;
         }
 

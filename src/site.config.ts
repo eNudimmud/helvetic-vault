@@ -10,7 +10,7 @@ export const SITE = {
   /** Nom de marque affiché partout */
   name: 'Helvetic Vault',
   /** Domaine final (sert au sitemap, aux balises canonical et hreflang) */
-  origin: 'https://helveticvault.ch',
+  origin: import.meta.env.SITE || 'https://enudimmud.github.io',
 
   /** Langue par défaut : la racine "/" redirige vers "/fr/" */
   defaultLang: 'fr' as const,

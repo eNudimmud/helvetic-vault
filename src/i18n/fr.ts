@@ -25,8 +25,7 @@ const fr = {
     ctaSecondary: 'Je ne sais pas par où commencer',
     note: 'Diagnostic offert · 45 minutes · sans engagement',
     ledgerTitle: "Trois exemples, tirés de la même exploitation",
-    ledgerCaption:
-      "C'est la seule chose que je vends : vous voyez ce que l'agent a proposé, ce qu'il a réellement fait, et qui l'a validé.",
+    ledgerCaption: "Ces trois exemples agricoles illustrent la différence entre une action proposée, son exécution et la vérification humaine.",
   },
 
   ledger: {
@@ -243,7 +242,7 @@ const fr = {
       'Aucun format propriétaire, aucune licence de revente, aucune dépendance à moi',
     ],
     stackTitle: 'Ce qui tourne, et où',
-    stackLede: "Trois briques, nommées. Aucune n'est un service que je vous revends : deux sont sous licence libre, la troisième est un logiciel gratuit que vous installez chez vous.",
+    stackLede: "Je combine un système de contrôle, des agents IA et une base de connaissances que vos équipes peuvent reprendre.",
     stack: [
       {
         name: 'E-NKI-Engine',
@@ -251,9 +250,9 @@ const fr = {
         text: "Le code que j'ai écrit : périmètre, signature, journal chaîné. Licence MIT, dépôt public, remis avec le mandat.",
       },
       {
-        name: 'Hermes — Nous Research',
-        role: 'les modèles de langage',
-        text: "Des modèles à poids ouverts. Je m'appuie dessus sans être lié à personne : le moteur ne dépend d'aucun fournisseur en particulier, et le modèle se remplace sans réécrire vos automatisations.",
+        name: 'Hermes Agent — Nous Research',
+        role: "la coordination des agents",
+        text: "Hermes répartit le travail entre agents spécialisés, réutilise les procédures validées et reprend le suivi à l’échéance. Je développe les connexions à vos outils et choisis avec vous les modèles adaptés à chaque mission.",
       },
       {
         name: 'Obsidian',
@@ -262,17 +261,17 @@ const fr = {
       },
     ],
     deployTitle: 'Deux modes, et ce qui sort dans chacun',
-    deployLede: "La différence n'est pas technique, elle est juridique. Autant la poser clairement avant de signer.",
+    deployLede: "On peut combiner les deux modes en séparant les tâches et les accès. Le choix du modèle et les données transmises sont définis pour chaque étape.",
     deploy: [
       {
         name: 'Tout en local',
-        flow: 'Rien ne sort de votre machine',
-        text: "Le modèle tourne sur votre matériel. Aucun texte n'est transmis à qui que ce soit. C'est plus lent et le modèle est plus petit — mais c'est le seul mode où « vos données ne sortent pas » est littéralement vrai. C'est le mode par défaut dès qu'il y a des données de clients ou de patients.",
+        flow: "Traitement sur votre infrastructure",
+        text: "Le modèle fonctionne sur votre matériel. Pour un fonctionnement entièrement local, nous vérifions aussi le stockage, les sauvegardes, les connexions des outils et les services auxiliaires.",
       },
       {
         name: 'Modèle distant',
-        flow: 'Le texte soumis au modèle sort · vos fichiers restent chez vous',
-        text: "Le modèle tourne chez un fournisseur. Votre mémoire et vos documents restent sur votre disque, mais ce qui est soumis au modèle pour être traité, lui, est transmis. Cela exige un contrat de sous-traitance et figure à votre registre. Je ne présenterai jamais ce mode comme « local ».",
+        flow: "Transmission au fournisseur choisi",
+        text: "Le fournisseur reçoit les données soumises au modèle, y compris les extraits de documents. Avant le déploiement, nous précisons ce qui peut être transmis et les conditions de traitement.",
       },
     ],
     limitsTitle: "Ce que ça ne fait pas encore",
@@ -287,8 +286,8 @@ const fr = {
 
   services: {
     eyebrow: 'Accompagnements',
-    title: 'Quatre parcours. Vous êtes forcément dans l\'un d\'eux.',
-    lede: "Chaque parcours part d'une situation réelle, pas d'un catalogue de technologies. Si vous hésitez entre deux, le questionnaire de qualification tranche en trois minutes.",
+    title: "Quel accompagnement vous convient ?",
+    lede: "Vous pouvez commencer par une tâche, relier plusieurs métiers ou construire un système sur mesure. Ces parcours servent de points de départ.",
     cta: 'Voir le parcours',
     deliverablesTitle: 'Ce que vous recevez',
     examplesTitle: 'Exemples concrets',
@@ -298,9 +297,9 @@ const fr = {
   pathways: {
     discovery: {
       name: 'Découverte',
-      for: 'Artisan · indépendant · commerce de proximité · exploitation agricole',
-      promise: "Vous n'y connaissez rien en IA, et ce n'est pas un problème.",
-      lede: "On ne commence pas par la technologie. On commence par la liste des choses qui vous prennent du temps le dimanche soir.",
+      for: "Indépendants et petites équipes",
+      promise: "Déléguer une première mission à l’IA.",
+      lede: "On identifie un résultat utile, les outils à relier et les décisions que vous souhaitez garder.",
       fears: [
         {
           q: 'Est-ce que je vais perdre le contrôle de mon entreprise ?',
@@ -308,7 +307,7 @@ const fr = {
         },
         {
           q: 'Est-ce que ça va remplacer mes employés ?',
-          a: "Ce n'est pas ce que je vends. J'automatise de la saisie, de la relance, de la mise en forme — les tâches que personne n'a envie de faire. La main-d'œuvre qualifiée reste le goulot d'étranglement, et elle le restera.",
+          a: "Vous choisissez ce que vous déléguez. Les agents peuvent prendre en charge une mission complète, et vos collaborateurs gardent la main sur les décisions et les exceptions que vous leur réservez.",
         },
         {
           q: 'Je n\'y comprends rien à l\'informatique.',
@@ -320,22 +319,22 @@ const fr = {
         },
       ],
       deliverables: [
-        'Cartographie de vos tâches répétitives, chiffrée en heures par mois',
-        'Un premier processus automatisé de bout en bout (le plus rentable, pas le plus spectaculaire)',
+        "Un objectif et des indicateurs définis avec vous",
+        "Une première mission automatisée de bout en bout",
         'Une page de mode d\'emploi en français simple, sans jargon',
         'Un bouton d\'arrêt : vous coupez tout, seul, en une action',
       ],
       examples: [
-        'Commandes clients reçues par e-mail, WhatsApp et téléphone → une seule liste consolidée chaque matin',
-        'Bons de livraison et factures générés et envoyés automatiquement',
-        'Relance des impayés, rédigée mais jamais envoyée sans votre accord',
-        'Suivi des heures et des livraisons, prêt pour le fiduciaire en fin de mois',
+        "Repérer les prospects pertinents et préparer une prise de contact adaptée",
+        "Décliner un visuel validé dans les formats de votre campagne",
+        "Rassembler les informations utiles avant chaque rendez-vous",
+        "Transformer les décisions d’une réunion en tâches et suivre les échéances",
       ],
     },
     operations: {
       name: 'Opérations',
-      for: "Bureau d'architectes · fiduciaire · cabinet · commerce avec équipe",
-      promise: 'Vos processus tournent pendant que vous travaillez, sans casser ce qui marche déjà.',
+      for: "Création · vente · terrain · gestion · service client",
+      promise: "Relier vos équipes et vos outils, de la demande au résultat.",
       lede: "Vous avez déjà des outils et des habitudes. L'enjeu n'est pas de tout remplacer, c'est de brancher l'automatisation entre les outils existants sans interrompre l'activité.",
       fears: [
         {
@@ -356,17 +355,17 @@ const fr = {
         },
       ],
       deliverables: [
-        'Automatisation de 2 à 4 processus métier (devis, facturation, relances, réservations, support de premier niveau)',
-        'Intégration avec vos outils actuels plutôt que remplacement',
+        "Automatisation de 2 à 4 processus choisis avec vos équipes",
+        "Connexion à vos logiciels existants",
         'Registre des traitements et documentation de conformité nLPD / RGPD',
         'Tableau de bord mensuel préparé / observé / vérifié',
       ],
       examples: [
-        'Prise de rendez-vous et rappels automatiques, avec gestion des annulations',
-        'Devis générés depuis un formulaire, relancés à J+7 et J+21',
-        'Réponses de premier niveau rédigées par l\'agent, envoyées par votre équipe',
-        'Rapprochement des paiements et relance des impayés',
-        'Soumissions, métrés et procès-verbaux de chantier : extraction, mise en forme, relances',
+        "Vente · qualifier les prospects, préparer les offres et suivre les réponses",
+        "Communication · du brief à la production des images et vidéos, avec validation avant diffusion",
+        "Chantiers · recalculer le planning après un retard de livraison et prévenir les équipes concernées",
+        "Veille · croiser les sources et attribuer les actions à mener",
+        "Service client · retrouver le contexte, préparer la réponse et suivre la résolution",
       ],
     },
     web3: {
@@ -407,9 +406,9 @@ const fr = {
     },
     enterprise: {
       name: 'Entreprise',
-      for: 'PME de 20 à 100 personnes · processus historiques · plusieurs services',
-      promise: 'Un périmètre étroit, prouvé sur un service, puis étendu — jamais un big bang.',
-      lede: "Le risque chez vous n'est pas technique, il est organisationnel : un système historique que personne ne veut toucher, un ROI difficile à défendre, et une gouvernance à tenir.",
+      for: "Plusieurs équipes, sites ou systèmes",
+      promise: "Déployer ce qui fonctionne à l’échelle de l’entreprise.",
+      lede: "On mesure les résultats sur un premier service. Chaque équipe peut ensuite reprendre le processus avec ses propres outils, accès et règles de validation.",
       fears: [
         {
           q: 'Notre système historique ne s\'intègre à rien.',
@@ -445,19 +444,19 @@ const fr = {
 
   method: {
     eyebrow: 'Notre méthode',
-    title: "Un agent qui affirme n'est pas une preuve. Un agent qui montre son travail, oui.",
-    lede: "La grille préparé / observé / vérifié est notre standard interne. Elle sépare ce que le système a l'intention de faire, ce qu'il a fait, et ce qu'un humain a contrôlé. C'est ce qui rend une automatisation défendable.",
+    title: "Vous pouvez vérifier chaque étape.",
+    lede: "Nous définissons le résultat attendu et la façon de le mesurer. Vous voyez ce que l’agent prépare, ce qu’il fait et ce qui nécessite une validation.",
     stepsTitle: 'Le déroulé, du premier appel à la mise en service',
     steps: [
       {
         title: 'Diagnostic',
         duration: '45 min · offert',
-        text: "On regarde votre semaine type et on liste ce qui est répétitif. Vous repartez avec une cartographie écrite, même si on ne travaille pas ensemble.",
+        text: "On définit le résultat recherché et les contraintes. Je vous remets un bilan écrit sous trois jours, même si vous ne poursuivez pas.",
       },
       {
         title: 'Cadrage',
         duration: '1 semaine',
-        text: "Un seul processus est choisi : celui qui a le meilleur rapport temps gagné / risque. Le périmètre, les limites de l'agent et les indicateurs sont écrits avant toute ligne de code.",
+        text: "Nous choisissons une première mission et les indicateurs utiles, comme les rendez-vous obtenus, les créations validées ou les délais tenus. Les autorisations sont écrites avant le développement.",
       },
       {
         title: 'Construction',
@@ -494,7 +493,7 @@ const fr = {
         text: 'Code, configuration et documentation vous appartiennent. Vous pouvez repartir avec, ou revenir en arrière.',
       },
     ],
-    ledgerTitle: 'Extrait de journal réel',
+    ledgerTitle: "Comment lire un journal d’activité ?",
   },
 
   responsibilities: {
@@ -702,14 +701,14 @@ const fr = {
 
   contact: {
     eyebrow: 'Contact',
-    title: 'Trois minutes pour savoir par où commencer.',
-    lede: "Répondez à cinq questions : je vous oriente vers le bon parcours et je prépare l'entretien avec votre contexte en tête. Aucun compte à créer.",
+    title: "Parlons de votre projet.",
+    lede: "Décrivez votre idée librement ou laissez-vous guider par cinq questions.",
     directTitle: 'Ou directement',
     directText: 'Si vous savez déjà ce que vous voulez, écrivez-moi.',
     emailLabel: 'E-mail',
     phoneLabel: 'Téléphone',
     bookLabel: 'Réserver un créneau',
-    availability: "Diagnostics toute l'année. Nouveaux chantiers à partir de novembre : je suis en pleine saison de récolte jusque-là, et je préfère l'annoncer que vous le faire subir.",
+    availability: "Diagnostic offert toute l’année. Nous confirmons ensemble la date de démarrage avant tout engagement.",
     responsePrefix: 'Réponse sous',
   },
 
@@ -737,19 +736,19 @@ const fr = {
         id: 'org',
         legend: 'Votre structure, aujourd\'hui',
         options: [
-          { value: 'artisan', label: 'Indépendant, artisan, commerce ou exploitation — moins de 5 personnes' },
-          { value: 'service', label: 'PME de service avec une équipe — 5 à 20 personnes' },
+          { value: 'artisan', label: "Indépendant ou équipe de moins de 5 personnes" },
+          { value: 'service', label: "Équipe de 5 à 19 personnes" },
           { value: 'web3', label: 'Startup blockchain, DAO ou protocole' },
-          { value: 'sme', label: 'Entreprise de 20 à 100 personnes, plusieurs services' },
+          { value: 'sme', label: "Entreprise de 20 personnes ou plus" },
         ],
       },
       {
         id: 'goal',
-        legend: 'Ce qui vous prend le plus de temps',
+        legend: "Quel résultat recherchez-vous en priorité ?",
         options: [
           { value: 'admin', label: 'Administratif : commandes, factures, saisie, paperasse' },
           { value: 'clients', label: 'Relation client : devis, relances, réservations, support' },
-          { value: 'agent', label: 'Surveillance et opérations autonomes, y compris on-chain' },
+          { value: 'agent', label: "Automatisation Web3 et opérations sur blockchain" },
           { value: 'process', label: 'Processus internes entre plusieurs outils ou services' },
         ],
       },
@@ -791,7 +790,7 @@ const fr = {
     email: 'E-mail',
     phone: 'Téléphone (facultatif)',
     message: 'Votre situation en quelques lignes',
-    messagePlaceholder: 'Ce qui vous prend du temps, ce que vous avez déjà essayé, votre échéance…',
+    messagePlaceholder: "Le résultat que vous visez, vos outils actuels, ce qui vous freine…",
     pathway: 'Parcours',
     consent:
       "J'accepte que ces informations soient utilisées pour me recontacter. Elles ne sont ni revendues, ni utilisées à d'autres fins.",
@@ -802,7 +801,9 @@ const fr = {
     successText: 'Vous recevez une réponse sous {time}. Si rien n\'arrive, vérifiez vos indésirables puis écrivez directement à {email}.',
     errorTitle: 'L\'envoi a échoué',
     errorText: 'Le formulaire n\'a pas pu joindre le serveur. Écrivez directement à {email} — le message est conservé ci-dessous, vous pouvez le copier.',
-    mailtoNotice: 'Le message s\'ouvre dans votre application de messagerie, pré-rempli. Il ne part qu\'après votre validation.',
+    mailtoButton: "Ouvrir ma messagerie",
+    mailtoReady: "Brouillon prêt à envoyer",
+    mailtoNotice: "Validez l’envoi dans votre messagerie. Si elle ne s’ouvre pas, copiez votre texte et écrivez à {email}.",
     required: 'Champ obligatoire',
     invalidEmail: 'Adresse e-mail incomplète',
     consentRequired: 'Merci de cocher cette case pour pouvoir vous répondre.',
@@ -818,7 +819,7 @@ const fr = {
       },
       {
         q: 'Combien de temps avant de voir un résultat concret ?',
-        a: 'Deux à quatre semaines pour un premier processus en fonctionnement parallèle. Le diagnostic, lui, donne déjà une cartographie chiffrée en 45 minutes.',
+        a: "Le diagnostic dure 45 minutes. Vous recevez le bilan écrit sous trois jours. Pour un premier essai en parallèle de votre activité, comptez généralement deux à quatre semaines selon les outils à connecter.",
       },
       {
         q: 'Que se passe-t-il si vous n\'êtes plus disponible ?',
@@ -849,13 +850,13 @@ const fr = {
 
   cta: {
     title: 'Le diagnostic est offert et il ne vous engage à rien.',
-    text: "Quarante-cinq minutes, une cartographie écrite de ce qui est automatisable chez vous, et un chiffre. Vous en faites ce que vous voulez.",
+    text: "En 45 minutes, nous définissons le résultat recherché. Sous trois jours, vous recevez un bilan écrit des gains à vérifier et des coûts à prévoir.",
     primary: 'Prendre rendez-vous',
     secondary: 'Passer le questionnaire',
   },
 
   footer: {
-    tagline: 'On ne se précipite pas, on cultive.',
+    tagline: "Votre IA. Vos règles.",
     nav: 'Navigation',
     legalNav: 'Informations légales',
     contactNav: 'Contact',
@@ -943,9 +944,8 @@ const fr = {
 
   seo: {
     home: {
-      title: 'Automatisation par agents IA pour PME suisses',
-      description:
-        "Accompagnement des PME suisses vers l'automatisation par agents IA. Diagnostic offert, forfaits annoncés à l'avance, chaque livrable vérifié et signé par un humain. Canton de Vaud.",
+      title: "Agents IA sur mesure pour entreprises suisses",
+      description: "Votre IA. Vos règles. De la prospection à la création visuelle et au pilotage de projets, automatisez votre activité en local, dans le cloud ou en mode hybride.",
     },
     services: {
       title: 'Nos accompagnements — quatre parcours',
@@ -973,9 +973,8 @@ const fr = {
         "Un maraîcher bio du Canton de Vaud qui développe des agents IA, testés sur sa propre exploitation avant d'être proposés à ses clients.",
     },
     contact: {
-      title: 'Contact — trouvez votre parcours en 3 minutes',
-      description:
-        'Questionnaire de qualification en cinq questions, puis un entretien de 45 minutes offert. Aucun compte à créer.',
+      title: "Contact — votre projet d’automatisation IA",
+      description: "Décrivez votre projet librement ou en cinq questions. Premier entretien de 45 minutes offert, sans engagement.",
     },
     legal: { title: 'Mentions légales', description: 'Mentions légales du site Helvetic Vault.' },
     privacy: {

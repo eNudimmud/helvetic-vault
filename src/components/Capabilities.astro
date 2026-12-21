@@ -1,0 +1,86 @@
+---
+import { fields, landing } from '../i18n/landing';
+import { href } from '../i18n/utils';
+import type { Lang } from '../site.config';
+import Share from './Share.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = landing[lang];
+const base = href(lang, 'contact');
+---
+<section class="wrap capabilities" id="automations" aria-labelledby="areas-title">
+  <div class="lead">
+    <div class="rubric">{copy.themes}</div>
+    <h2 id="areas-title">{copy.question}</h2>
+    <p>{copy.combined}</p>
+    <a class="link" href={base + '#formulaire'}>{copy.anything} ↗</a>
+  </div>
+  <div class="directory">
+    {fields.map((key, index) => {
+      const [name,gain,work,indicator] = copy.areas[key];
+      return <details id={key} data-area>
+        <summary>
+          <span class="number" aria-hidden="true">0{index+1}</span>
+          <span>
+            <strong>{name}</strong>
+            <span class="benefit">{gain}</span>
+          </span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="description">
+          <p>{work}</p>
+          <div class="measure">{copy.measure}</div>
+          <p>{indicator}</p>
+          <div class="discuss">
+            <a class="link" href={base + '?area=' + key + '#formulaire'}>{copy.discuss} ↗</a>
+            <Share lang={lang} field={key}/>
+          </div>
+        </div>
+      </details>;
+    })}
+  </div>
+</section>
+
+<script>
+  function revealArea() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement && target.hasAttribute('data-area')) {
+      target.open = true;
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  revealArea();
+  window.addEventListener('hashchange', revealArea);
+</script>
+
+<style>
+  .capabilities {display:grid;gap:clamp(2rem,6vw,6rem);align-items:start;padding-block:clamp(3.25rem,7vw,7rem)}
+  .capabilities, details {scroll-margin-top:5.5rem}
+  .lead p {margin:1.25rem 0;color:var(--graphite);max-width:41ch}
+  .lead h2 {letter-spacing:-.058em;line-height:1.01;hyphens:auto}
+  .link {font-size:.95rem}
+  .directory {--indent:clamp(2rem,4vw,3.5rem);border-top:1px solid var(--ink);min-width:0}
+  details {border-bottom:1px solid var(--hairline)}
+  summary {display:grid;grid-template-columns:var(--indent) 1fr 2.3rem;align-items:start;list-style:none;padding:1.3rem 0;cursor:pointer}
+  summary::-webkit-details-marker {display:none}
+  .number {font:500 .78rem var(--font-mono);margin-top:.36rem;color:var(--accent)}
+  strong {display:block;line-height:1.12;font-size:clamp(1.3rem,1.9vw,1.7rem);font-weight:600;letter-spacing:-.038em;text-wrap:balance;hyphens:auto}
+  .benefit {display:block;color:var(--graphite);margin-top:.4rem;font-size:.99rem;line-height:1.4}
+  .plus {width:1.1rem;height:1.1rem;margin:.33rem .2rem 0 auto;position:relative}
+  .plus:before,.plus:after {content:'';position:absolute;background:currentColor;inset:calc(50% - 1px) 0 auto;height:2px}
+  .plus:after {transform:rotate(90deg);transition:transform .25s ease}
+  details[open] .plus:after {transform:rotate(0)}
+  details[open] summary,summary:hover {color:var(--accent)}
+  .description {margin:0 0 1.2rem var(--indent);padding-right:1.2rem;font-size:1rem}
+  .measure {font-weight:650;margin-top:1rem}
+  .discuss {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.7rem}
+  @media(min-width:880px){
+    .capabilities {grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}
+    .lead {position:sticky;top:7.2rem}
+  }
+  @media(max-width:479px){
+    .description {padding-right:0}
+    summary {padding:1.2rem 0}
+    strong {font-size:1.26rem}
+  }
+</style>

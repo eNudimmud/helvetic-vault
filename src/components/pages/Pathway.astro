@@ -1,6 +1,5 @@
 ---
 import Faq from '../Faq.astro';
-import Ledger from '../Ledger.astro';
 import { href, t } from '../../i18n/utils';
 import { CONTACT, type Lang } from '../../site.config';
 import { PATHWAY_KEYS, type PathwayKey } from '../../i18n/routes';
@@ -57,20 +56,9 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
       <h2>{dict.faq.title}</h2>
     </div>
     <Faq items={data.fears} />
-  </div>
-</section>
-
-<section class="section section--tinted">
-  <div class="wrap grid grid--2">
-    <div>
-      <span class="eyebrow">{dict.method.eyebrow}</span>
-      <h2>{dict.method.ledgerTitle}</h2>
-      <p class="lede" style="margin-top:1rem">{dict.method.lede}</p>
-      <div class="btn-row">
-        <a class="btn btn--ghost" href={href(lang, 'method')}>{dict.nav.method}</a>
-      </div>
+    <div class="btn-row">
+      <a class="btn btn--ghost" href={href(lang, 'method')}>{dict.nav.method} →</a>
     </div>
-    <Ledger lang={lang} id="pathway" caption={dict.hero.ledgerCaption} />
   </div>
 </section>
 

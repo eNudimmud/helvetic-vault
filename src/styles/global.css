@@ -1,33 +1,28 @@
-/* ============================================================
-   HELVETIC VAULT — direction « Plan »
-   Le langage du dessin d'architecte : grille modulaire, cotes,
-   annotations numérotées, nomenclature. Sombre et clair
-   automatiques. Aucune image, aucune photo.
-   ============================================================ */
-
+/* Helvetic Vault — papier, encre et vermillon */
 :root {
   color-scheme: light dark;
 
   /* Surfaces */
-  --paper: #f2f3f0;
+  --paper: #f9f7f1;
   --surface: #ffffff;
-  --surface-2: #e9ebe5;
+  --surface-2: #efede7;
   --hairline: #d3d7cc;
   --hairline-soft: #e2e5dc;
-  --grid: rgba(16, 19, 16, 0.055);
+  --grid: transparent;
+  --accent: #ac301b;
 
   /* Encre */
   --ink: #101310;
-  --graphite: #575f53;
-  --graphite-2: #7c8577;
+  --graphite: #54544e;
+  --graphite-2: #62625c;
 
   /* Marque */
-  --forest: #14432f;
-  --forest-2: #2a6547;
-  --leaf: #6f9a5c;
+  --forest: #1b1c1a;
+  --forest-2: #a52c16;
+  --leaf: #d43e23;
   --amber: #b07d1f;
-  --on-forest: #dbe4d6;
-  --on-forest-2: #94a68c;
+  --on-forest: #f9f7f1;
+  --on-forest-2: #ccc9c5;
 
   /* Sémantique : uniquement la grille de preuve */
   --st-1: var(--graphite-2);
@@ -60,31 +55,7 @@
   --r-sm: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e100d;
-    --surface: #141713;
-    --surface-2: #1b1f19;
-    --hairline: #272c24;
-    --hairline-soft: #1f241d;
-    --grid: rgba(232, 235, 228, 0.045);
 
-    --ink: #e8ebe4;
-    --graphite: #a3ac9d;
-    --graphite-2: #79826f;
-
-    --forest: #7fb069;
-    --forest-2: #9ec98a;
-    --leaf: #8fbd77;
-    --amber: #d8ad4e;
-    --on-forest: #10200f;
-    --on-forest-2: #2c4527;
-
-    --st-1: var(--graphite-2);
-    --st-2: var(--amber);
-    --st-3: var(--leaf);
-  }
-}
 
 /* ---------- Réinitialisation ---------- */
 
@@ -1085,7 +1056,7 @@ a {
   width: 100%;
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 65rem) {
   .nav {
     display: flex;
   }
@@ -1571,4 +1542,61 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+.site-header__inner { min-height: 76px }
+.brand { font-size: 1.18rem; letter-spacing: -.045em }
+.brand__mark { width: 31px; height: 31px }
+.btn--primary { border-radius: 4px }
+.btn--primary:hover { color:white; background:#af301c; border-color:#af301c }
+@media(max-width: 44rem) {
+  .header-actions .btn { display:none }
+  .site-header__inner,.header-actions { gap:.4rem }
+  .brand { font-size:1rem;gap:.4rem }
+  .brand__mark { width:24px;height:24px }
+  .langs a { padding:.5rem .35rem }
+  .nav-toggle { padding:.5rem }
+}
+@media(max-width: 23rem) {
+  .site-header__inner {flex-wrap:wrap;padding-block:.55rem}
+  .site-header .langs {display:none}
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:#141412; --surface:#1c1c19; --surface-2:#232320;
+    --hairline:#41413d; --hairline-soft:#33332f;
+    --ink:#f9f7f1; --graphite:#cbc9c2; --graphite-2:#b5b3ad;
+    --forest:#f9f7f1; --forest-2:#ff9278; --leaf:#ff9278;
+    --amber:#efb15d; --on-forest:#20201e; --on-forest-2:#41413d;
+    --accent:#ff9278;
+  }
+  .btn--primary:hover {color:white}
+}
+
+.rubric {
+  display:flex;align-items:center;gap:.75rem;color:var(--accent);
+  font:600 clamp(.7rem,1vw,.8rem)/1.45 var(--font-mono);
+  letter-spacing:.085em;text-transform:uppercase;margin-bottom:1.35rem;
+}
+.rubric::before {
+  content:'';display:block;width:1.9rem;height:.65rem;flex:none;transform:skew(-25deg);
+  background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px);
+}
+.site-header {
+  --paper:#050505;--ink:#f9f7f1;--hairline:#383836;--hairline-soft:#2c2b29;
+  --forest:#f9f7f1;--graphite:#dad9d5;--graphite-2:#d2d1cb;
+  color-scheme:dark;color:var(--ink);background:rgb(5 5 5 / 97%);
+}
+.site-header .nav {gap:1.22rem}
+.site-header .btn {border-radius:2px}
+.site-header .btn:hover {background:#ff4c32;border-color:#ff4c32;color:#050505}
+.site-header .langs {border:none;gap:.12rem}
+.site-header .langs a {border-radius:2px;font-size:.74rem;padding:.53rem .42rem}
+.site-header .langs a[aria-current='true'] {background:#2e2e2d;color:#fff}
+.site-header .nav a:hover,.site-header .langs a:hover {color:#ff6954}
+.site-footer {--forest:#090909;--on-forest:#f8f6f0}
+@media(max-width:819px){
+  .site-header__inner {min-height:61px}
+  .mobile-nav[data-open='true'] {max-height:calc(100dvh - 62px);overflow-y:auto}
 }
