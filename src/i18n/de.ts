@@ -8,7 +8,7 @@ const de: Dict = {
 
   nav: {
     services: 'Leistungen',
-    engine: 'Die Maschine',
+    engine: 'E*NKI engine',
     method: 'Methode',
     pricing: 'Preise',
     about: 'Über uns',
@@ -209,12 +209,78 @@ const de: Dict = {
   },
 
   engine: {
-    eyebrow: 'Die Maschine',
-    title: 'Die Methode ist kein Verkaufsargument. Sie ist Code, den Sie lesen können.',
-    lede: 'Die vier Garantien meiner Methode sind keine Versprechen: Sie stehen in einer Ausführungsmaschine, deren Code öffentlich ist. Sie können ihn herunterladen, lesen und von Ihrer Informatik prüfen lassen.',
-    repoCta: 'Code ansehen',
-    repoNote: 'Lizenz {license} · kein Konto nötig, um ihn einzusehen',
-    guaranteesTitle: 'Die vier Garantien, im Code',
+    eyebrow: 'E*NKI engine',
+    title: 'Die souveräne, öffentliche und prüfbare Maschine hinter jedem Mandat.',
+    lede: 'E*NKI engine orchestriert Ihre Agenten in einem schriftlichen Perimeter. Der Code ist auf GitHub öffentlich, unter der Lizenz GNU AGPL-3.0: Sie können ihn lesen, prüfen lassen und übernehmen. Keine Blackbox, kein geschlossenes Format.',
+    repoCta: 'Code auf GitHub ansehen',
+    pageCta: 'E*NKI engine entdecken',
+    repoNote: 'Lizenz {license} · öffentliches Repository · kein Konto nötig',
+    commercial: 'Für den Betrieb als geschlossener Dienst steht eine kommerzielle Lizenz zur Verfügung.',
+    transparencyTitle: 'Vollständige Transparenz',
+    transparencyLede: 'Eine Garantie, die man nicht prüfen kann, ist keine Garantie. Die Maschine ist veröffentlicht, damit Sie, Ihre Informatik oder eine Prüfstelle sie kontrollieren können.',
+    transparency: [
+      {
+        title: 'Öffentlicher Code, vollständig prüfbar',
+        text: 'Das GitHub-Repository enthält die Maschine, die Schutzmechanismen und die Dokumentation. Nichts liegt hinter einem geschlossenen Binary.',
+      },
+      {
+        title: 'Echte Umkehrbarkeit',
+        text: 'Konfiguration, Protokolle und Code bleiben ausserhalb des Werkzeugs lesbar. Sie können die Instanz übernehmen, weitergeben oder zurückgehen.',
+      },
+      {
+        title: 'Kein geschlossenes Format',
+        text: 'Notizen, Perimeter und Spuren sind Standarddateien. Wenn Sie aufhören, behalten Sie, was Ihnen gehört.',
+      },
+      {
+        title: 'Lizenz GNU AGPL-3.0',
+        text: 'Die offene Nutzung ist durch die AGPL-3.0 gedeckt. Ein geschlossener oder kommerzieller Betrieb ausserhalb dieses Rahmens braucht eine eigene kommerzielle Lizenz.',
+      },
+    ],
+    sovereigntyTitle: 'Schweizer und frankophone Souveränität',
+    sovereigntyLede: 'E*NKI engine ist für KMU und Selbständige in der Schweiz und im frankophonen Raum, Europa und EWR, im Rahmen von nDSG und DSGVO gedacht.',
+    sovereignty: [
+      {
+        title: 'Residenz nach Wahl',
+        text: 'Die Daten können in der Schweiz, im EWR oder lokal bei Ihnen bleiben. Eine Übermittlung ausserhalb dieses Rahmens wird abgelehnt, ausser bei schriftlicher Bewilligung.',
+      },
+      {
+        title: 'Selbsthosting mit Docker',
+        text: 'Jeder Kunde kann seine Instanz mit Docker im Single-Tenant-Betrieb starten: eine Maschine, ein Dossier, keine Vermischung mit anderen Kunden.',
+      },
+      {
+        title: 'Hybrides Gateway',
+        text: 'Die Daten bleiben bei Ihnen; nur vereinbarte Verarbeitungen laufen über das Gateway. Die Wahl fällt beim Scoping, nicht im Nachhinein.',
+      },
+      {
+        title: 'nDSG und DSGVO',
+        text: 'Die Maschine verlangt die menschliche Freigabe bei automatisierten Einzelentscheidungen, gemäss Art. 21 nDSG und Art. 22 DSGVO.',
+      },
+    ],
+    safeguardsTitle: 'Schutzmechanismen und Sicherheit by Design',
+    safeguardsLede: 'Die Kontrollen sind keine Betriebsanweisungen. Sie sitzen in der Maschine, vor jeder Ausführung.',
+    safeguards: [
+      {
+        title: 'Strikte Mandantentrennung',
+        text: 'Jede Instanz trägt ihre Kennung in Sitzung, Protokoll, Werkzeugregister und Übergaben. Eine Vermischung von Dossiers ist ein Fehler, keine Warnung.',
+      },
+      {
+        title: 'Action Firewall',
+        text: 'Eine deterministische Aktionsfirewall prüft jeden Werkzeugaufruf vor der Ausführung. Was den Perimeter verlässt, wird abgewiesen, ohne vom Agenten verhandelbare Ausnahme.',
+      },
+      {
+        title: 'Menschliche Freigabe, fail-closed',
+        text: 'Keine kritische Aktion geht ohne ausdrückliche Freigabe einer benannten Person hinaus. Im Zweifel hält die Maschine an: sie unterstellt nie eine Zustimmung.',
+      },
+      {
+        title: 'Schutz vor Prompt-Injection',
+        text: 'Spotlighting trennt vertrauenswürdige Anweisungen von externen Inhalten. Ein Dokument oder eine E-Mail kann sich nicht als Anweisung der Maschine ausgeben.',
+      },
+      {
+        title: 'Verkettetes Audit-Protokoll',
+        text: 'Das Protokoll ist append-only und prüfbar. Jede Zeile trägt den Fingerabdruck der vorherigen; Löschen oder Ändern bricht die Kette.',
+      },
+    ],
+    guaranteesTitle: 'Die Garantien, im Code',
     guarantees: [
       {
         title: 'Nichts geht raus ohne Unterschrift',
@@ -237,20 +303,47 @@ const de: Dict = {
         text: 'Eine Zeile zu löschen oder zu ändern bricht die Kette, und die Prüfung meldet es sofort. Fehlschläge stehen darin wie Erfolge: ein Protokoll ohne Fehler ist gefälscht.',
       },
     ],
+    onboardingTitle: 'Geführtes Onboarding, ohne technische Dateien',
+    onboardingLede: 'Schon beim ersten Start bringt E*NKI engine eine eigene Empfangspersona mit. Sie stellt sich vor und führt Sie in sieben Schritten durch die vollständige Einrichtung.',
+    onboarding: [
+      { title: 'Unternehmen', text: 'Name, Branche, Teamgrösse und Land: der Rahmen Ihrer Instanz.' },
+      { title: 'Anwendungsfälle', text: 'Die zu automatisierenden Aufgaben, nach Ihrem tatsächlichen Geschäft.' },
+      { title: 'Autonomie und Freigabe', text: 'Was der Agent allein vorbereiten darf, und was Ihre Zustimmung braucht.' },
+      { title: 'Residenz und Rechtsrahmen', text: 'Schweiz, EWR oder lokal, mit nDSG, DSGVO oder beidem.' },
+      { title: 'Anbindungen', text: 'Die zu verbindenden Werkzeuge, jeweils mit den geringsten nötigen Rechten.' },
+      { title: 'Persona nach Mass', text: 'Name, Ton, Sprache und Grenzen des Agenten, der für Sie arbeitet.' },
+      { title: 'Budget und Stopp', text: 'Nutzungslimiten, unterzeichnende Person und Kontakt für den Not-Aus.' },
+    ],
+    standardsTitle: 'Offene Standards',
+    standardsLede: 'E*NKI engine stützt sich auf die Interoperabilitätsstandards von Ende 2026, damit Ihre Werkzeuge und Anbieter ohne Lock-in andocken können.',
+    standards: [
+      {
+        title: 'MCP mit gepinntem Manifest',
+        text: 'Werkzeuge werden pro Mandant deklariert. Das Manifest ist per SHA-256-Fingerabdruck gepinnt: eine geänderte Anbindung bleibt nicht unbemerkt.',
+      },
+      {
+        title: 'A2A v1.0.0',
+        text: 'Jede Instanz veröffentlicht eine Agent Card nach A2A v1.0.0, damit andere Agenten sie ohne Hausprotokoll finden können.',
+      },
+      {
+        title: 'Agent Skills',
+        text: 'Die Fachbausteine folgen dem Format Agent Skills: zuerst Auffinden, dann Aktivieren, mit schrittweisem Laden.',
+      },
+    ],
     ownTitle: 'Was Sie besitzen',
     own: [
       'Die Konfiguration Ihrer Instanz: Perimeter, Datenquellen, Einstellungen',
       'Das vollständige Protokoll von allem Vorbereiteten, Ausgeführten und Freigegebenen',
-      'Den Code der Maschine und der Bausteine, unter freier Lizenz',
-      'Kein proprietäres Format, keine Weiterverkaufslizenz, keine Abhängigkeit von mir',
+      'Den Code von E*NKI engine und der Bausteine, unter der Lizenz GNU AGPL-3.0',
+      'Kein proprietäres Format, keine geschlossene Lizenz, keine Abhängigkeit von mir',
     ],
     stackTitle: 'Was läuft, und wo',
-    stackLede: "Ich verbinde die Kontrolle der Abläufe mit KI-Agenten und einer Wissensbasis, die Ihr Team selbst pflegen kann.",
+    stackLede: 'Ich verbinde E*NKI engine mit KI-Agenten und einer Wissensbasis, die Ihr Team selbst pflegen kann.',
     stack: [
       {
-        name: 'E-NKI-Engine',
+        name: 'E*NKI engine',
         role: 'die Maschine',
-        text: 'Der Code, den ich geschrieben habe: Perimeter, Unterschrift, verkettetes Protokoll. MIT-Lizenz, öffentliches Repository, mit dem Mandat übergeben.',
+        text: 'Der Code, den ich geschrieben habe: Perimeter, Action Firewall, menschliche Freigabe, verkettetes Protokoll. Lizenz GNU AGPL-3.0, öffentliches Repository, mit dem Mandat übergeben.',
       },
       {
         name: 'Hermes Agent — Nous Research',
@@ -269,20 +362,20 @@ const de: Dict = {
       {
         name: 'Vollständig lokal',
         flow: "Verarbeitung auf Ihrer Infrastruktur",
-        text: "Das Modell läuft auf Ihrer Hardware. Für rein lokale Abläufe prüfen wir auch Speicherung, Backups, Tool-Verbindungen und Hilfsdienste.",
+        text: "Das Modell läuft auf Ihrer Hardware. Für rein lokale Abläufe prüfen wir auch Speicherung, Backups, Tool-Verbindungen und Hilfsdienste. Die Docker-Instanz im Single-Tenant-Betrieb bleibt bei Ihnen.",
       },
       {
-        name: 'Entferntes Modell',
-        flow: "Verarbeitung beim gewählten Anbieter",
-        text: "Der Anbieter erhält die Eingaben für das Modell, einschliesslich Dokumentauszügen. Vor der Einführung klären wir, was übermittelt werden darf und zu welchen Bedingungen.",
+        name: 'Hybridmodus',
+        flow: "Daten bei Ihnen, vereinbarte Verarbeitung",
+        text: "Das hybride Gateway lässt die Daten in Ihrem Perimeter. Der Modellanbieter erhält nur, was für den jeweiligen Schritt freigegeben wurde.",
       },
     ],
     limitsTitle: 'Was es noch nicht kann',
     limitsLede: 'Ein Anbieter, der nur Stärken hat, ist nicht glaubwürdig. Hier der reale Stand, heute.',
     limits: [
-      'Die Bausteine lesen Dateien, noch nicht Ihre Fachsoftware. Jede echte Anbindung wird beim Scoping entwickelt, eine nach der anderen.',
+      'Die Bausteine lesen Dateien, noch nicht Ihre gesamte Fachsoftware. Jede echte Anbindung wird beim Scoping entwickelt, eine nach der anderen.',
       'Die Unterschrift trägt einen Personennamen, noch keinen persönlichen kryptografischen Schlüssel. Das Protokoll ist prüfbar; die Identität des Unterzeichnenden beruht auf Ihrer Organisation.',
-      'Es ist keine Selbstbedienungssoftware. Sie wird im Rahmen eines Mandats installiert und betrieben, mit schriftlichem Perimeter.',
+      'Helvetic Vault installiert und betreibt E*NKI engine im Rahmen eines Mandats, mit schriftlichem Perimeter. Das geführte Onboarding erspart technische Dateien; es ersetzt das Scoping nicht.',
     ],
     why: 'Warum das alles öffentlich machen? Weil eine Garantie, die man nicht prüfen kann, keine Garantie ist. Wenn Sie zwischen zwei Anbietern schwanken, verlangen Sie den Code des anderen.',
   },
@@ -653,10 +746,10 @@ const de: Dict = {
       'Und ich entwickle: Backend, Integrationen, autonome Systeme, On-Chain-Sicherheit. Autodidaktisch, im Produktivbetrieb, mit echten Nutzern — mich selbst eingeschlossen.',
       'Diese drei Positionen sind kein Marketingargument, sondern eine Arbeitsweise. Ich teste auf den eigenen Kulturen, bevor ich einem Kunden etwas vorschlage. Was eine Erntewoche nicht übersteht, verlässt dieses Haus nicht.',
     ],
-    agentTitle: 'E*NKI — die Ausführungsmaschine',
+    agentTitle: 'E*NKI engine',
     agentBody: [
-      'E*NKI ist das Agentensystem, das ich gebaut habe und mit dem ich Mandate ausführe. Es bereitet vor, führt in einem definierten Perimeter aus und protokolliert alles.',
-      'Es ist nicht Ihr Ansprechpartner und kein Produkt, das ich Ihnen verkaufe. Es ist ein Werkzeug unter Mandat, für das ich einstehe. Ein Agent unterzeichnet kein Ergebnis: das tue ich.',
+      'E*NKI engine ist die Ausführungsmaschine, die ich gebaut habe und mit der ich Mandate ausführe. Sie bereitet vor, führt in einem definierten Perimeter aus und protokolliert alles. Der Code ist öffentlich, unter der Lizenz GNU AGPL-3.0.',
+      'Sie ist nicht Ihr Ansprechpartner. Helvetic Vault führt ein Mandat, keine geschlossene Lizenz. Ein Agent unterzeichnet kein Ergebnis: das tue ich.',
     ],
     governanceTitle: 'Governance',
     governance: [
@@ -815,6 +908,10 @@ const de: Dict = {
         a: 'Code, Konfiguration und Dokumentation liegen ab dem ersten Ergebnis bei Ihnen, in Standardformaten. Ein anderer Entwickler kann das Dossier ohne mich übernehmen.',
       },
       {
+        q: 'Kann ich den Code von E*NKI engine lesen?',
+        a: 'Ja. E*NKI engine ist auf GitHub öffentlich, unter der Lizenz GNU AGPL-3.0. Sie können ihn prüfen, prüfen lassen und übernehmen. Für den Betrieb als geschlossener Dienst steht eine kommerzielle Lizenz zur Verfügung.',
+      },
+      {
         q: 'Arbeiten Sie auch ausserhalb der Westschweiz?',
         a: 'Ja, remote in der ganzen Schweiz und der EU. Vor-Ort-Termine beschränken sich auf die Westschweiz und den Genferseebogen, ausser das Mandat rechtfertigt anderes.',
       },
@@ -934,7 +1031,7 @@ const de: Dict = {
   seo: {
     home: {
       title: "KI-Agenten nach Mass für Schweizer Unternehmen",
-      description: "Ihre KI. Ihre Regeln. Individuelle KI-Agenten für Akquise, visuelle Kommunikation und Projektplanung. Lokal, in der Cloud oder kombiniert.",
+      description: "Ihre KI. Ihre Regeln. E*NKI engine, öffentliche Maschine unter GNU AGPL-3.0, automatisiert Ihren Betrieb lokal, in der Cloud oder hybrid.",
     },
     services: {
       title: 'Unsere Leistungen — vier Wege',
@@ -947,9 +1044,9 @@ const de: Dict = {
         'Unser Vertrauensstandard: Sie sehen, was der Agent vorgeschlagen hat, was er getan hat und wer es freigegeben hat. Vollständiges Protokoll, sofortiger Stopp, Umkehrbarkeit.',
     },
     engine: {
-      title: 'Die Maschine — die Methode als öffentlicher Code',
+      title: 'E*NKI engine — öffentlicher Code, GNU AGPL-3.0',
       description:
-        'Die Garantien der Methode stehen in einer Ausführungsmaschine mit öffentlichem Code: nichts geht ohne menschliche Unterschrift raus, gekreuzter Perimeter, verkettetes Protokoll.',
+        'E*NKI engine ist die souveräne Maschine von Helvetic Vault: öffentlicher und prüfbarer Code, Residenz Schweiz oder EWR, Action Firewall, menschliche Freigabe fail-closed und verkettetes Protokoll.',
     },
     pricing: {
       title: 'Preise — kostenlose Erstanalyse, transparente Pauschalen',
@@ -959,7 +1056,7 @@ const de: Dict = {
     about: {
       title: 'Über uns — Bio-Gemüsebauer und Entwickler',
       description:
-        'Ein Bio-Gemüsebauer aus dem Kanton Waadt, der KI-Agenten entwickelt und sie auf dem eigenen Betrieb testet, bevor er sie Kundinnen und Kunden vorschlägt.',
+        'Ein Bio-Gemüsebauer aus dem Kanton Waadt, der KI-Agenten auf E*NKI engine entwickelt und sie auf dem eigenen Betrieb testet, bevor er sie Kundinnen und Kunden vorschlägt.',
     },
     contact: {
       title: "Kontakt — Ihr KI-Projekt",

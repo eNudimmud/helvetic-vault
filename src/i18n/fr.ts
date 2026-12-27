@@ -5,7 +5,7 @@ const fr = {
 
   nav: {
     services: 'Accompagnements',
-    engine: 'Le moteur',
+    engine: 'E*NKI engine',
     method: 'Méthode',
     pricing: 'Tarifs',
     about: 'À propos',
@@ -206,12 +206,78 @@ const fr = {
   },
 
   engine: {
-    eyebrow: 'Le moteur',
-    title: "La méthode n'est pas un argument. C'est du code que vous pouvez lire.",
-    lede: "Les quatre garanties de ma méthode ne sont pas des promesses commerciales : elles sont écrites dans un moteur d'exécution dont le code est public. Vous pouvez le télécharger, le lire, le faire auditer par votre informaticien.",
-    repoCta: 'Voir le code',
-    repoNote: 'Licence {license} · aucune inscription nécessaire pour consulter',
-    guaranteesTitle: 'Les quatre garanties, dans le code',
+    eyebrow: 'E*NKI engine',
+    title: 'Le moteur souverain, public et auditable, derrière chaque mandat.',
+    lede: "E*NKI engine orchestre vos agents dans un périmètre écrit. Le code est public sur GitHub, sous licence GNU AGPL-3.0 : vous pouvez le lire, le faire auditer et le reprendre. Aucune boîte noire, aucun format captif.",
+    repoCta: 'Voir le code sur GitHub',
+    pageCta: 'Découvrir E*NKI engine',
+    repoNote: 'Licence {license} · dépôt public · aucune inscription pour consulter',
+    commercial: "Une licence commerciale est disponible pour toute exploitation en service fermé.",
+    transparencyTitle: 'Transparence totale',
+    transparencyLede: "Une garantie que l'on ne peut pas vérifier n'est pas une garantie. Le moteur est publié pour que vous, votre informaticien ou un auditeur puissiez le contrôler.",
+    transparency: [
+      {
+        title: 'Code public, 100 % auditable',
+        text: "Le dépôt GitHub contient le moteur, les garde-fous et la documentation. Rien n'est dissimulé derrière un binaire fermé.",
+      },
+      {
+        title: 'Réversibilité réelle',
+        text: "Configuration, journaux et code restent lisibles hors de l'outil. Vous pouvez reprendre l'instance, la confier à un autre prestataire ou revenir en arrière.",
+      },
+      {
+        title: 'Pas de format captif',
+        text: "Les notes, le périmètre et les traces sont des fichiers standard. Le jour où vous arrêtez, vous conservez ce qui vous appartient.",
+      },
+      {
+        title: 'Licence GNU AGPL-3.0',
+        text: "L'usage ouvert est couvert par l'AGPL-3.0. Une exploitation en service fermé ou commercial hors de ce cadre demande une licence commerciale dédiée.",
+      },
+    ],
+    sovereigntyTitle: 'Souveraineté suisse et francophone',
+    sovereigntyLede: "E*NKI engine est pensé pour les PME et les indépendants en Suisse et dans l'espace francophone, Europe et EEE, dans le cadre de la nLPD et du RGPD.",
+    sovereignty: [
+      {
+        title: 'Résidence au choix',
+        text: "Les données peuvent rester en Suisse, dans l'EEE, ou en local chez vous. Le transfert hors de ce cadre est refusé, sauf autorisation écrite.",
+      },
+      {
+        title: 'Auto-hébergement Docker',
+        text: "Chaque client peut déployer son instance en Docker, en mode single-tenant : un moteur, un dossier, aucun mélange avec un autre client.",
+      },
+      {
+        title: 'Passerelle hybride',
+        text: "Les données restent chez vous ; seuls les traitements convenus transitent par la passerelle. Le choix se fait au cadrage, pas après coup.",
+      },
+      {
+        title: 'nLPD et RGPD',
+        text: "Le moteur applique la validation humaine sur les décisions individuelles automatisées, conformément à l'art. 21 nLPD et à l'art. 22 RGPD.",
+      },
+    ],
+    safeguardsTitle: 'Garde-fous et sécurité par design',
+    safeguardsLede: "Les contrôles ne sont pas des consignes d'exploitation. Ils sont dans le moteur, avant toute exécution.",
+    safeguards: [
+      {
+        title: 'Isolation multi-tenant stricte',
+        text: "Chaque instance porte son identifiant dans la session, le journal, le registre d'outils et les relais. Un croisement de dossiers est une erreur, pas un avertissement.",
+      },
+      {
+        title: 'Action Firewall',
+        text: "Un pare-feu d'actions déterministe contrôle chaque appel d'outil avant exécution. Ce qui sort du périmètre est refusé, sans exception négociable par l'agent.",
+      },
+      {
+        title: 'Validation humaine fail-closed',
+        text: "Aucune action critique ne part sans validation explicite d'une personne nommée. En cas de doute, le moteur s'arrête : il ne suppose jamais un accord.",
+      },
+      {
+        title: 'Protection contre l\'injection de prompt',
+        text: "Le spotlighting sépare les instructions de confiance des contenus externes. Un document ou un e-mail ne peut pas se faire passer pour une consigne du moteur.",
+      },
+      {
+        title: 'Journal d\'audit chaîné',
+        text: "Le journal est append-only et vérifiable. Chaque ligne porte l'empreinte de la précédente ; une suppression ou une modification rompt la chaîne.",
+      },
+    ],
+    guaranteesTitle: 'Les garanties, dans le code',
     guarantees: [
       {
         title: 'Rien ne part sans signature',
@@ -234,20 +300,47 @@ const fr = {
         text: "Supprimer ou modifier une ligne rompt la chaîne, et la vérification le signale immédiatement. Les échecs y figurent au même titre que les succès : un journal sans échec est un journal truqué.",
       },
     ],
+    onboardingTitle: 'Onboarding guidé, sans fichiers techniques',
+    onboardingLede: "Dès le premier lancement, E*NKI engine embarque son propre persona d'accueil. Il se présente, puis vous guide en sept étapes pour configurer l'instance complète.",
+    onboarding: [
+      { title: 'Entreprise', text: "Nom, secteur, taille d'équipe et pays : le cadre de votre instance." },
+      { title: 'Cas d\'usage', text: 'Les missions à automatiser, classées selon votre métier réel.' },
+      { title: 'Autonomie et validation', text: 'Ce que l\'agent peut préparer seul, et ce qui exige votre accord.' },
+      { title: 'Résidence et cadre légal', text: 'Suisse, EEE ou local, avec nLPD, RGPD, ou les deux.' },
+      { title: 'Connecteurs', text: 'Les outils à relier, avec le moindre privilège pour chaque accès.' },
+      { title: 'Persona sur mesure', text: 'Nom, ton, langue et limites de l\'agent qui travaillera pour vous.' },
+      { title: 'Budget et arrêt', text: 'Plafonds d\'usage, personne signataire et contact du bouton d\'arrêt.' },
+    ],
+    standardsTitle: 'Standards ouverts',
+    standardsLede: "E*NKI engine s'appuie sur les standards d'interopérabilité en vigueur fin 2026, pour que vos outils et vos prestataires puissent s'y brancher sans enfermement.",
+    standards: [
+      {
+        title: 'MCP, manifeste épinglé',
+        text: "Les outils sont déclarés par tenant. Le manifeste est épinglé par empreinte SHA-256 : un connecteur modifié ne passe pas inaperçu.",
+      },
+      {
+        title: 'A2A v1.0.0',
+        text: "Chaque instance publie une Agent Card conforme à A2A v1.0.0, pour que d'autres agents puissent la découvrir sans protocole maison.",
+      },
+      {
+        title: 'Agent Skills',
+        text: "Les briques métier suivent le format Agent Skills : découverte, puis activation, avec un chargement progressif.",
+      },
+    ],
     ownTitle: 'Ce que vous possédez',
     own: [
       'La configuration de votre instance : périmètre, sources de données, réglages',
       'Le journal complet de tout ce qui a été préparé, exécuté et validé',
-      'Le code du moteur et des briques, sous licence libre',
-      'Aucun format propriétaire, aucune licence de revente, aucune dépendance à moi',
+      'Le code d\'E*NKI engine et des briques, sous licence GNU AGPL-3.0',
+      'Aucun format propriétaire, aucune licence captive, aucune dépendance à moi',
     ],
     stackTitle: 'Ce qui tourne, et où',
-    stackLede: "Je combine un système de contrôle, des agents IA et une base de connaissances que vos équipes peuvent reprendre.",
+    stackLede: "Je combine E*NKI engine, des agents IA et une base de connaissances que vos équipes peuvent reprendre.",
     stack: [
       {
-        name: 'E-NKI-Engine',
+        name: 'E*NKI engine',
         role: 'le moteur',
-        text: "Le code que j'ai écrit : périmètre, signature, journal chaîné. Licence MIT, dépôt public, remis avec le mandat.",
+        text: "Le code que j'ai écrit : périmètre, Action Firewall, validation humaine, journal chaîné. Licence GNU AGPL-3.0, dépôt public, remis avec le mandat.",
       },
       {
         name: 'Hermes Agent — Nous Research',
@@ -266,20 +359,20 @@ const fr = {
       {
         name: 'Tout en local',
         flow: "Traitement sur votre infrastructure",
-        text: "Le modèle fonctionne sur votre matériel. Pour un fonctionnement entièrement local, nous vérifions aussi le stockage, les sauvegardes, les connexions des outils et les services auxiliaires.",
+        text: "Le modèle fonctionne sur votre matériel. Pour un fonctionnement entièrement local, nous vérifions aussi le stockage, les sauvegardes, les connexions des outils et les services auxiliaires. L'instance Docker single-tenant reste chez vous.",
       },
       {
-        name: 'Modèle distant',
-        flow: "Transmission au fournisseur choisi",
-        text: "Le fournisseur reçoit les données soumises au modèle, y compris les extraits de documents. Avant le déploiement, nous précisons ce qui peut être transmis et les conditions de traitement.",
+        name: 'Mode hybride',
+        flow: "Données chez vous, traitements convenus",
+        text: "La passerelle hybride laisse les données dans votre périmètre. Le fournisseur du modèle ne reçoit que ce qui a été autorisé pour l'étape concernée.",
       },
     ],
     limitsTitle: "Ce que ça ne fait pas encore",
     limitsLede: "Un prestataire qui n'a que des forces n'est pas crédible. Voici l'état réel, aujourd'hui.",
     limits: [
-      "Les briques lisent des fichiers, pas encore vos logiciels métier. Chaque connexion réelle est développée au cadrage, une par une.",
+      "Les briques lisent des fichiers, pas encore tous vos logiciels métier. Chaque connexion réelle est développée au cadrage, une par une.",
       "La signature porte un nom de personne, pas encore une clé cryptographique personnelle. Le journal est vérifiable ; l'identité du signataire repose sur votre organisation.",
-      "Ce n'est pas un logiciel en libre-service. Il est installé et exploité dans le cadre d'un mandat, avec un périmètre écrit.",
+      "Helvetic Vault installe et exploite E*NKI engine dans le cadre d'un mandat, avec un périmètre écrit. L'onboarding guidé évite d'éditer des fichiers techniques ; il ne remplace pas le cadrage.",
     ],
     why: "Pourquoi rendre tout ça public ? Parce qu'une garantie qu'on ne peut pas vérifier n'est pas une garantie. Si vous hésitez entre deux prestataires, demandez à voir le code de l'autre.",
   },
@@ -666,10 +759,10 @@ const fr = {
       "Et je développe : back-end, intégrations, systèmes autonomes, sécurité on-chain. Autodidacte, en production, avec des utilisateurs réels — dont moi-même.",
       "Ces trois positions ne sont pas un argument marketing, c'est une méthode de travail. Je teste sur mes propres cultures avant de proposer quoi que ce soit à un client. Ce qui ne survit pas à une semaine de récolte ne sort pas d'ici.",
     ],
-    agentTitle: "E*NKI — le moteur d'exécution",
+    agentTitle: 'E*NKI engine',
     agentBody: [
-      "E*NKI est le système d'agents que j'ai construit et que j'utilise pour exécuter les mandats. Il prépare, il exécute dans un périmètre défini, il journalise tout.",
-      "Ce n'est pas votre interlocuteur et ce n'est pas un produit que je vous vends. C'est un outil, sous mandat, dont je réponds. Un agent ne signe pas un livrable : je le signe.",
+      "E*NKI engine est le moteur d'exécution que j'ai construit et que j'utilise pour les mandats. Il prépare, il exécute dans un périmètre défini, il journalise tout. Le code est public, sous licence GNU AGPL-3.0.",
+      "Ce n'est pas votre interlocuteur. Helvetic Vault conduit un mandat, pas une licence captive. Un agent ne signe pas un livrable : je le signe.",
     ],
     governanceTitle: 'Gouvernance',
     governance: [
@@ -826,6 +919,10 @@ const fr = {
         a: "Le code, la configuration et la documentation sont chez vous dès le premier livrable, dans des formats standard. Un autre développeur peut reprendre le dossier sans moi.",
       },
       {
+        q: 'Puis-je lire le code d\'E*NKI engine ?',
+        a: "Oui. E*NKI engine est public sur GitHub, sous licence GNU AGPL-3.0. Vous pouvez l'auditer, le faire auditer et le reprendre. Une licence commerciale est disponible pour une exploitation en service fermé.",
+      },
+      {
         q: 'Travaillez-vous en dehors de la Suisse romande ?',
         a: "Oui, à distance dans toute la Suisse et l'UE. Les déplacements sur site sont limités à la Suisse romande et à l'arc lémanique, sauf mandat le justifiant.",
       },
@@ -945,7 +1042,7 @@ const fr = {
   seo: {
     home: {
       title: "Agents IA sur mesure pour entreprises suisses",
-      description: "Votre IA. Vos règles. De la prospection à la création visuelle et au pilotage de projets, automatisez votre activité en local, dans le cloud ou en mode hybride.",
+      description: "Votre IA. Vos règles. E*NKI engine, moteur public sous GNU AGPL-3.0, automatise votre activité en local, dans le cloud ou en mode hybride.",
     },
     services: {
       title: 'Nos accompagnements — quatre parcours',
@@ -958,9 +1055,9 @@ const fr = {
         "Notre standard de confiance : vous voyez ce que l'agent a proposé, ce qu'il a fait, et qui l'a validé. Journal intégral, arrêt immédiat, réversibilité.",
     },
     engine: {
-      title: "Le moteur — la méthode en code public",
+      title: 'E*NKI engine — code public, GNU AGPL-3.0',
       description:
-        "Les garanties de la méthode sont implémentées dans un moteur d'exécution au code public : rien ne part sans signature humaine, périmètre croisé, journal chaîné.",
+        "E*NKI engine est le moteur souverain d'Helvetic Vault : code public et auditable, résidence Suisse ou EEE, Action Firewall, validation humaine fail-closed et journal chaîné.",
     },
     pricing: {
       title: 'Tarifs — diagnostic offert, forfaits transparents',
@@ -970,7 +1067,7 @@ const fr = {
     about: {
       title: 'À propos — maraîcher bio et développeur',
       description:
-        "Un maraîcher bio du Canton de Vaud qui développe des agents IA, testés sur sa propre exploitation avant d'être proposés à ses clients.",
+        "Un maraîcher bio du Canton de Vaud qui développe des agents IA sur E*NKI engine, testés sur sa propre exploitation avant d'être proposés à ses clients.",
     },
     contact: {
       title: "Contact — votre projet d’automatisation IA",

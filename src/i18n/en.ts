@@ -7,7 +7,7 @@ const en: Dict = {
 
   nav: {
     services: 'Services',
-    engine: 'The engine',
+    engine: 'E*NKI engine',
     method: 'Method',
     pricing: 'Pricing',
     about: 'About',
@@ -208,12 +208,78 @@ const en: Dict = {
   },
 
   engine: {
-    eyebrow: 'The engine',
-    title: 'The method is not a sales argument. It is code you can read.',
-    lede: 'The four guarantees behind my method are not commercial promises: they are written into an execution engine whose code is public. You can download it, read it, and have your own IT people audit it.',
-    repoCta: 'View the code',
-    repoNote: '{license} licence · no account needed to read it',
-    guaranteesTitle: 'The four guarantees, in the code',
+    eyebrow: 'E*NKI engine',
+    title: 'The sovereign, public and auditable engine behind every mandate.',
+    lede: 'E*NKI engine orchestrates your agents inside a written scope. The code is public on GitHub under the GNU AGPL-3.0 licence: you can read it, have it audited and take it over. No black box, no captive format.',
+    repoCta: 'View the code on GitHub',
+    pageCta: 'Discover E*NKI engine',
+    repoNote: '{license} licence · public repository · no account needed to read it',
+    commercial: 'A commercial licence is available for any closed-service operation.',
+    transparencyTitle: 'Full transparency',
+    transparencyLede: 'A guarantee you cannot verify is not a guarantee. The engine is published so that you, your IT team or an auditor can inspect it.',
+    transparency: [
+      {
+        title: 'Public code, fully auditable',
+        text: 'The GitHub repository holds the engine, the safeguards and the documentation. Nothing sits behind a closed binary.',
+      },
+      {
+        title: 'Real reversibility',
+        text: 'Configuration, logs and code remain readable outside the tool. You can take the instance over, hand it to another provider, or roll back.',
+      },
+      {
+        title: 'No captive format',
+        text: 'Notes, scope and traces are standard files. The day you stop, you keep what belongs to you.',
+      },
+      {
+        title: 'GNU AGPL-3.0 licence',
+        text: 'Open use is covered by AGPL-3.0. Closed or commercial operation outside that frame requires a dedicated commercial licence.',
+      },
+    ],
+    sovereigntyTitle: 'Swiss and Francophone sovereignty',
+    sovereigntyLede: 'E*NKI engine is designed for SMEs and independent professionals in Switzerland and the French-speaking area, Europe and the EEA, under the revised FADP and the GDPR.',
+    sovereignty: [
+      {
+        title: 'Residency of your choice',
+        text: 'Data can stay in Switzerland, in the EEA, or locally on your premises. Transfers outside that frame are refused unless authorised in writing.',
+      },
+      {
+        title: 'Self-hosted Docker',
+        text: 'Each client can deploy a single-tenant Docker instance: one engine, one file, no mixing with another client.',
+      },
+      {
+        title: 'Hybrid gateway',
+        text: 'Data stays with you; only agreed processing goes through the gateway. The choice is made at scoping, not afterwards.',
+      },
+      {
+        title: 'FADP and GDPR',
+        text: 'The engine requires human review of automated individual decisions, in line with Art. 21 FADP and Art. 22 GDPR.',
+      },
+    ],
+    safeguardsTitle: 'Safeguards and security by design',
+    safeguardsLede: 'The controls are not operating instructions. They sit in the engine, before any execution.',
+    safeguards: [
+      {
+        title: 'Strict multi-tenant isolation',
+        text: 'Each instance carries its identifier in the session, the log, the tool registry and handoffs. Crossing tenants is an error, not a warning.',
+      },
+      {
+        title: 'Action Firewall',
+        text: 'A deterministic action firewall checks every tool call before execution. Anything outside the scope is refused, with no exception the agent can negotiate.',
+      },
+      {
+        title: 'Fail-closed human validation',
+        text: 'No critical action leaves without explicit approval from a named person. If there is doubt, the engine stops: it never assumes consent.',
+      },
+      {
+        title: 'Prompt-injection protection',
+        text: 'Spotlighting separates trusted instructions from external content. A document or an email cannot pass itself off as an engine instruction.',
+      },
+      {
+        title: 'Chained audit log',
+        text: 'The log is append-only and verifiable. Each line carries the fingerprint of the previous one; deleting or altering a line breaks the chain.',
+      },
+    ],
+    guaranteesTitle: 'The guarantees, in the code',
     guarantees: [
       {
         title: 'Nothing goes out without a signature',
@@ -236,20 +302,47 @@ const en: Dict = {
         text: 'Deleting or altering a line breaks the chain, and verification reports it immediately. Failures appear alongside successes: a log with no failures is a doctored log.',
       },
     ],
+    onboardingTitle: 'Guided onboarding, no technical files',
+    onboardingLede: 'From the first launch, E*NKI engine includes its own welcome persona. It introduces itself, then guides you through seven steps to configure the full instance.',
+    onboarding: [
+      { title: 'Company', text: 'Name, sector, team size and country: the frame of your instance.' },
+      { title: 'Use cases', text: 'The work to automate, ranked against your actual business.' },
+      { title: 'Autonomy and approval', text: 'What the agent may prepare alone, and what needs your consent.' },
+      { title: 'Residency and legal frame', text: 'Switzerland, EEA or local, with FADP, GDPR, or both.' },
+      { title: 'Connectors', text: 'The tools to connect, with least privilege for each access.' },
+      { title: 'Custom persona', text: 'Name, tone, language and limits of the agent that will work for you.' },
+      { title: 'Budget and stop', text: 'Usage caps, the named signer and the kill-switch contact.' },
+    ],
+    standardsTitle: 'Open standards',
+    standardsLede: 'E*NKI engine relies on the interoperability standards current at the end of 2026, so your tools and providers can connect without lock-in.',
+    standards: [
+      {
+        title: 'MCP with pinned manifest',
+        text: 'Tools are declared per tenant. The manifest is pinned by SHA-256 fingerprint: a changed connector does not go unnoticed.',
+      },
+      {
+        title: 'A2A v1.0.0',
+        text: 'Each instance publishes an Agent Card compliant with A2A v1.0.0, so other agents can discover it without a proprietary protocol.',
+      },
+      {
+        title: 'Agent Skills',
+        text: 'Business components follow the Agent Skills format: discovery, then activation, with progressive loading.',
+      },
+    ],
     ownTitle: 'What you own',
     own: [
       'Your instance configuration: scope, data sources, settings',
       'The complete log of everything prepared, executed and approved',
-      'The code of the engine and the components, under a free licence',
-      'No proprietary format, no resale licence, no dependency on me',
+      'The code of E*NKI engine and the components, under the GNU AGPL-3.0 licence',
+      'No proprietary format, no captive licence, no dependency on me',
     ],
     stackTitle: 'What runs, and where',
-    stackLede: "I combine execution controls, AI agents and a knowledge base your team can maintain.",
+    stackLede: "I combine E*NKI engine, AI agents and a knowledge base your team can maintain.",
     stack: [
       {
-        name: 'E-NKI-Engine',
+        name: 'E*NKI engine',
         role: 'the engine',
-        text: 'The code I wrote: scope, signature, chained log. MIT licence, public repository, handed over with the mandate.',
+        text: 'The code I wrote: scope, Action Firewall, human validation, chained log. GNU AGPL-3.0 licence, public repository, handed over with the mandate.',
       },
       {
         name: 'Hermes Agent — Nous Research',
@@ -268,20 +361,20 @@ const en: Dict = {
       {
         name: 'Fully local',
         flow: "Processing on your infrastructure",
-        text: "The model runs on your hardware. For an entirely local setup, we also check storage, backups, connected tools and supporting services.",
+        text: "The model runs on your hardware. For an entirely local setup, we also check storage, backups, connected tools and supporting services. The single-tenant Docker instance stays with you.",
       },
       {
-        name: 'Remote model',
-        flow: "Processing by your chosen provider",
-        text: "The provider receives the inputs sent to the model, including document excerpts. Before deployment, we specify what can be transmitted and the processing terms.",
+        name: 'Hybrid mode',
+        flow: "Data with you, agreed processing",
+        text: "The hybrid gateway keeps data inside your scope. The model provider receives only what was authorised for that step.",
       },
     ],
     limitsTitle: 'What it does not do yet',
     limitsLede: 'A provider with nothing but strengths is not credible. Here is the real state of things, today.',
     limits: [
-      'The components read files, not yet your business software. Each real connection is built during scoping, one at a time.',
+      'The components read files, not yet all of your business software. Each real connection is built during scoping, one at a time.',
       'The signature carries a person\'s name, not yet a personal cryptographic key. The log is verifiable; the signer\'s identity rests on your organisation.',
-      'This is not self-service software. It is installed and operated under a mandate, with a written scope.',
+      'Helvetic Vault installs and operates E*NKI engine under a mandate, with a written scope. Guided onboarding avoids editing technical files; it does not replace scoping.',
     ],
     why: 'Why make all this public? Because a guarantee you cannot verify is not a guarantee. If you are hesitating between two providers, ask to see the other one\'s code.',
   },
@@ -652,10 +745,10 @@ const en: Dict = {
       'And I build: back-end, integrations, autonomous systems, on-chain security. Self-taught, in production, with real users — myself included.',
       'These three positions are not a marketing angle, they are a working method. I test on my own crops before proposing anything to a client. What does not survive a harvest week does not leave here.',
     ],
-    agentTitle: 'E*NKI — the execution engine',
+    agentTitle: 'E*NKI engine',
     agentBody: [
-      'E*NKI is the agent system I built and use to carry out mandates. It prepares, it executes within a defined perimeter, it logs everything.',
-      "It is not your point of contact and it is not a product I am selling you. It is a tool under mandate, and I answer for it. An agent doesn't sign a deliverable: I do.",
+      'E*NKI engine is the execution engine I built and use for mandates. It prepares, it executes within a defined perimeter, it logs everything. The code is public, under the GNU AGPL-3.0 licence.',
+      "It is not your point of contact. Helvetic Vault runs a mandate, not a captive licence. An agent doesn't sign a deliverable: I do.",
     ],
     governanceTitle: 'Governance',
     governance: [
@@ -814,6 +907,10 @@ const en: Dict = {
         a: 'Code, configuration and documentation are with you from the first deliverable, in standard formats. Another developer can pick it up without me.',
       },
       {
+        q: 'Can I read the E*NKI engine code?',
+        a: 'Yes. E*NKI engine is public on GitHub under the GNU AGPL-3.0 licence. You can audit it, have it audited and take it over. A commercial licence is available for closed-service operation.',
+      },
+      {
         q: 'Do you work outside French-speaking Switzerland?',
         a: 'Yes, remotely across Switzerland and the EU. On-site visits are limited to French-speaking Switzerland and the Lake Geneva region, unless the mandate justifies otherwise.',
       },
@@ -933,7 +1030,7 @@ const en: Dict = {
   seo: {
     home: {
       title: "Custom AI agents for Swiss businesses",
-      description: "Your AI. Your rules. Automate sales, creative production and project coordination with custom AI agents on your infrastructure, in the cloud or both.",
+      description: "Your AI. Your rules. E*NKI engine, a public engine under GNU AGPL-3.0, automates your work on your infrastructure, in the cloud or both.",
     },
     services: {
       title: 'Our services — four pathways',
@@ -946,9 +1043,9 @@ const en: Dict = {
         'Our trust standard: you see what the agent proposed, what it did, and who approved it. Complete logs, immediate stop, reversibility.',
     },
     engine: {
-      title: 'The engine — the method as public code',
+      title: 'E*NKI engine — public code, GNU AGPL-3.0',
       description:
-        'The guarantees behind the method are implemented in an execution engine with public code: nothing goes out without a human signature, crossed scope, chained log.',
+        'E*NKI engine is Helvetic Vault’s sovereign engine: public and auditable code, Swiss or EEA residency, Action Firewall, fail-closed human validation and a chained log.',
     },
     pricing: {
       title: 'Pricing — free assessment, transparent fixed prices',
@@ -958,7 +1055,7 @@ const en: Dict = {
     about: {
       title: 'About — organic grower and developer',
       description:
-        'An organic market gardener from the Canton of Vaud who builds AI agents and tests them on his own farm before proposing them to clients.',
+        'An organic market gardener from the Canton of Vaud who builds AI agents on E*NKI engine and tests them on his own farm before proposing them to clients.',
     },
     contact: {
       title: "Contact — your AI automation project",

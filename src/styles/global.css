@@ -96,7 +96,6 @@ body {
     linear-gradient(to right, var(--grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
   background-size: calc(var(--unit) * 8) calc(var(--unit) * 8);
-  counter-reset: sec;
 }
 
 img,
@@ -195,7 +194,7 @@ a {
   color: var(--on-forest);
 }
 
-/* ---------- Annotation numérotée : le repère de plan ---------- */
+/* ---------- Rubrique de section ---------- */
 
 .eyebrow {
   font-family: var(--font-mono);
@@ -210,19 +209,13 @@ a {
   font-weight: 500;
 }
 
-.eyebrow::before {
-  counter-increment: sec;
-  content: counter(sec, decimal-leading-zero) ' —';
-  color: var(--graphite-2);
-  flex: none;
-}
-
-/* Variante sans numéro : hors flux de plan (résultat du questionnaire) */
+.eyebrow::before,
 .eyebrow--plain::before {
   content: '';
   width: calc(var(--unit) * 3);
   height: 1px;
   background: var(--graphite-2);
+  flex: none;
 }
 
 .section--dark .eyebrow {
@@ -806,32 +799,20 @@ a {
 /* ---------- Étapes ---------- */
 
 .steps {
-  counter-reset: step;
   border-top: 1px solid var(--hairline);
 }
 
 .steps li {
-  counter-increment: step;
   display: grid;
-  grid-template-columns: 2.9rem 1fr;
+  grid-template-columns: 1fr;
   grid-template-areas:
-    'num head'
-    'gap body';
-  gap: 0 1.1rem;
+    'head'
+    'body';
+  gap: 0;
   padding: 1.4rem 0;
   border-bottom: 1px solid var(--hairline);
   align-items: start;
   overflow-wrap: break-word;
-}
-
-.steps li::before {
-  grid-area: num;
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--forest);
-  padding-top: 0.35rem;
-  letter-spacing: 0.06em;
 }
 
 .steps__head {

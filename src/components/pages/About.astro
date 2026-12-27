@@ -1,6 +1,6 @@
 ---
 import { fill, href, t } from '../../i18n/utils';
-import { CONTACT, FOUNDER, type Lang } from '../../site.config';
+import { CONTACT, ENGINE, FOUNDER, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -39,6 +39,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
       {dict.about.agentBody.map((paragraph) => <p>{paragraph}</p>)}
       <div class="btn-row" style="margin-top:1.5rem">
         <a class="btn btn--ghost" href={href(lang, 'engine')}>{dict.nav.engine}</a>
+        <a class="btn btn--ghost" href={ENGINE.repo} rel="noopener noreferrer">{dict.engine.repoCta}</a>
       </div>
     </div>
   </div>
