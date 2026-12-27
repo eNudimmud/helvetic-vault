@@ -10,6 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const dict = t(lang);
 const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const license = ENGINE.licenseName;
 ---
 
 <section class="section section--flush">
@@ -18,10 +19,68 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
     <h1 style="max-width:18ch">{dict.engine.title}</h1>
     <p class="lede" style="margin-top:1.25rem">{dict.engine.lede}</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href={ENGINE.repo} rel="noopener">{dict.engine.repoCta}</a>
+      <a class="btn btn--primary" href={ENGINE.repo} rel="noopener noreferrer">{dict.engine.repoCta}</a>
       <a class="btn btn--ghost" href={href(lang, 'method')}>{dict.nav.method}</a>
     </div>
-    <p class="hero__note">{fill(dict.engine.repoNote, { license: ENGINE.license })}</p>
+    <p class="hero__note">{fill(dict.engine.repoNote, { license })}</p>
+    <p class="hero__note">{dict.engine.commercial}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.transparencyTitle}</h2>
+      <p class="lede">{dict.engine.transparencyLede}</p>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.engine.transparency.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.sovereigntyTitle}</h2>
+      <p class="lede">{dict.engine.sovereigntyLede}</p>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.engine.sovereignty.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.safeguardsTitle}</h2>
+      <p class="lede">{dict.engine.safeguardsLede}</p>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.engine.safeguards.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
@@ -36,6 +95,44 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
           <li class="card">
             <h3>{item.title}</h3>
             <p class="card__meta" style="line-height:1.5">{item.code}</p>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.onboardingTitle}</h2>
+      <p class="lede">{dict.engine.onboardingLede}</p>
+    </div>
+    <ul class="grid grid--2">
+      {
+        dict.engine.onboarding.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{dict.engine.standardsTitle}</h2>
+      <p class="lede">{dict.engine.standardsLede}</p>
+    </div>
+    <ul class="grid grid--3">
+      {
+        dict.engine.standards.map((item) => (
+          <li class="card">
+            <h3>{item.title}</h3>
             <p class="card__text">{item.text}</p>
           </li>
         ))
@@ -111,6 +208,9 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
     </ul>
     <div class="notice" style="margin-top:2rem;max-width:56ch">
       <p>{dict.engine.why}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={ENGINE.repo} rel="noopener noreferrer">{dict.engine.repoCta}</a>
     </div>
   </div>
 </section>

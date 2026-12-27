@@ -101,10 +101,12 @@ export const SOCIAL: { x: string; linkedin: string; github: string } = {
   github: '',
 };
 
-/** Moteur d'exécution public — la preuve de la méthode, pas un produit vendu. */
-export const ENGINE: { repo: string; license: string } = {
+/** Moteur d'exécution public. Le nom affiché est E*NKI engine ; E-NKI-Engine n'apparaît que dans l'URL GitHub. */
+export const ENGINE: { name: string; repo: string; license: string; licenseName: string } = {
+  name: 'E*NKI engine',
   repo: 'https://github.com/eNudimmud/E-NKI-Engine',
-  license: 'MIT',
+  license: 'AGPL-3.0',
+  licenseName: 'GNU AGPL-3.0',
 };
 
 export type Lang = (typeof SITE.langs)[number];

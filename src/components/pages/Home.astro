@@ -4,7 +4,7 @@ import Swarm from '../Swarm.astro';
 import Share from '../Share.astro';
 import { href, t } from '../../i18n/utils';
 import { landing } from '../../i18n/landing';
-import { CONTACT, FOUNDER, type Lang } from '../../site.config';
+import { CONTACT, ENGINE, FOUNDER, type Lang } from '../../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -29,11 +29,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <a class="jump" href={contact}>{copy.contact} ↗</a>
       </div>
       <small>{copy.offer}</small>
+      <a class="engine-hook" href={href(lang,'engine')}>{copy.engineHook} →</a>
     </div>
   </div>
   <div class="wrap belt">
     <ul>{copy.guarantees.map(item => <li>{item}</li>)}</ul>
     <Share lang={lang}/>
+  </div>
+</section>
+
+<section class="enki" id="enki">
+  <div class="wrap pair">
+    <div>
+      <div class="rubric">{copy.engineKicker}</div>
+      <h2>{copy.engineTitle}</h2>
+    </div>
+    <div>
+      <p class="agent">{copy.engineLede}</p>
+      {copy.enginePoints.map(([title, description]) => <div class="authority">
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </div>)}
+      <div class="enki-links">
+        <a class="jump" href={href(lang,'engine')}>{copy.enginePage} →</a>
+        <a class="jump" href={ENGINE.repo} rel="noopener noreferrer">{copy.engineRepo} ↗</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -79,7 +100,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </section>
 
 <style>
-  .manifesto,.sovereign {background:#050505;color:#fcf9f1;--accent:#ff533b;--forest:#fff}
+  .manifesto,.sovereign,.enki {background:#050505;color:#fcf9f1;--accent:#ff533b;--forest:#fff}
   .manifesto {overflow:clip}
   .opening {position:relative;isolation:isolate;display:grid;align-items:center}
   picture {display:block;position:absolute;z-index:-1;width:77%;right:-10%;top:0;bottom:0}
@@ -99,13 +120,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .jump {font-weight:600;font-size:.96rem;text-underline-offset:5px;text-decoration-thickness:1px}
   .jump:hover {color:var(--accent)}
   small,.signature {font-size:.87rem;display:block;margin-top:1.15rem;color:#bfbbb4}
+  .engine-hook {display:inline-block;margin-top:.85rem;color:#fcf9f1;font-size:.9rem;font-weight:600;text-underline-offset:5px}
+  .engine-hook:hover {color:var(--accent)}
   .belt {display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding-block:1rem;border-top:1px solid #393835;color:#d7d5ce}
   .belt ul {display:flex;flex-wrap:wrap;gap:.5rem clamp(1rem,3.4vw,3rem)}
   .belt li {display:flex;align-items:center;gap:.72rem;font-size:.92rem;font-weight:520}
   .belt li::before {content:'';width:11px;height:11px;flex:none;background:linear-gradient(var(--accent),var(--accent)) center/3px 100% no-repeat,linear-gradient(var(--accent),var(--accent)) center/100% 3px no-repeat}
   .pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(2rem,7vw,7rem)}
-  .sovereign,.consultation {padding-block:clamp(3.3rem,7vw,7rem)}
+  .sovereign,.consultation,.enki {padding-block:clamp(3.3rem,7vw,7rem)}
+  .enki {background:#0b0b0b;border-top:1px solid #2a2a28}
   .sovereign {background:#101010}
+  .enki-links {display:flex;flex-wrap:wrap;gap:.85rem 1.6rem;margin-top:.8rem}
   h2 {font-size:clamp(2.35rem,4.6vw,4.4rem);line-height:1.01;letter-spacing:-.056em;hyphens:auto}
   .agent,.consultation p {font-size:var(--step-1);line-height:1.48;margin-bottom:1.65rem}
   .authority {border-top:1px solid #3e3d3b;padding-block:1.1rem}
@@ -141,6 +166,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .manifesto .btn {padding:.9rem .85rem;gap:.42rem;font-size:.88rem}
     .manifesto .jump {font-size:.88rem}
     small {font-size:.8rem}
+    .engine-hook {font-size:.84rem}
     .statement .btn-row {gap:.8rem}
   }
   @media(prefers-reduced-motion:no-preference) {
