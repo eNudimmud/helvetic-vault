@@ -112,6 +112,16 @@ node --experimental-strip-types scripts/check-i18n.ts
 
 Il échoue si une clé manque ou est en trop dans `de.ts` ou `en.ts`, et signale les chaînes vides.
 
+Les mêmes garanties — plus la structure des routes, les URL et la configuration — sont vérifiées par les tests unitaires :
+
+```bash
+npm test            # une passe
+npm run test:watch  # en continu
+npm run coverage    # avec le rapport de couverture
+```
+
+Les tests vivent dans `tests/` et ne couvrent que les modules TypeScript purs (`src/i18n/`, `src/pages/sitemap.xml.ts`, `src/site.config.ts`) : aucun composant `.astro` n'est rendu, aucun navigateur n'est nécessaire. `vitest` est une dépendance de développement, le site publié reste sans dépendance autre qu'`astro`. Le workflow `.github/workflows/test.yml` les exécute à chaque push et pull request.
+
 ---
 
 ## 7. Choix techniques, et pourquoi
