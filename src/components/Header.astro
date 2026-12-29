@@ -19,6 +19,7 @@ const links: { key: PageKey; label: string; hash?: string }[] = [
   { key: 'engine', label: dict.nav.engine },
   { key: 'services', label: dict.nav.services },
   { key: 'method', label: dict.nav.method },
+  { key: 'home', label: landing[lang].tutorial, hash: '#tutoriel' },
   { key: 'pricing', label: dict.nav.pricing },
   { key: 'about', label: dict.nav.about },
 
@@ -93,3 +94,13 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact') + '#formulaire';
     });
   }
 </script>
+
+<style>
+  .site-header .nav a { white-space: nowrap }
+  .site-header .nav a:hover, .mobile-nav a:hover { border-bottom-color: #ff6954 }
+  @media (min-width: 65rem) and (max-width: 75rem) {
+    .site-header .nav { gap: clamp(.55rem, calc(6vw - 3.35rem), 1.15rem) }
+    .site-header .nav a { font-size: .82rem }
+    .site-header__inner { gap: .45rem }
+  }
+</style>

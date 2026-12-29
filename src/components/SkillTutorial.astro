@@ -1,0 +1,285 @@
+---
+import type { Lang } from '../site.config';
+import { tutorial } from '../i18n/tutorial';
+import { fill } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = tutorial[lang];
+const title = (s: string) => fill(s, { name: c.name });
+const request = [title(c.create), c.rule, c.show].join('\n\n');
+const test = title(c.invoke) + ' ' + c.examples[1].note;
+const guide = 'https://hermesagent.com/docs/user-guide/features/';
+---
+<section id="tutoriel" aria-labelledby="tutorial-heading">
+  <div class="wrap layout">
+    <div class="lesson">
+      <div class="rubric">{c.label}</div>
+      <h2 id="tutorial-heading">{c.title} <em>{c.italic}</em></h2>
+      <p><strong>{c.skill}</strong> {c.definition}</p>
+      <p><strong>{c.routine}</strong> {c.when}</p>
+      <details class="aside">
+        <summary>{c.tool}</summary>
+        <p>{c.help}</p>
+        <p>{c.safe}</p>
+      </details>
+    </div>
+
+    <div class="workbook" data-copy={c.copy} data-copied={c.copied} data-fallback={c.fallback}>
+      <details class="chapter" name="hv-skill" open>
+        <summary><span>01</span>{c.one}</summary>
+        <p>{c.intro}</p>
+        <div class="paper" aria-live="polite" aria-atomic="true">
+          {c.examples.map((sample, i) => (
+            <div data-example hidden={i !== 0}>
+              <div class="caption">{c.note}</div>
+              <p class="sample">{sample.note}</p>
+              <div class="outcome">
+                <div class="caption">{c.result}</div>
+                <ul>
+                  <li>{sample.dated}</li>
+                  <li data-undated>{sample.other}</li>
+                </ul>
+              </div>
+            </div>
+          ))}
+          <button class="link swap" type="button" data-alt={c.back} data-start={c.swap}>
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2 7a8 8 0 0 1 14-2l2 3m0-6v6h-6m6 5a8 8 0 0 1-14 2l-2-3m0 6v-6h6"/>
+            </svg>
+            <span>{c.swap}</span>
+          </button>
+        </div>
+        <label class="filter"><input type="checkbox" id="due-only"/><span>{c.filter}</span></label>
+        <p class="fine">{c.demo}</p>
+        <button class="btn btn--primary" type="button" data-next>{c.next}</button>
+      </details>
+
+      <details class="chapter" name="hv-skill">
+        <summary><span>02</span>{c.two}</summary>
+        <p>{c.explain}</p>
+        <label for="skill-name">{c.nameLabel}</label>
+        <input id="skill-name" type="text" autocomplete="off" maxlength="64" value={c.name} placeholder={c.name} />
+        <label for="skill-rule">{c.ruleLabel}</label>
+        <textarea id="skill-rule" rows="5" maxlength="3000" placeholder={c.rule}>{c.rule}</textarea>
+        <button type="button" class="link reset">{c.reset}</button>
+        <details class="aside">
+          <summary>{c.preview}</summary>
+          <div class="message" id="create-request" data-prefix={c.create} data-end={c.show}>{request}</div>
+          <button type="button" class="link download">{c.file}</button>
+          <p class="fine">{c.fileHint}</p>
+        </details>
+        <div class="tools">
+          <button class="btn btn--primary" type="button" data-copy-id="create-request" aria-live="polite">{c.copy}</button>
+          <button class="link" type="button" data-next>{c.then}</button>
+        </div>
+        <p class="fine">{c.paste}</p>
+        <p class="tip">{c.different}</p>
+      </details>
+
+      <details class="chapter" name="hv-skill">
+        <summary><span>03</span>{c.three}</summary>
+        <div class="modes">
+          <button type="button" aria-controls="on-demand" aria-pressed="true">{c.manual}</button>
+          <button type="button" aria-controls="scheduled" aria-pressed="false">{c.clock}</button>
+        </div>
+        <div id="on-demand">
+          <p>{c.test}</p>
+          <div class="message" id="test-request" data-invoke={c.invoke} data-custom={c.custom}>{test}</div>
+          <button class="btn btn--primary" type="button" data-copy-id="test-request" aria-live="polite">{c.copy}</button>
+          <div data-expect>
+            <p class="caption">{c.check}</p>
+            <ul class="expected"><li>{c.examples[1].dated}</li><li data-undated>{c.examples[1].other}</li></ul>
+            <p class="fine">{c.adjust}</p>
+          </div>
+        </div>
+        <div id="scheduled" hidden>
+          <p>{c.plan}</p>
+          <div class="message" id="plan-request" data-plan={c.schedule}>{title(c.schedule)}</div>
+          <button class="btn btn--primary" type="button" data-copy-id="plan-request" aria-live="polite">{c.copy}</button>
+          <p class="fine">{c.confirm}</p>
+          <p class="fine">{c.local}</p>
+        </div>
+        <details class="aside">
+          <summary>{c.more}</summary>
+          <p>{c.hermes}</p>
+          <div class="tools">
+            <a href={guide + 'skills'}>{c.docs}</a>
+            <a href={guide + 'cron'}>{c.cron}</a>
+          </div>
+        </details>
+      </details>
+    </div>
+  </div>
+</section>
+<script>
+  const book = document.querySelector<HTMLElement>('#tutoriel .workbook');
+  if (book) {
+    const get = <T extends HTMLElement = HTMLElement>(selector: string) => book.querySelector<T>(selector)!;
+    const samples = Array.from(book.querySelectorAll<HTMLElement>('[data-example]'));
+    const filter = get<HTMLInputElement>('#due-only');
+    const swap = get<HTMLButtonElement>('.swap');
+    const name = get<HTMLInputElement>('#skill-name');
+    const rule = get<HTMLTextAreaElement>('#skill-rule');
+    const create = get('#create-request');
+    const test = get('#test-request');
+    const plan = get('#plan-request');
+    const extra = get('.filter span').textContent!.trim();
+    const standardRule = () => rule.defaultValue + (filter.checked ? ' ' + extra : '');
+    const skillName = () => name.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0,64).replace(/^-|-$/g, '') || name.defaultValue;
+    const render = (s: string) => s.replace('{name}', skillName());
+    let index = 0;
+
+    function update() {
+      const recipe = rule.value.trim();
+      const preset = recipe === standardRule();
+      const other = samples[1-index];
+      create.textContent = [render(create.dataset.prefix!), recipe, create.dataset.end!].join('\n\n');
+      test.textContent = preset ? render(test.dataset.invoke!) + ' ' + other.querySelector('.sample')!.textContent : render(test.dataset.custom!);
+      plan.textContent = render(plan.dataset.plan!);
+      get('[data-expect]').hidden = !preset;
+      get('.expected').replaceChildren(...Array.from(other.querySelectorAll('li'), li => li.cloneNode(true)));
+      book!.querySelectorAll<HTMLButtonElement>('[data-copy-id],.download,.chapter:nth-child(2) [data-next]').forEach(button => {
+        button.disabled = !recipe;
+      });
+    }
+
+    function showExample() {
+      samples.forEach((s,i) => { s.hidden = i !== index; });
+      swap.querySelector('span')!.textContent = index ? swap.dataset.alt! : swap.dataset.start!;
+      book!.querySelectorAll<HTMLElement>('[data-undated]').forEach(el => { el.hidden = filter.checked; });
+      update();
+    }
+
+    swap.addEventListener('click', () => { index = 1-index; showExample(); });
+    filter.addEventListener('change', () => {
+      const original = rule.value.trim();
+      if (filter.checked && !original.endsWith(extra)) rule.value = (original + ' ' + extra).trim();
+      if (!filter.checked && original.endsWith(extra)) rule.value = original.slice(0,-extra.length).trim();
+      showExample();
+    });
+    name.addEventListener('input', update);
+    name.addEventListener('change', () => { name.value = skillName(); update(); });
+    rule.addEventListener('input', update);
+    get('.reset').addEventListener('click', () => {
+      name.value = name.defaultValue;
+      rule.value = standardRule();
+      update();
+      rule.focus();
+    });
+    book.querySelectorAll<HTMLButtonElement>('[data-next]').forEach(button => {
+      button.addEventListener('click', () => {
+        const current = button.closest('details')!;
+        const next = current.nextElementSibling as HTMLDetailsElement;
+        current.open = false;
+        next.open = true;
+        next.querySelector('summary')!.focus({ preventScroll: true });
+        next.scrollIntoView({ block: 'start' });
+      });
+    });
+    const modes = book.querySelectorAll<HTMLButtonElement>('.modes button');
+    modes.forEach(button => button.addEventListener('click', () => {
+      modes.forEach(b => {
+        b.setAttribute('aria-pressed', String(b === button));
+        get('#' + b.getAttribute('aria-controls')).hidden = b !== button;
+      });
+    }));
+    book.querySelectorAll<HTMLButtonElement>('[data-copy-id]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const source = get('#' + button.dataset.copyId);
+        try {
+          await navigator.clipboard.writeText(source.textContent!);
+          button.textContent = book.dataset.copied!;
+          window.setTimeout(() => { button.textContent = book.dataset.copy!; }, 2000);
+        } catch {
+          const details = source.closest('details');
+          if (details) details.open = true;
+          window.getSelection()?.selectAllChildren(source);
+          button.textContent = book.dataset.fallback!;
+        }
+      });
+    });
+    get('.download').addEventListener('click', () => {
+      const value = rule.value.trim();
+      const description = Array.from(value.replace(/\s+/g, ' ')).slice(0, 500).join('');
+      const md = ['---','name: ' + skillName(), 'description: ' + JSON.stringify(description), '---', '', '# ' + skillName(), '', value, ''].join('\n');
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([md], {type: 'text/markdown;charset=utf-8'}));
+      link.download = 'SKILL.md';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    });
+    showExample();
+  }
+</script>
+<style>
+  #tutoriel, .chapter { scroll-margin-top: 6rem }
+  #tutoriel { border-bottom: 1px solid var(--hairline); padding-block: clamp(3.5rem,7vw,7rem); overflow-wrap: anywhere }
+  .layout { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.18fr); gap:clamp(2.6rem,6vw,6rem); align-items:start }
+  .lesson { position:sticky; top:7rem }
+  h2 { font-size:clamp(2.5rem,4.85vw,4.7rem); line-height:1; letter-spacing:-.058em; margin-bottom:1.65rem; hyphens:auto }
+  em { display:block; font:italic 1.01em/1.07 Georgia, 'Times New Roman',serif; letter-spacing:-.055em; color:var(--accent) }
+  .lesson > p { font-size:var(--step-1); line-height:1.45; max-width:38ch; margin:0 0 1.05rem }
+  .lesson strong { font-weight:670 }
+  .workbook { border-bottom:1px solid var(--hairline); min-width:0 }
+  .chapter { border-top:1px solid var(--hairline) }
+  .chapter[open] { border-color:var(--ink); padding-bottom:1.65rem }
+  summary { list-style:none; display:flex; align-items:center; gap:1rem; cursor:pointer; font-weight:610; line-height:1.22 }
+  summary::-webkit-details-marker { display:none }
+  summary::after { content:''; width:16px; height:16px; margin-left:auto; flex:none; background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat }
+  details[open] > summary::after { background-size:100% 1.5px,0 0 }
+  .chapter > summary { font-size:clamp(1.24rem,1.93vw,1.7rem); letter-spacing:-.039em; padding:1.34rem 0 }
+  .chapter > summary span { color:var(--accent); font:550 .96rem/1 var(--font-mono); letter-spacing:0 }
+  .chapter p { line-height:1.48; margin:0 0 1rem }
+  .chapter > p:first-of-type { max-width:52ch }
+  .aside { border-top:1px solid var(--hairline); margin-top:1.3rem }
+  .aside summary { font-size:1rem; padding:1rem 0; justify-content:space-between }
+  .aside summary::after { width:12px; height:12px }
+  .aside p { color:var(--graphite) }
+  .paper { --accent:#ff725d; background:#0d0d0c; color:#fcf9f1; padding:clamp(1.15rem,2.5vw,1.85rem); padding-bottom:.7rem; border-radius:4px; margin-top:1.3rem }
+  .caption { color:var(--accent); font:550 .79rem/1.45 var(--font-mono); letter-spacing:.08em; text-transform:uppercase }
+  .paper .sample { font:italic clamp(1.3rem,2vw,1.65rem)/1.25 Georgia,serif; letter-spacing:-.023em; margin:.62rem 0 1.2rem; max-width:38ch }
+  .outcome { border-top:1px solid #41413e; padding:1.17rem 0 .65rem }
+  .outcome ul { margin-top:.6rem }
+  .outcome li, .expected li { display:flex; align-items:baseline; gap:.66rem; padding:.12rem 0; font-weight:540 }
+  .outcome li::before, .expected li::before { content:''; width:.8em; height:.8em; border:1.5px solid currentColor; flex:none; border-radius:2px; transform:translateY(.04em) }
+  #tutoriel [hidden] { display:none }
+  button { font:inherit; color:inherit; background:transparent; border:none; cursor:pointer; padding:0 }
+  button:disabled { opacity:.5; cursor:default }
+  button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+  .link,.tools a { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; text-align:left; font-weight:590; font-size:.96rem; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px }
+  .swap { color:#e4e1d9; text-decoration:none }
+  .swap svg { flex:none }
+  .link:hover,summary:hover,.tools a:hover { color:var(--accent) }
+  .btn { min-height:46px; font-size:1rem; font-weight:600; background:var(--forest); color:var(--paper); padding:.77rem 1.1rem; border-radius:3px; line-height:1.25 }
+  .btn:hover { color:white; background:#a52c16 }
+  label { display:block; font-weight:600; margin:.95rem 0 .43rem }
+  .filter { display:flex; gap:.75rem; align-items:flex-start; cursor:pointer; margin:.8rem 0 0; padding:.4rem 0; line-height:1.4; font-weight:565 }
+  .filter input { margin:.12rem 0 0; accent-color:var(--accent); width:1.18rem; height:1.18rem; flex:none; cursor:pointer }
+  .chapter .fine { color:var(--graphite); font-size:.93rem; margin:.72rem 0 1.2rem; line-height:1.5 }
+  .chapter .filter + .fine { margin-top:.06rem }
+  textarea, input[type="text"] { display:block; width:100%; font:inherit; line-height:1.48; padding:.8rem 1rem; color:var(--ink); border:1px solid var(--graphite-2); background:var(--surface); border-radius:3px; resize:vertical }
+  input[type="text"] { font:500 1rem/1.4 var(--font-mono) }
+  .reset { color:var(--graphite) }
+  .reset + .aside { margin-top:.5rem }
+  .tools { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.25rem }
+  .aside + .tools { margin-top:.65rem }
+  .chapter p.tip, .message { background:var(--surface-2); padding:1rem 1.2rem; border-left:3px solid var(--accent); color:var(--ink); line-height:1.5; margin:0 0 1rem; white-space:pre-wrap }
+  .modes { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--hairline); margin:0 0 1.3rem; padding:3px; border-radius:4px }
+  .modes button { line-height:1.3; font-weight:600; padding:.65rem .4rem; min-height:44px }
+  .modes [aria-pressed="true"] { background:var(--forest); color:var(--paper); border-radius:2px }
+  .chapter p.caption { margin:1.4rem 0 .55rem }
+  @media (max-width: 819px) {
+    .lesson { position:static }
+    .layout { grid-template-columns: minmax(0,1fr); gap:1.3rem }
+    .lesson > p { font-size:1.09rem; max-width:55ch; margin-bottom:.75rem }
+    .lesson .aside { margin-top:.95rem }
+    h2 { font-size:clamp(2.22rem,10.5vw,3.65rem); margin-bottom:1.18rem }
+    .chapter > summary { gap:.73rem; padding:1.18rem 0 }
+    #tutoriel,.chapter { scroll-margin-top:4.85rem }
+    .paper .sample { font-size:1.34rem }
+    .tools { gap:.45rem 1rem }
+  }
+  @media (max-height:650px) { .lesson { position:static } }
+</style>
