@@ -1,6 +1,7 @@
 ---
 import Capabilities from '../Capabilities.astro';
 import Swarm from '../Swarm.astro';
+import SkillTutorial from '../SkillTutorial.astro';
 import Share from '../Share.astro';
 import { href, t } from '../../i18n/utils';
 import { landing } from '../../i18n/landing';
@@ -77,6 +78,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
   </div>
 </section>
+
+<SkillTutorial lang={lang}/>
 
 <section class="wrap consultation">
   <div class="pair">

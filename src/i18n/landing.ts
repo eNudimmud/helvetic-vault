@@ -5,7 +5,7 @@ export type Field = (typeof fields)[number];
 interface Landing {
   label: string; headline: [string,string]; intro: string;
   explore: string; contact: string; offer: string; guarantees: string[];
-  themes: string; question: string; combined: string; anything: string;
+  tutorial: string; themes: string; question: string; combined: string; anything: string;
   measure: string; discuss: string; subject: string; share: string; copied: string; copy: string;
   areas: Record<Field,[name: string, gain: string, work: string, indicator: string]>;
   independence: string; control: string; agent: string; choices: [string, string][];
@@ -21,7 +21,7 @@ export const landing: Record<Lang, Landing> = {
     intro: 'Je développe des agents IA qui prospectent, créent vos visuels et coordonnent vos projets. Votre équipe peut mener plus de missions en parallèle, dans les outils qu’elle utilise déjà. Le travail s’exécute sur E*NKI engine, un moteur public et auditable.',
     explore: 'Explorer les possibilités', contact: 'Parler de mon projet', offer: 'Diagnostic offert de 45 min · Sans engagement',
     guarantees: ['Local, cloud ou hybride', 'Vous décidez des accès', 'E*NKI engine · GNU AGPL-3.0'],
-    themes: 'Champs d’action', question: 'Que souhaitez‑vous automatiser ?',
+    tutorial: 'Tutoriel', themes: 'Champs d’action', question: 'Que souhaitez‑vous automatiser ?',
     combined: 'Une tâche ou un processus entier, même entre plusieurs services. Je relie les outils, les personnes et les étapes qui comptent pour vous.',
     anything: 'Mon besoin est différent', measure: 'Comment mesurer le gain', discuss: 'Étudier ce besoin',
     subject: 'Je souhaite discuter d’un projet d’automatisation dans le domaine « {area} ».',
@@ -78,7 +78,7 @@ export const landing: Record<Lang, Landing> = {
     intro: 'Ich entwickle KI-Agenten, die Kundenkontakte finden, Bildmaterial erstellen und Projekte koordinieren. So kann Ihr Team mehr Projekte parallel betreuen und mit den vertrauten Werkzeugen arbeiten. Die Arbeit läuft auf E*NKI engine, einer öffentlichen und prüfbaren Maschine.',
     explore: 'Möglichkeiten entdecken', contact: 'Projekt besprechen', offer: 'Kostenloses Erstgespräch · 45 Min. · Unverbindlich',
     guarantees: ['Lokal, Cloud oder hybrid', 'Sie bestimmen die Zugriffe', 'E*NKI engine · GNU AGPL-3.0'],
-    themes: 'Einsatzbereiche', question: 'Was möchten Sie automatisieren?',
+    tutorial: 'Anleitung', themes: 'Einsatzbereiche', question: 'Was möchten Sie automatisieren?',
     combined: 'Von einer einzelnen Aufgabe bis zu Abläufen über mehrere Abteilungen hinweg. Ich verbinde die Werkzeuge, Menschen und Schritte, die für Sie wichtig sind.',
     anything: 'Ich habe ein anderes Ziel', measure: 'So messen wir den Nutzen', discuss: 'Vorhaben besprechen',
     subject: 'Ich möchte ein Automatisierungsprojekt im Bereich «{area}» besprechen.',
@@ -135,7 +135,7 @@ export const landing: Record<Lang, Landing> = {
     intro: 'I build AI agents that find prospects, create visuals and coordinate projects. Your team can take on more work in parallel, using the tools they already know. The work runs on E*NKI engine, a public and auditable engine.',
     explore: 'Explore the possibilities', contact: 'Discuss my project', offer: 'Free 45-minute consultation · No obligation',
     guarantees: ['Local, cloud or hybrid', 'You control access', 'E*NKI engine · GNU AGPL-3.0'],
-    themes: 'Capabilities', question: 'What would you like to automate?',
+    tutorial: 'Tutorial', themes: 'Capabilities', question: 'What would you like to automate?',
     combined: 'From one task to a whole process across departments, I connect the tools, people and steps that matter to you.',
     anything: 'I have a different goal', measure: 'How we measure the impact', discuss: 'Discuss this need',
     subject: 'I would like to discuss automation for {area}.',
