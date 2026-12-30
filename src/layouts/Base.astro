@@ -8,6 +8,7 @@ import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import { course, chapterId } from '../academy/content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { absolute, alternates, href, t } from '../i18n/utils';
@@ -32,12 +33,13 @@ const faviconHref = asset('favicon.svg');
 const ogImage = absolute(asset('vault-' + lang + '.jpg'));
 const fullTitle = pageKey === 'home' ? `${SITE.name} — ${title}` : `${title} — ${SITE.name}`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+const home = absolute(href(SITE.defaultLang, 'home'));
+const provider = { '@id': home + '#organisation' };
+const organisation = {
+  ...provider,
+  '@type': 'Organization',
   name: SITE.name,
-  description,
-  url: absolute(href(lang, 'home')),
+  url: home,
   email: CONTACT.email,
   ...(CONTACT.phone ? { telephone: CONTACT.phone } : {}),
   address: {
@@ -52,7 +54,24 @@ const jsonLd = {
   ],
   founder: { '@type': 'Person', name: FOUNDER.fullName },
   knowsLanguage: ['fr-CH', 'de-CH', 'en'],
-  serviceType: 'Business process automation with AI agents',
+};
+const entity = pageKey === 'academy' ? {
+  '@type': 'Course', '@id': canonical + '#course', name: course[lang].title,
+  inLanguage: dict.htmlLang, isAccessibleForFree: true, provider, description, url: canonical,
+  hasPart: course[lang].chapters.map(([name], i) => ({
+    '@type': 'LearningResource', name, url: canonical + '#' + chapterId(i), inLanguage: dict.htmlLang,
+  })),
+} : pageKey === 'services' ? {
+  '@type': 'Service', '@id': canonical + '#service', name: title, provider, description,
+  areaServed: { '@type': 'Country', name: 'Switzerland' }, url: canonical,
+} : null;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [organisation, {
+    '@type': 'WebPage', '@id': canonical, url: canonical, name: fullTitle,
+    inLanguage: dict.htmlLang, description, publisher: provider, image: ogImage,
+    ...(entity && {mainEntity: entity}),
+  }],
 };
 ---
 
@@ -90,7 +109,7 @@ const jsonLd = {
     <link rel="icon" href={asset('favicon-32x32.png')} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}></script>
   </head>
 
   <body>

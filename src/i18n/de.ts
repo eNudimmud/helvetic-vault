@@ -372,7 +372,7 @@ const de: Dict = {
     cta: 'Diesen Weg ansehen',
     deliverablesTitle: 'Was Sie erhalten',
     examplesTitle: 'Konkrete Beispiele',
-    allCta: 'In 3 Minuten meinen Weg finden',
+    allCta: "Mit fünf Fragen zum passenden Angebot",
   },
 
   pathways: {
@@ -927,7 +927,7 @@ const de: Dict = {
   },
 
   footer: {
-    tagline: "Ihre KI. Ihre Regeln.",
+    tagline: "Integration und Schulung rund um KI-Agenten in der Schweiz.",
     nav: 'Navigation',
     legalNav: 'Rechtliches',
     contactNav: 'Kontakt',
@@ -946,11 +946,11 @@ const de: Dict = {
       },
       {
         h: 'Eintragung',
-        p: 'Unternehmens-Identifikationsnummer (UID): {ide}. MWST-Nummer: {vat}. Fehlt eine Nummer, ist die Eintragung im Gang und die Angabe wird nach Zuteilung veröffentlicht.',
+        p: 'Unternehmens-Identifikationsnummer (UID): {ide}. MWST-Nummer: {vat}.',
       },
       {
         h: 'Hosting',
-        p: 'Die Website wird als statische Dateien gehostet. Name und Sitzland des Hosters werden auf Anfrage an {email} bekannt gegeben.',
+        p: "Die öffentlichen Seiten liegen auf GitHub Pages. Bei Fragen zur Datenverarbeitung schreiben Sie an {email}.",
       },
       {
         h: 'Urheberrecht',
@@ -1017,8 +1017,8 @@ const de: Dict = {
     booking: {"title": "Termin · KI-Erstgespräch in der Schweiz", "description": "Ein erstes Gespräch von 45 Minuten planen, einen Termin verschieben oder Jean-Daniel kontaktieren."},
     academy: {title: "KI-Akademie · Skills erstellen und Routinen planen", description: "Neun freie Übungen zu KI-Agenten. Einen Skill für Hermes erstellen, testen, installieren und den Tag planen."},
     home: {
-      title: "KI-Agenten nach Mass für Schweizer Unternehmen",
-      description: "Ihre KI. Ihre Regeln. E*NKI engine, öffentliche Maschine unter GNU AGPL-3.0, automatisiert Ihren Betrieb lokal, in der Cloud oder hybrid.",
+      title: "KI-Agenten und Automatisierung für Schweizer KMU",
+      description: "Beratung, Integration und Schulung in der Schweiz. Verbinden Sie Ihre Werkzeuge mit KI-Agenten und behalten Sie die Kontrolle über Ihre Daten, lokal oder in der Cloud.",
     },
     services: {
       title: 'Unsere Leistungen — vier Wege',

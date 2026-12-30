@@ -5,7 +5,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from testserver import root
 
-script = Path(os.getenv("AXE", "node_modules/axe-core/axe.min.js"))
+from rendered_audit import violations
+
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.getenv("CHROME"))
     page = b.new_page(reduced_motion="reduce")
@@ -27,10 +28,7 @@ with sync_playwright() as pw:
                 if width == 390:
                     page.click(".nav-toggle")
             assert "heading" in page.locator("main").aria_snapshot()
-            page.add_script_tag(path=str(script))
-            audit = page.evaluate(
-                """async()=> (await axe.run(document,{runOnly: {type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>[n.target.join(' '),n.failureSummary])])"""
-            )
+            audit = violations(page)
             for key, items in audit:
                 for sel, desc in items:
                     if (theme, key, desc) not in issues:

@@ -1,6 +1,6 @@
 # Helvetic Vault · Suivi de livraison 2027
 
-Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branches historiques sont conservées. Aucun document de suivi à la racine avant ce chantier. Le README décrit encore des versions antérieures.
+Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branches historiques sont conservées. Aucun document de suivi à la racine avant ce chantier. Le README initial décrivait une version antérieure.
 
 | Lot | Livrable | État |
 | --- | --- | --- |
@@ -15,8 +15,8 @@ Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branch
 | P3.3–3.4 | Réservation publique, agenda privé, règles et exceptions | validé en préproduction locale |
 | P3.5–3.6 | Notifications, concurrence, sécurité, confidentialité, sauvegarde | tests locaux, SMTP réel non configuré |
 | P3.7–3.8 | Isolation, configuration et déploiements indépendants | module isolé et documenté |
-| P4.1–4.2 | Recette, accessibilité et découvrabilité | à faire |
-| P4.3–4.5 | PR, CI, publication, reprise et vérification réelle | à faire |
+| P4.1–4.2 | Recette, accessibilité et découvrabilité | recette locale réussie |
+| P4.3–4.5 | PR, CI, publication, reprise et vérification réelle | PR 8, CI finale à vérifier |
 
 ## Situation initiale
 
@@ -45,3 +45,9 @@ Neuf tests serveur, puis Chromium contre Astro et une base temporaire. Réservat
 ## P4 · Recette
 
 Le build Pages doit vérifier l’installation verrouillée, les dictionnaires et le HTML final. La recette sur PR sépare le site public sans serveur et le build de préproduction avec le service local.
+
+Astro 7.5.5 et Node 24. Contrôle TypeScript sur 50 fichiers sans erreur ni avertissement. Dictionnaires étendus à 1 089 entrées par langue. Retrait d’un composant non référencé qui importait une frise inexistante. Exemples agricoles réécrits sans minutage, volumes ou rendements imaginés. Questionnaire, erreurs de contact et préparation du brouillon testés en FR, DE et EN. La table des tarifs peut défiler au clavier. Les vérifications axe-core ne relèvent aucune violation sur 38 combinaisons de pages et thèmes et cinq écrans de réservation et d’administration. L’arbre d’accessibilité a été inspecté automatiquement. Une recette manuelle avec lecteur d’écran reste à faire.
+
+Le relais SMTP local avec STARTTLS a refusé la première tentative avec le code 451. La réservation est restée confirmée, la relance a été acceptée, le message de gestion est resté réservé au client et le fichier ICS a été vérifié. Ce test ne mesure pas la délivrabilité en production.
+
+Deux builds publics vérifiés, à la racine et sous /helvetic-vault/. 50 documents HTML dont 45 canoniques. Les contrôles incluent le sitemap, les variantes, les ancres, les images de partage et les données structurées. Trois cours texte à télécharger et 24 liens dans llms.txt. Chromium a testé les trois fichiers texte et trois fiches SKILL.md en complément des 24 exports des ateliers. Audit npm sans avis connu après mise à niveau. Recherche de formats courants de secrets sans correspondance. Aucun fichier d’environnement, clé privée ou volume de données dans les fichiers suivis.

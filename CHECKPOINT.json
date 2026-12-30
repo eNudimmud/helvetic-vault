@@ -1,16 +1,18 @@
 {
   "branch": "work/helveticvault-2027",
-  "current_phase": "P4.2",
+  "current_phase": "P4.3",
   "completed": [
     "P0.1–P2.5",
     "P3.1–P3.8 en préproduction locale",
-    "P4.1 recette locale, environnement de CI ajusté"
+    "P4.1–4.2 recette locale et découvrabilité",
+    "P4.4 documentation"
   ],
   "remaining": [
-    "P4.2–P4.5",
-    "Mise en service agenda sur hôte persistant"
+    "P4.3 CI finale, fusion et contrôle du déploiement",
+    "P4.5 rapport et preuve de publication",
+    "P3 mise en service après configuration"
   ],
-  "last_relevant_commit": "34fef05b4f28f9390dfe563ac9851f937fd12269",
+  "last_relevant_commit": "e7d5de6e877567f0d29c5bae6f1733cfb827c16e",
   "tests": [
     "44 HTML dont 39 canoniques, vérification des liens et sitemap",
     "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape",
@@ -19,11 +21,14 @@
     "9 tests serveur, 8 demandes simultanées, changements d’heure, restauration, TOTP, file et relances",
     "Chromium réservation en trois langues, ICS, liens, échec réseau, agenda propriétaire et Waitress",
     "Astro 7.5.5, 0 erreur de typage, 1089 entrées par langue, 50 HTML, 45 canoniques",
-    "axe-core 4.14.1, 38 pages et thèmes sans violation automatique"
+    "axe-core 4.14.1, 38 pages et thèmes sans violation automatique",
+    "Build avec et sans base, contrôles de 45 pages, index de 24 liens et 3 cours TXT",
+    "Parcours de contact et brouillon FR DE EN, 3 téléchargements TXT et 3 SKILL.md supplémentaires",
+    "SMTP STARTTLS local avec rejet 451 et reprise, 5 écrans agenda contrôlés avec axe",
+    "CI GitHub 52767525305 réussie sur e7d5de6, npm audit 0 avis connu"
   ],
   "blockers": [
-    "Aucun hébergement persistant, compte SMTP ou horaire de production fourni",
-    "Premier run arrêté par Playwright sur Ubuntu 26.04, reprise sur Ubuntu 24.04"
+    "Aucun hébergement persistant, compte SMTP ou horaire de production fourni"
   ],
-  "next_action": "Vérifier la nouvelle CI de la PR 8, les métadonnées et la publication Pages."
+  "next_action": "Contrôler le dernier run de la PR 8 puis vérifier Pages après fusion."
 }

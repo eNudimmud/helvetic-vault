@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import pyotp
+from rendered_audit import violations
 
 sys.path.insert(0, str(Path("booking").resolve()))
 from preview import preview
@@ -45,6 +46,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     def capture(name):
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         p.screenshot(path=shots / (name + ".png"))
+        issues = violations(p)
+        assert not issues, (name, issues)
 
     for lang, slug, width in [
         ("fr", "rendez-vous", 390),

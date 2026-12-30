@@ -21,3 +21,9 @@ Deux fichiers étudiés dans awesome-design-md, révision 990a5dcc.
 - Une action dominante par groupe. Liens soulignés ou identifiables dans la navigation. Boutons et contrôles principaux de 44 px de hauteur. Accordéons natifs pour les usages et les détails. Le prix vient après la situation, l’autorisation et le résultat observables.
 - Clavier, lien d’évitement, fermeture par Échap, focus contrasté, annonce des erreurs et alternative au presse-papiers. Respecter le mouvement réduit. Ne jamais annoncer une réussite en attente du serveur.
 - Éviter les indicateurs inventés, les chronomètres, les tableaux factices, les illustrations de robots, les rangées de cartes arrondies, les fonds floutés, les surtitres répétitifs et le mouvement décoratif. Aucun encart tiers requis.
+
+## Lecture et formulaires
+
+Le sommaire de l’Académie occupe la colonne gauche à partir de 930 px, puis revient avant le premier cours sur petit écran. Chaque chapitre porte un identifiant stable. Les exercices restent visibles et la correction se déplie sur demande. Les ateliers distinguent l’édition, l’aperçu et l’export. Le cours texte offre une lecture hors ligne.
+
+Rendre toute région défilante atteignable au clavier et la nommer par son titre. Le contact place le focus sur la première erreur. L’agenda affiche les heures de Zurich, le récapitulatif avant confirmation et un état explicite quand le service est absent. La console utilise la même hiérarchie avec une police système, pour pouvoir fonctionner indépendamment du site.

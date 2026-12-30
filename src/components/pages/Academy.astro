@@ -1,20 +1,17 @@
 ---
 import type { Lang } from '../../site.config'
 import { approach } from '../../i18n/approach'
-import fr from '../../academy/fr'
-import de from '../../academy/de'
-import en from '../../academy/en'
+import { course, chapterId as id, hermesRef as ref, manual } from '../../academy/content'
+import { href } from '../../i18n/utils'
 import { workshops } from '../../academy/workshops'
 import { outputs } from '../../academy/generate'
 import Workshop from '../Workshop.astro'
 import SkillTutorial from '../SkillTutorial.astro'
 interface Props {lang: Lang}
 const {lang}=Astro.props
-const a={fr,de,en}[lang]
+const a=course[lang]
 const w=workshops[lang]
-const id=(i:number)=>'ch-'+String(i+1).padStart(2,'0')
 const example=outputs(w,'skill',w.skillValues)[2].body
-const ref='5b2b57121b7137be4652669353c03e3dfacb1f6a'
 const docs='https://hermesagent.com/docs/user-guide/features/'
 ---
 <div class="wrap course">
@@ -26,6 +23,7 @@ const docs='https://hermesagent.com/docs/user-guide/features/'
       <a class="btn btn--primary" href="#skill">{w.skill} ↓</a>
       <a class="btn btn--ghost" href="#routine">{w.routine} ↓</a>
     </div>
+    <p class="manual"><a class="link" download={'helvetic-vault-'+lang+'.txt'} href={href(lang,'home')+'academy.txt'}>{manual[lang]} · TXT ↓</a></p>
   </header>
   <nav aria-label={a.contents} id="contents">
     <h2>{approach[lang].academy}</h2>
@@ -67,6 +65,7 @@ const docs='https://hermesagent.com/docs/user-guide/features/'
   .course {display:grid;grid-template-columns:minmax(0,1fr);padding-block:var(--section-y);gap:2.5rem}
   h1 {max-width:17ch;margin-bottom:1.5rem}
   .lede {margin-bottom:1rem}
+  .manual {margin-top:1.25rem}
   nav h2 {font-size:1.45rem;margin-bottom:1rem}
   nav a {display:flex;gap:1rem;align-items:baseline;border-top:1px solid var(--hairline);text-decoration:none;padding:.75rem 0;font-weight:540}
   nav a:hover,.advance a:hover,summary:hover {color:var(--accent)}

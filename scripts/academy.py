@@ -52,6 +52,15 @@ with sync_playwright() as pw:
     for path in ["fr/academie/", "de/akademie/", "en/academy/"]:
         p.goto(root + path)
         assert p.locator(".chapters .lesson").count() == 9
+        with p.expect_download() as manual:
+            p.locator(".manual a").click()
+        assert (
+            manual.value.path().read_text()
+            == Path("dist", path[:2], "academy.txt").read_text()
+        )
+        with p.expect_download() as sample:
+            p.locator('a[download="SKILL.md"]').click()
+        check(sample.value.path().read_text(), "skill", 2)
         for kind in ("skill", "routine"):
             box = p.locator("#" + kind)
             for idx in range(4):

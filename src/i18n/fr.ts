@@ -369,7 +369,7 @@ const fr = {
     cta: 'Voir le parcours',
     deliverablesTitle: 'Ce que vous recevez',
     examplesTitle: 'Exemples concrets',
-    allCta: 'Trouver mon parcours en 3 minutes',
+    allCta: "Trouver mon parcours en cinq questions",
   },
 
   pathways: {
@@ -938,7 +938,7 @@ const fr = {
   },
 
   footer: {
-    tagline: "Votre IA. Vos règles.",
+    tagline: "Intégration et formation aux agents IA en Suisse.",
     nav: 'Navigation',
     legalNav: 'Informations légales',
     contactNav: 'Contact',
@@ -957,11 +957,11 @@ const fr = {
       },
       {
         h: 'Inscription',
-        p: "Numéro d'identification des entreprises (IDE) : {ide}. Numéro de TVA : {vat}. En l'absence de numéro affiché, l'inscription est en cours et l'information sera publiée dès attribution.",
+        p: "Numéro d'identification des entreprises (IDE) : {ide}. Numéro de TVA : {vat}.",
       },
       {
         h: 'Hébergement',
-        p: "Le site est hébergé sous forme de fichiers statiques. Le nom de l'hébergeur et son pays d'implantation sont communiqués sur simple demande à {email}.",
+        p: "Les pages publiques sont hébergées sur GitHub Pages. Pour les informations sur le traitement des données, contactez {email}.",
       },
       {
         h: 'Propriété intellectuelle',
@@ -1028,8 +1028,8 @@ const fr = {
     booking: {"title": "Rendez-vous · Diagnostic IA en Suisse", "description": "Planifier un premier échange de 45 minutes, déplacer un rendez-vous ou contacter Jean-Daniel."},
     academy: {title: "Académie IA · Créer un skill et programmer une routine", description: "Neuf exercices libres pour apprendre à utiliser un agent IA, créer, tester et installer une compétence dans Hermes et planifier sa journée."},
     home: {
-      title: "Agents IA sur mesure pour entreprises suisses",
-      description: "Votre IA. Vos règles. E*NKI engine, moteur public sous GNU AGPL-3.0, automatise votre activité en local, dans le cloud ou en mode hybride.",
+      title: "Agents IA et automatisation pour PME suisses",
+      description: "Conseil, intégration et formation en Suisse romande. Reliez vos outils à des agents IA et gardez la maîtrise de vos données, en local ou dans le cloud.",
     },
     services: {
       title: 'Nos accompagnements — quatre parcours',

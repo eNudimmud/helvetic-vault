@@ -118,7 +118,7 @@ const payload = {
 
       <div class="card" style="margin-top:var(--gap)">
         <h3>{dict.privacy.title}</h3>
-        <p class="card__text">{dict.privacy.sections[1].p}</p>
+        <p class="card__text">{dict.privacy.sections[2].p}</p>
         <a class="link" href={href(lang, 'privacy')}>{dict.privacy.title} →</a>
       </div>
     </div>
@@ -142,7 +142,7 @@ const payload = {
     <form data-contact-form method="post" novalidate hidden>
       <div class="hp" aria-hidden="true">
         <label>
-          Ne pas remplir
+          {{fr:'Ne pas remplir', de:'Leer lassen', en:'Leave blank'}[lang]}
           <input type="text" name="website" tabindex="-1" autocomplete="off" />
         </label>
       </div>

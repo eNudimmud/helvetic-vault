@@ -1,12 +1,17 @@
 name: Build & deploy
 
-# Construit le site à chaque push sur main et le publie sur GitHub Pages.
+# Construit le site quand les sources publiques de main changent et le publie sur GitHub Pages.
 # Aucune machine locale nécessaire : le build tourne chez GitHub.
 # À activer une fois dans Settings → Pages → Source : GitHub Actions.
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '*.md'
+      - CHECKPOINT.json
+      - 'booking/**'
+      - '.github/workflows/verify.yml'
   workflow_dispatch:
 
 permissions:

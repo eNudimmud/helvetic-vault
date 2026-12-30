@@ -20,7 +20,7 @@ export const SITE = {
 export const FOUNDER: {
   fullName: string;
   initials: string;
-  legalName: string;
+  legalName: Record<Lang, string>;
   address: Record<Lang, string>;
   ide: string;
   vat: string;
@@ -32,7 +32,7 @@ export const FOUNDER: {
   fullName: 'Jean-Daniel',
   initials: 'JD',
   /** Raison sociale / entreprise individuelle inscrite */
-  legalName: 'Jean-Daniel — entreprise individuelle',
+  legalName: { fr: 'Jean-Daniel — entreprise individuelle', de: 'Jean-Daniel — Einzelunternehmen', en: 'Jean-Daniel — sole proprietorship' },
   /** Rue + NPA + localité (obligatoire pour l'impressum suisse) */
   address: { fr: 'Dizy, canton de Vaud, Suisse', de: 'Dizy, Kanton Waadt, Schweiz', en: 'Dizy, Canton of Vaud, Switzerland' },
   /** IDE / numéro TVA suisse — laisser vide si pas encore attribué */

@@ -371,7 +371,7 @@ const en: Dict = {
     cta: 'View this pathway',
     deliverablesTitle: 'What you get',
     examplesTitle: 'Concrete examples',
-    allCta: 'Find my pathway in 3 minutes',
+    allCta: "Find my pathway in five questions",
   },
 
   pathways: {
@@ -926,7 +926,7 @@ const en: Dict = {
   },
 
   footer: {
-    tagline: "Your AI. Your rules.",
+    tagline: "AI agent integration and training in Switzerland.",
     nav: 'Navigation',
     legalNav: 'Legal',
     contactNav: 'Contact',
@@ -945,11 +945,11 @@ const en: Dict = {
       },
       {
         h: 'Registration',
-        p: 'Swiss business identification number (UID): {ide}. VAT number: {vat}. Where a number is not shown, registration is in progress and the information will be published once issued.',
+        p: 'Swiss business identification number (UID): {ide}. VAT number: {vat}.',
       },
       {
         h: 'Hosting',
-        p: 'The site is hosted as static files. The host name and country of establishment are provided on request to {email}.',
+        p: "The public pages are hosted on GitHub Pages. For details about data processing, contact {email}.",
       },
       {
         h: 'Intellectual property',
@@ -1016,8 +1016,8 @@ const en: Dict = {
     booking: {"title": "Meeting · AI consultation in Switzerland", "description": "Arrange a 45-minute consultation, reschedule a meeting or contact Jean-Daniel."},
     academy: {title: "AI Academy · Build a skill and schedule a routine", description: "Nine open lessons on AI agents. Create, test and install a skill in Hermes, then schedule a daily plan."},
     home: {
-      title: "Custom AI agents for Swiss businesses",
-      description: "Your AI. Your rules. E*NKI engine, a public engine under GNU AGPL-3.0, automates your work on your infrastructure, in the cloud or both.",
+      title: "AI agents and automation for Swiss SMEs",
+      description: "Independent advice, integration and training in Switzerland. Connect AI agents to your existing tools and keep control of your data, locally or in the cloud.",
     },
     services: {
       title: 'Our services — four pathways',

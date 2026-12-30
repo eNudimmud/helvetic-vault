@@ -5,6 +5,8 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 import xml.etree.ElementTree as ET
 import os
+import json
+import re
 
 dist = Path("dist")
 site = os.getenv("SITE_URL", "https://enudimmud.github.io").rstrip("/")
@@ -17,10 +19,19 @@ class Scan(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.tags = []
+        self.graph = []
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
+
+    def handle_data(self, data):
+        if (
+            self.tags
+            and self.tags[-1][1].get("type") == "application/ld+json"
+            and data.strip()
+        ):
+            self.graph = json.loads(data)["@graph"]
 
     def values(self, tag, attr):
         return [a[attr] for t, a in self.tags if t == tag and attr in a]
@@ -46,10 +57,46 @@ urls = {
     }
     for item in sitemap.findall("{*}url")
 }
-assert len(urls) >= 39 and len(urls) % 3 == 0
+assert len(urls) >= 45 and len(urls) % 3 == 0
 assert root + "sitemap.xml" in (dist / "robots.txt").read_text()
+manuals = {root + lang + "/academy.txt" for lang in ["fr", "de", "en"]}
+index = re.findall(r"\]\((https?://[^)]+)\)", (dist / "llms.txt").read_text())
+assert len(set(index)) == 24 and manuals <= set(index) <= set(urls) | manuals
+courses = []
+titles = set()
 for url, page in pages.items():
     if url in urls:
+        meta = {
+            a.get("property", a.get("name")): a.get("content")
+            for t, a in page.tags
+            if t == "meta"
+        }
+        assert meta["og:url"] == url and meta["og:description"] == meta["description"]
+        assert meta["og:title"] not in titles and meta["og:title"].strip()
+        titles.add(meta["og:title"])
+        assert (
+            meta["og:image"].startswith(root)
+            and (dist / meta["og:image"][len(root) :]).is_file()
+        )
+        org, web = page.graph
+        assert org["@id"] == web["publisher"]["@id"]
+        assert web["url"] == url and web["inLanguage"] == page.values("html", "lang")[0]
+        assert (
+            web["name"] == meta["og:title"]
+            and web["description"] == meta["description"]
+        )
+        item = web.get("mainEntity", {})
+        if item.get("@type") == "Course":
+            courses.append(url)
+            assert item["isAccessibleForFree"] and len(item["hasPart"]) == 9
+            course = (dist / url[len(root) :].split("/")[0] / "academy.txt").read_text()
+            for n, part in enumerate(item["hasPart"], 1):
+                section = f"ch-{n:02}"
+                assert (
+                    section in page.values("h2", "id")
+                    and part["url"] == url + "#" + section
+                )
+                assert part["url"] in course and part["name"] in course
         langs = page.links("alternate")
         assert (
             set(langs) == {"fr-CH", "en", "de-CH", "x-default"} and langs == urls[url]
@@ -89,7 +136,7 @@ for url, page in pages.items():
                     ), (url, link)
             else:
                 assert (dist / path).is_file(), (url, link)
-assert set(urls) <= set(pages)
+assert set(urls) <= set(pages) and len(courses) == 3
 print(
     f"{len(pages)} HTML, {len(urls)} canonical, alternates, fragments and assets OK ({root})"
 )
