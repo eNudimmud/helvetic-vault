@@ -10,11 +10,11 @@ interface Props {
 const { lang, kind } = Astro.props;
 const dict = t(lang);
 const doc = kind === 'privacy' ? dict.privacy : dict.legal;
-const updated = new Date().toISOString().slice(0, 10);
+const updated = '2026-12-30';
 
 const values = {
-  legalName: FOUNDER.legalName,
-  address: FOUNDER.address,
+  legalName: FOUNDER.legalName[lang],
+  address: FOUNDER.address[lang],
   email: CONTACT.email,
   ide: FOUNDER.ide || '—',
   vat: FOUNDER.vat || '—',

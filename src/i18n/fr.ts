@@ -33,79 +33,64 @@ const fr = {
     scenarios: [
       {
         tab: 'Commandes',
-        title: 'Jeudi 06.08 · paniers du jour',
-        meta: '38 paniers',
-        gain: 'Gain estimé : 4 h 20 par semaine',
+        title: "Paniers du jour",
         rows: [
           {
             state: 'prepared',
-            time: '07:12',
             label: 'Préparé',
-            text: '38 paniers composés à partir des récoltes du jour, 2 substitutions proposées (fenouil → blettes).',
+            text: "Le fenouil manque. Le bon de livraison propose des blettes en remplacement.",
           },
           {
             state: 'observed',
-            time: '07:14',
             label: 'Observé',
-            text: "38 bons imprimés, 4 e-mails clients envoyés, 1 échec de livraison d'e-mail signalé.",
+            text: "Le bon est resté en attente. La fiche du client indique une restriction alimentaire.",
           },
           {
             state: 'verified',
-            time: '08:03',
             label: 'Vérifié',
-            text: 'Contrôlé et signé — substitution refusée pour 1 client allergique, corrigée à la main.',
+            text: "Vérifier la substitution avec le client avant de valider le bon.",
           },
         ],
       },
       {
         tab: 'Facturation',
-        title: 'Vendredi 31.07 · clôture du mois',
-        meta: '52 factures',
-        gain: 'Gain estimé : 6 h par mois',
+        title: "Clôture du mois",
         rows: [
           {
             state: 'prepared',
-            time: '06:40',
             label: 'Préparé',
-            text: '52 factures préparées depuis les bons de livraison, 3 écarts de quantité signalés.',
+            text: "Le brouillon de facture reprend les quantités du bon signé.",
           },
           {
             state: 'observed',
-            time: '06:44',
             label: 'Observé',
-            text: '49 factures envoyées, 3 mises en attente, 1 adresse e-mail invalide.',
+            text: "La quantité livrée diffère de la commande initiale. L’envoi est suspendu.",
           },
           {
             state: 'verified',
-            time: '09:15',
             label: 'Vérifié',
-            text: 'Contrôlé et signé — 2 écarts confirmés côté client, 1 corrigé avant envoi.',
+            text: "Contrôler le bon avec le client, corriger la facture si nécessaire, puis autoriser l’envoi.",
           },
         ],
       },
       {
         tab: 'Relances',
-        title: 'Lundi 04.08 · impayés',
-        meta: '7 dossiers',
-        gain: 'Gain estimé : 2 h par mois',
+        title: "Factures en attente",
         rows: [
           {
             state: 'prepared',
-            time: '08:05',
             label: 'Préparé',
-            text: "7 relances rédigées, ton adapté à l'ancienneté du retard. Aucune envoyée.",
+            text: "Un brouillon de rappel est prêt pour chaque facture arrivée à échéance.",
           },
           {
             state: 'observed',
-            time: '08:31',
             label: 'Observé',
-            text: '5 relances envoyées après votre validation, 2 écartées à votre demande.',
+            text: "Une contestation figure dans les derniers échanges. Le rappel concerné est isolé.",
           },
           {
             state: 'verified',
-            time: '08:34',
             label: 'Vérifié',
-            text: 'Contrôlé et signé — 1 client en litige retiré de la liste avant envoi.',
+            text: "Relire le message, traiter le litige avant toute relance et vérifier les confirmations d’envoi.",
           },
         ],
       },
@@ -384,7 +369,7 @@ const fr = {
     cta: 'Voir le parcours',
     deliverablesTitle: 'Ce que vous recevez',
     examplesTitle: 'Exemples concrets',
-    allCta: 'Trouver mon parcours en 3 minutes',
+    allCta: "Trouver mon parcours en cinq questions",
   },
 
   pathways: {
@@ -953,7 +938,7 @@ const fr = {
   },
 
   footer: {
-    tagline: "Votre IA. Vos règles.",
+    tagline: "Intégration et formation aux agents IA en Suisse.",
     nav: 'Navigation',
     legalNav: 'Informations légales',
     contactNav: 'Contact',
@@ -972,11 +957,11 @@ const fr = {
       },
       {
         h: 'Inscription',
-        p: "Numéro d'identification des entreprises (IDE) : {ide}. Numéro de TVA : {vat}. En l'absence de numéro affiché, l'inscription est en cours et l'information sera publiée dès attribution.",
+        p: "Numéro d'identification des entreprises (IDE) : {ide}. Numéro de TVA : {vat}.",
       },
       {
         h: 'Hébergement',
-        p: "Le site est hébergé sous forme de fichiers statiques. Le nom de l'hébergeur et son pays d'implantation sont communiqués sur simple demande à {email}.",
+        p: "Les pages publiques sont hébergées sur GitHub Pages. Pour les informations sur le traitement des données, contactez {email}.",
       },
       {
         h: 'Propriété intellectuelle',
@@ -1008,7 +993,7 @@ const fr = {
       },
       {
         h: 'Ce que le site collecte',
-        p: "Le site est statique et n'utilise aucun cookie de mesure d'audience, aucun traceur publicitaire et aucun réseau social embarqué. Les seules données collectées sont celles que vous saisissez volontairement dans le formulaire de contact.",
+        p: "Aucun cookie de mesure d’audience ni traceur publicitaire. La réservation, lorsqu’elle est active, utilise votre nom, votre e-mail, le besoin facultatif, la langue et le créneau pour gérer les rendez-vous et envoyer les notifications. Les prestataires concernés sont l’hébergeur et le transporteur de courriel. Les réservations sont supprimées au bout de 365 jours après le rendez-vous. Les traces techniques minimales sont conservées 90 jours. Ne partagez pas votre lien de gestion.",
       },
       {
         h: 'Données du formulaire',
@@ -1040,9 +1025,11 @@ const fr = {
   },
 
   seo: {
+    booking: {"title": "Rendez-vous · Diagnostic IA en Suisse", "description": "Planifier un premier échange de 45 minutes, déplacer un rendez-vous ou contacter Jean-Daniel."},
+    academy: {title: "Académie IA · Créer un skill et programmer une routine", description: "Neuf exercices libres pour apprendre à utiliser un agent IA, créer, tester et installer une compétence dans Hermes et planifier sa journée."},
     home: {
-      title: "Agents IA sur mesure pour entreprises suisses",
-      description: "Votre IA. Vos règles. E*NKI engine, moteur public sous GNU AGPL-3.0, automatise votre activité en local, dans le cloud ou en mode hybride.",
+      title: "Agents IA et automatisation pour PME suisses",
+      description: "Conseil, intégration et formation en Suisse romande. Reliez vos outils à des agents IA et gardez la maîtrise de vos données, en local ou dans le cloud.",
     },
     services: {
       title: 'Nos accompagnements — quatre parcours',

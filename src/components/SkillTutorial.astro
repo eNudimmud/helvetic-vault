@@ -15,7 +15,7 @@ const guide = 'https://hermesagent.com/docs/user-guide/features/';
   <div class="wrap layout">
     <div class="lesson">
       <div class="rubric">{c.label}</div>
-      <h2 id="tutorial-heading">{c.title} <em>{c.italic}</em></h2>
+      <h2 id="tutorial-heading">{c.title} {c.italic}</h2>
       <p><strong>{c.skill}</strong> {c.definition}</p>
       <p><strong>{c.routine}</strong> {c.when}</p>
       <details class="aside">
@@ -203,7 +203,7 @@ const guide = 'https://hermesagent.com/docs/user-guide/features/';
     get('.download').addEventListener('click', () => {
       const value = rule.value.trim();
       const description = Array.from(value.replace(/\s+/g, ' ')).slice(0, 500).join('');
-      const md = ['---','name: ' + skillName(), 'description: ' + JSON.stringify(description), '---', '', '# ' + skillName(), '', value, ''].join('\n');
+      const md = ['---','name: ' + JSON.stringify(skillName()), 'description: ' + JSON.stringify(description), '---', '', '# ' + skillName(), '', value, ''].join('\n');
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([md], {type: 'text/markdown;charset=utf-8'}));
       link.download = 'SKILL.md';
@@ -219,7 +219,6 @@ const guide = 'https://hermesagent.com/docs/user-guide/features/';
   .layout { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.18fr); gap:clamp(2.6rem,6vw,6rem); align-items:start }
   .lesson { position:sticky; top:7rem }
   h2 { font-size:clamp(2.5rem,4.85vw,4.7rem); line-height:1; letter-spacing:-.058em; margin-bottom:1.65rem; hyphens:auto }
-  em { display:block; font:italic 1.01em/1.07 Georgia, 'Times New Roman',serif; letter-spacing:-.055em; color:var(--accent) }
   .lesson > p { font-size:var(--step-1); line-height:1.45; max-width:38ch; margin:0 0 1.05rem }
   .lesson strong { font-weight:670 }
   .workbook { border-bottom:1px solid var(--hairline); min-width:0 }

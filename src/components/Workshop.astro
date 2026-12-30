@@ -1,0 +1,99 @@
+---
+import type { Lang } from '../site.config'
+import { channels, frequencies, outputs, zones } from '../academy/generate'
+import { workshops } from '../academy/workshops'
+interface Props {lang: Lang; kind: 'skill'|'routine'}
+const {lang,kind}=Astro.props
+const copy=workshops[lang]
+const skill=kind==='skill'
+const labels=skill?copy.skillLabels:copy.routineLabels
+const values=skill?copy.skillValues:copy.routineValues
+const selects: Record<number, [string[],string[]]> = skill ? {} : {
+  2:[Object.keys(frequencies),copy.days],3:[zones,zones],8:[channels,copy.channels]
+}
+const results=outputs(copy,kind,values)
+---
+<section class="workshop" id={kind} data-workshop={kind} data-copy={JSON.stringify(copy)}>
+  <h3>{copy[kind]}</h3>
+  <p>{copy.local}</p>
+  <form autocomplete="off" onsubmit="return false">
+    {labels.map((label,i)=>{
+      const isName=skill?i===0:i===5
+      const id=kind+'-'+i
+      return <label for={id}>{label}
+        {isName ? <input id={id} name={id} required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="64" value={values[i]} aria-describedby={id+'-hint'}/> :
+          selects[i] ? <select id={id} name={id}>{selects[i][0].map((key,j)=><option selected={values[i]===key} value={key}>{selects[i][1][j]}</option>)}</select> :
+          (!skill&&i===1) ? <input id={id} name={id} type="time" required value={values[i]}/> :
+          <textarea required={!(skill&&i===5)} rows={values[i].length>96?4:3} name={id} id={id} maxlength={skill&&i===1?300:1400}>{values[i]}</textarea>}
+        {isName && <small id={id+'-hint'}>{copy.nameHint}</small>}
+      </label>
+    })}
+    <button type="reset" class="link">{copy.reset}</button>
+  </form>
+  <div class="result">
+    {!skill && <p>{copy.how}</p>}
+    <label for={kind+'-format'}>{copy.export}</label>
+    <select id={kind+'-format'} data-format>
+      {results.map((r,i)=><option value={i}>{r.title}</option>)}
+    </select>
+    <pre tabindex="0" aria-label={copy.prompt}>{results[0].body}</pre>
+    <div class="actions">
+      <button type="button" class="btn btn--primary" data-copy-action>{copy.copy}</button>
+      <button type="button" class="btn btn--ghost" data-download>{copy.export}</button>
+    </div>
+    <div role="status" aria-live="polite"></div>
+  </div>
+</section>
+<script>
+  import { outputs } from '../academy/generate'
+  import type { workshops } from '../academy/workshops'
+  for (const box of document.querySelectorAll<HTMLElement>('[data-workshop]')) {
+    const kind=box.dataset.workshop as 'skill'|'routine'
+    const c=JSON.parse(box.dataset.copy!) as typeof workshops.fr
+    const form=box.querySelector('form')!
+    const format=box.querySelector<HTMLSelectElement>('[data-format]')!
+    const out=box.querySelector('pre')!
+    const status=box.querySelector<HTMLElement>('[role=status]')!
+    const copy=box.querySelector<HTMLButtonElement>('[data-copy-action]')!
+    const download=box.querySelector<HTMLButtonElement>('[data-download]')!
+    let filename=''
+    function refresh(){
+      const values=Array.from(new FormData(form).values(),String)
+      const result=outputs(c,kind,values)[Number(format.value)]
+      out.textContent=result?.body??''
+      filename=result?.file??''
+      out.setAttribute('aria-label',result?.title??c.invalid)
+      copy.disabled=download.disabled=!result
+      status.textContent=result?'':c.invalid
+    }
+    form.addEventListener('input', refresh)
+    form.addEventListener('reset',()=>setTimeout(refresh))
+    format.addEventListener('change',refresh)
+    copy.addEventListener('click',async()=>{
+      try {await navigator.clipboard.writeText(out.textContent!);status.textContent=c.copied}
+      catch {out.focus();getSelection()?.selectAllChildren(out);status.textContent=c.fallback}
+    })
+    download.addEventListener('click',()=>{
+      const a=document.createElement('a')
+      a.download=filename
+      a.href=URL.createObjectURL(new Blob([out.textContent!],{type:'text/plain;charset=utf-8'}))
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    })
+    refresh()
+  }
+</script>
+<style>
+  .workshop {padding-block:2rem;border-top:2px solid var(--ink);margin-top:1.75rem}
+  h3 {font-size:var(--step-2);margin-bottom:1rem}
+  form {display:grid;gap:1rem;align-items:start;margin:1.25rem 0}
+  @media(min-width:650px){form {grid-template-columns:repeat(2,minmax(0,1fr))}}
+  label {display:block;font-weight:600;font-size:1rem}
+  small {display:block;color:var(--graphite);font-weight:400;margin-top:.4rem}
+  input,textarea,select {display:block;width:100%;background:var(--surface);border:1px solid var(--graphite-2);padding:.65rem;min-height:44px;font:400 1rem/1.4 var(--font-sans);color:var(--ink);margin-top:.35rem;resize:vertical}
+  pre {padding:1.25rem;background:var(--surface-2);max-height:23rem;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font:.94rem/1.55 var(--font-mono)}
+  .actions {display:flex;flex-wrap:wrap;gap:1rem}
+  button {justify-self:start}
+  button:disabled {opacity:.6;cursor:not-allowed}
+  [role=status] {margin-top:.5rem;color:var(--accent)}
+</style>

@@ -36,79 +36,64 @@ const de: Dict = {
     scenarios: [
       {
         tab: 'Bestellungen',
-        title: 'Donnerstag 06.08. · Körbe des Tages',
-        meta: '38 Körbe',
-        gain: 'Geschätzter Gewinn: 4 Std. 20 pro Woche',
+        title: "Tageskörbe",
         rows: [
           {
             state: 'prepared',
-            time: '07:12',
             label: 'Vorbereitet',
-            text: '38 Körbe aus der Tagesernte zusammengestellt, 2 Ersatzvorschläge (Fenchel → Mangold).',
+            text: "Der Fenchel fehlt. Der Lieferschein schlägt Mangold als Ersatz vor.",
           },
           {
             state: 'observed',
-            time: '07:14',
             label: 'Beobachtet',
-            text: '38 Lieferscheine gedruckt, 4 Kundenmails versendet, 1 fehlgeschlagene Zustellung gemeldet.',
+            text: "Der Lieferschein wurde zurückgehalten. Im Kundenprofil ist eine Einschränkung bei der Ernährung vermerkt.",
           },
           {
             state: 'verified',
-            time: '08:03',
             label: 'Geprüft',
-            text: 'Kontrolliert und unterzeichnet — Ersatz bei 1 allergischer Kundin abgelehnt, manuell korrigiert.',
+            text: "Den Ersatz mit der Kundschaft abklären, bevor der Lieferschein freigegeben wird.",
           },
         ],
       },
       {
         tab: 'Fakturierung',
-        title: 'Freitag 31.07. · Monatsabschluss',
-        meta: '52 Rechnungen',
-        gain: 'Geschätzter Gewinn: 6 Std. pro Monat',
+        title: "Monatsabschluss",
         rows: [
           {
             state: 'prepared',
-            time: '06:40',
             label: 'Vorbereitet',
-            text: '52 Rechnungen aus den Lieferscheinen erstellt, 3 Mengenabweichungen gemeldet.',
+            text: "Der Rechnungsentwurf übernimmt die Mengen vom unterzeichneten Lieferschein.",
           },
           {
             state: 'observed',
-            time: '06:44',
             label: 'Beobachtet',
-            text: '49 Rechnungen versendet, 3 zurückgestellt, 1 ungültige E-Mail-Adresse.',
+            text: "Die gelieferte Menge weicht von der Bestellung ab. Der Versand wurde angehalten.",
           },
           {
             state: 'verified',
-            time: '09:15',
             label: 'Geprüft',
-            text: 'Kontrolliert und unterzeichnet — 2 Abweichungen kundenseitig bestätigt, 1 vor Versand korrigiert.',
+            text: "Den Beleg mit der Kundschaft prüfen, die Rechnung bei Bedarf korrigieren und den Versand freigeben.",
           },
         ],
       },
       {
         tab: 'Mahnwesen',
-        title: 'Montag 04.08. · offene Posten',
-        meta: '7 Dossiers',
-        gain: 'Geschätzter Gewinn: 2 Std. pro Monat',
+        title: "Offene Rechnungen",
         rows: [
           {
             state: 'prepared',
-            time: '08:05',
             label: 'Vorbereitet',
-            text: '7 Mahnungen verfasst, Tonfall nach Dauer des Verzugs angepasst. Keine versendet.',
+            text: "Für jede fällige Rechnung liegt ein Entwurf für eine Zahlungserinnerung vor.",
           },
           {
             state: 'observed',
-            time: '08:31',
             label: 'Beobachtet',
-            text: '5 Mahnungen nach Ihrer Freigabe versendet, 2 auf Ihren Wunsch zurückgestellt.',
+            text: "In der letzten Nachricht wurde eine Rechnung beanstandet. Diese Erinnerung wurde zurückgestellt.",
           },
           {
             state: 'verified',
-            time: '08:34',
             label: 'Geprüft',
-            text: 'Kontrolliert und unterzeichnet — 1 Kunde im Streitfall vor Versand von der Liste genommen.',
+            text: "Die Nachricht lesen, die Beanstandung vor dem Versand klären und die Versandbestätigungen prüfen.",
           },
         ],
       },
@@ -387,7 +372,7 @@ const de: Dict = {
     cta: 'Diesen Weg ansehen',
     deliverablesTitle: 'Was Sie erhalten',
     examplesTitle: 'Konkrete Beispiele',
-    allCta: 'In 3 Minuten meinen Weg finden',
+    allCta: "Mit fünf Fragen zum passenden Angebot",
   },
 
   pathways: {
@@ -942,7 +927,7 @@ const de: Dict = {
   },
 
   footer: {
-    tagline: "Ihre KI. Ihre Regeln.",
+    tagline: "Integration und Schulung rund um KI-Agenten in der Schweiz.",
     nav: 'Navigation',
     legalNav: 'Rechtliches',
     contactNav: 'Kontakt',
@@ -961,11 +946,11 @@ const de: Dict = {
       },
       {
         h: 'Eintragung',
-        p: 'Unternehmens-Identifikationsnummer (UID): {ide}. MWST-Nummer: {vat}. Fehlt eine Nummer, ist die Eintragung im Gang und die Angabe wird nach Zuteilung veröffentlicht.',
+        p: 'Unternehmens-Identifikationsnummer (UID): {ide}. MWST-Nummer: {vat}.',
       },
       {
         h: 'Hosting',
-        p: 'Die Website wird als statische Dateien gehostet. Name und Sitzland des Hosters werden auf Anfrage an {email} bekannt gegeben.',
+        p: "Die öffentlichen Seiten liegen auf GitHub Pages. Bei Fragen zur Datenverarbeitung schreiben Sie an {email}.",
       },
       {
         h: 'Urheberrecht',
@@ -997,7 +982,7 @@ const de: Dict = {
       },
       {
         h: 'Was die Website erhebt',
-        p: 'Die Website ist statisch und verwendet keine Analyse-Cookies, keine Werbetracker und keine eingebetteten sozialen Netzwerke. Erhoben werden ausschliesslich die Angaben, die Sie freiwillig im Kontaktformular eintragen.',
+        p: "Keine Analyse-Cookies oder Werbetracker. Bei aktiver Buchung dienen Name, E-Mail, freiwilliges Anliegen, Sprache und Termin der Organisation und Benachrichtigung. Hosting- und E-Mail-Anbieter verarbeiten die dafür nötigen Daten. Buchungen werden 365 Tage nach dem Termin gelöscht. Technische Protokolle bleiben 90 Tage gespeichert. Geben Sie den persönlichen Link nicht weiter.",
       },
       {
         h: 'Formulardaten',
@@ -1029,9 +1014,11 @@ const de: Dict = {
   },
 
   seo: {
+    booking: {"title": "Termin · KI-Erstgespräch in der Schweiz", "description": "Ein erstes Gespräch von 45 Minuten planen, einen Termin verschieben oder Jean-Daniel kontaktieren."},
+    academy: {title: "KI-Akademie · Skills erstellen und Routinen planen", description: "Neun freie Übungen zu KI-Agenten. Einen Skill für Hermes erstellen, testen, installieren und den Tag planen."},
     home: {
-      title: "KI-Agenten nach Mass für Schweizer Unternehmen",
-      description: "Ihre KI. Ihre Regeln. E*NKI engine, öffentliche Maschine unter GNU AGPL-3.0, automatisiert Ihren Betrieb lokal, in der Cloud oder hybrid.",
+      title: "KI-Agenten und Automatisierung für Schweizer KMU",
+      description: "Beratung, Integration und Schulung in der Schweiz. Verbinden Sie Ihre Werkzeuge mit KI-Agenten und behalten Sie die Kontrolle über Ihre Daten, lokal oder in der Cloud.",
     },
     services: {
       title: 'Unsere Leistungen — vier Wege',

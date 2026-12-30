@@ -3,6 +3,8 @@ import type { Lang } from '../site.config';
 /** Clés de page → slug localisé. Le home a un slug vide. */
 export const ROUTES = {
   home: { fr: '', de: '', en: '' },
+  booking: { fr: 'rendez-vous', de: 'termin', en: 'booking' },
+  academy: { fr: 'academie', de: 'akademie', en: 'academy' },
   services: { fr: 'accompagnements', de: 'leistungen', en: 'services' },
   method: { fr: 'methode', de: 'methode', en: 'method' },
   engine: { fr: 'moteur', de: 'maschine', en: 'engine' },

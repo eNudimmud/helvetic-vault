@@ -1,0 +1,97 @@
+---
+import type { Lang } from '../../site.config'
+import { approach } from '../../i18n/approach'
+import { course, chapterId as id, hermesRef as ref, manual } from '../../academy/content'
+import { href } from '../../i18n/utils'
+import { workshops } from '../../academy/workshops'
+import { outputs } from '../../academy/generate'
+import Workshop from '../Workshop.astro'
+import SkillTutorial from '../SkillTutorial.astro'
+interface Props {lang: Lang}
+const {lang}=Astro.props
+const a=course[lang]
+const w=workshops[lang]
+const example=outputs(w,'skill',w.skillValues)[2].body
+const docs='https://hermesagent.com/docs/user-guide/features/'
+---
+<div class="wrap course">
+  <header>
+    <h1>{a.title}</h1>
+    <p class="lede">{a.lead}</p>
+    <p>{a.setup}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#skill">{w.skill} ↓</a>
+      <a class="btn btn--ghost" href="#routine">{w.routine} ↓</a>
+    </div>
+    <p class="manual"><a class="link" download={'helvetic-vault-'+lang+'.txt'} href={href(lang,'home')+'academy.txt'}>{manual[lang]} · TXT ↓</a></p>
+  </header>
+  <nav aria-label={a.contents} id="contents">
+    <h2>{approach[lang].academy}</h2>
+    <ol>{a.chapters.map(([title],i)=><li><a href={'#'+id(i)}><span>0{i+1}</span>{title}</a></li>)}</ol>
+  </nav>
+  <div class="chapters">
+    {a.chapters.map(([title,first,second,exercise,answer,more],i)=>
+      <section class="lesson" aria-labelledby={id(i)}>
+        <h2 id={id(i)} tabindex="-1"><span>0{i+1}</span>{title}</h2>
+        <p class="lead">{first}</p>
+        <p>{second}</p>
+        {i===7 && <ol class="flow">{a.flow.map(item=><li>{item}</li>)}</ol>}
+        <div class="task"><h3>{a.practice}</h3><p>{exercise}</p>
+          <details><summary>{a.answer}</summary><p>{answer}</p></details>
+        </div>
+        {i===2 && <Workshop lang={lang} kind="skill"/>}
+        {i===3 && <>
+          <p><code>~/.hermes/skills/plan-action/SKILL.md</code></p>
+          <p><code>hermes skills list</code></p>
+          <a class="link" download="SKILL.md" href={'data:text/markdown;charset=utf-8,'+encodeURIComponent(example)}>{w.example} · SKILL.md ↓</a>
+          <details><summary>{w.example}</summary><pre>{example}</pre></details>
+        </>}
+        <details class="extra"><summary>{a.more}</summary><p>{more}</p>
+          {i===3 && <a href={docs+'skills'}>Hermes · Skills ↗</a>}
+          {i===6 && <a href={docs+'cron'}>Hermes · Cron ↗</a>}
+        </details>
+        {i===6 && <Workshop lang={lang} kind="routine"/>}
+        <div class="advance">
+          <a href="#contents">{a.contents} ↑</a>
+          {i<8 && <a href={'#'+id(i+1)}>{a.next} · 0{i+2} →</a>}
+        </div>
+      </section>
+    )}
+    <p>{w.source} · <a href={'https://github.com/NousResearch/hermes-agent/tree/'+ref}>Hermes {ref.slice(0,9)}</a></p>
+  </div>
+</div>
+<details class="bonus"><summary class="wrap">{a.repeat}</summary><SkillTutorial lang={lang}/></details>
+<style>
+  .course {display:grid;grid-template-columns:minmax(0,1fr);padding-block:var(--section-y);gap:2.5rem}
+  h1 {max-width:17ch;margin-bottom:1.5rem}
+  .lede {margin-bottom:1rem}
+  .manual {margin-top:1.25rem}
+  nav h2 {font-size:1.45rem;margin-bottom:1rem}
+  nav a {display:flex;gap:1rem;align-items:baseline;border-top:1px solid var(--hairline);text-decoration:none;padding:.75rem 0;font-weight:540}
+  nav a:hover,.advance a:hover,summary:hover {color:var(--accent)}
+  span {font:500 .9rem var(--font-mono);color:var(--accent)}
+  .lesson {border-top:1px solid var(--ink);padding-top:1.65rem;margin-bottom:4.5rem}
+  .lesson:has(:target) {border-top:3px solid var(--accent)}
+  .lesson h2 span {display:block;margin-bottom:.65rem}
+  .lesson h2 {margin-bottom:1.35rem}
+  .lead {font-size:var(--step-1)}
+  .task {border-left:3px solid var(--accent);padding:.5rem 0 .5rem 1.35rem;margin-block:1.6rem}
+  h3 {color:var(--accent);margin-bottom:.5rem}
+  summary {cursor:pointer;padding:.65rem 0;font-weight:600}
+  details p {margin:.65rem 0 0}
+  .extra {margin-top:1rem;border-block:1px solid var(--hairline)}
+  details[open] {padding-bottom:1rem}
+  .advance {display:flex;justify-content:space-between;margin-top:1.15rem}
+  a {text-underline-offset:.25em}
+  .flow {counter-reset:step;margin:1rem 0}
+  .flow li {padding:.5rem 0;border-bottom:1px solid var(--hairline)}
+  .flow li::before {counter-increment:step;content:counter(step,decimal-leading-zero) ' ↓';color:var(--accent);margin-right:1rem;font:500 .86rem var(--font-mono)}
+  .flow li:last-child::before {content:'07 ✓'}
+  .bonus {padding:1rem 0;border-top:1px solid var(--hairline)}
+  code,pre {font: .9375rem/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+  @media(min-width:930px){
+    .course {grid-template-columns:minmax(0,1fr) minmax(0,2.55fr);gap:4rem clamp(2rem,6vw,6rem)}
+    nav {grid-column:1;grid-row:1/3;position:sticky;top:6.5rem;align-self:start;max-height:calc(100dvh - 8rem);overflow:auto;padding:5px}
+    header,.chapters {grid-column:2}
+  }
+</style>

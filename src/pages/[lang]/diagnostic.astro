@@ -5,7 +5,7 @@
  * de prospection ou au bas d'un compte rendu. Aucun contenu propre :
  * un seul entonnoir, celui du questionnaire de qualification.
  */
-import { LANGS, href, t } from '../../i18n/utils';
+import { LANGS, absolute, href, t } from '../../i18n/utils';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang }, props: { lang } }));
@@ -22,7 +22,7 @@ const target = `${href(lang, 'contact')}#questionnaire`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={target} />
+    <link rel="canonical" href={absolute(href(lang, 'contact'))} />
     <meta name="robots" content="noindex" />
     <title>{dict.contact.title}</title>
   </head>

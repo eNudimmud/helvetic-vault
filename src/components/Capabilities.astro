@@ -2,17 +2,20 @@
 import { fields, landing } from '../i18n/landing';
 import { href } from '../i18n/utils';
 import type { Lang } from '../site.config';
+import { approach } from '../i18n/approach';
 import Share from './Share.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = landing[lang];
+const a = approach[lang];
 const base = href(lang, 'contact');
 ---
 <section class="wrap capabilities" id="automations" aria-labelledby="areas-title">
   <div class="lead">
-    <div class="rubric">{copy.themes}</div>
     <h2 id="areas-title">{copy.question}</h2>
     <p>{copy.combined}</p>
+    <h3>{a.now}</h3><p>{a.ready} <a class="link" href={href(lang,'academy')}>{a.academy} →</a></p>
+    <h3>{a.later}</h3><p>{a.study}</p>
     <a class="link" href={base + '#formulaire'}>{copy.anything} ↗</a>
   </div>
   <div class="directory">
@@ -56,6 +59,8 @@ const base = href(lang, 'contact');
   .capabilities {display:grid;gap:clamp(2rem,6vw,6rem);align-items:start;padding-block:clamp(3.25rem,7vw,7rem)}
   .capabilities, details {scroll-margin-top:5.5rem}
   .lead p {margin:1.25rem 0;color:var(--graphite);max-width:41ch}
+  .lead h3 {font-size:1.1rem}
+  .lead h3+p {margin-top:.35rem}
   .lead h2 {letter-spacing:-.058em;line-height:1.01;hyphens:auto}
   .link {font-size:.95rem}
   .directory {border-top:1px solid var(--ink);min-width:0}
@@ -74,7 +79,7 @@ const base = href(lang, 'contact');
   .discuss {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.7rem}
   @media(min-width:880px){
     .capabilities {grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}
-    .lead {position:sticky;top:7.2rem}
+    @media(min-height:950px){.lead {position:sticky;top:7.2rem}}
   }
   @media(max-width:479px){
     .description {padding-right:0}

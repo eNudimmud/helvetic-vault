@@ -35,79 +35,64 @@ const en: Dict = {
     scenarios: [
       {
         tab: 'Orders',
-        title: "Thursday 06.08 · today's boxes",
-        meta: '38 boxes',
-        gain: 'Estimated saving: 4 h 20 per week',
+        title: "Today’s baskets",
         rows: [
           {
             state: 'prepared',
-            time: '07:12',
             label: 'Prepared',
-            text: "38 boxes composed from today's harvest, 2 substitutions proposed (fennel → chard).",
+            text: "There is no fennel. The draft delivery note suggests chard as a substitute.",
           },
           {
             state: 'observed',
-            time: '07:14',
             label: 'Observed',
-            text: '38 delivery notes printed, 4 client emails sent, 1 delivery failure reported.',
+            text: "The note is on hold. The customer record mentions a dietary restriction.",
           },
           {
             state: 'verified',
-            time: '08:03',
             label: 'Verified',
-            text: 'Checked and signed — substitution rejected for 1 client with an allergy, corrected by hand.',
+            text: "Check the substitution with the customer before approving the delivery note.",
           },
         ],
       },
       {
         tab: 'Invoicing',
-        title: 'Friday 31.07 · month-end close',
-        meta: '52 invoices',
-        gain: 'Estimated saving: 6 h per month',
+        title: "Month-end review",
         rows: [
           {
             state: 'prepared',
-            time: '06:40',
             label: 'Prepared',
-            text: '52 invoices drafted from the delivery notes, 3 quantity discrepancies flagged.',
+            text: "The draft invoice uses quantities from the signed delivery note.",
           },
           {
             state: 'observed',
-            time: '06:44',
             label: 'Observed',
-            text: '49 invoices sent, 3 held back, 1 invalid email address.',
+            text: "The quantity delivered differs from the order. The invoice is on hold.",
           },
           {
             state: 'verified',
-            time: '09:15',
             label: 'Verified',
-            text: 'Checked and signed — 2 discrepancies confirmed by the client, 1 corrected before sending.',
+            text: "Check the note with the customer, correct the invoice if necessary and approve dispatch.",
           },
         ],
       },
       {
         tab: 'Reminders',
-        title: 'Monday 04.08 · overdue payments',
-        meta: '7 cases',
-        gain: 'Estimated saving: 2 h per month',
+        title: "Outstanding invoices",
         rows: [
           {
             state: 'prepared',
-            time: '08:05',
             label: 'Prepared',
-            text: '7 reminders drafted, tone matched to how long the payment has been overdue. None sent.',
+            text: "A reminder has been drafted for each invoice that has fallen due.",
           },
           {
             state: 'observed',
-            time: '08:31',
             label: 'Observed',
-            text: '5 reminders sent after your approval, 2 set aside at your request.',
+            text: "Recent correspondence mentions a dispute. The reminder for that invoice has been set aside.",
           },
           {
             state: 'verified',
-            time: '08:34',
             label: 'Verified',
-            text: 'Checked and signed — 1 client in dispute removed from the list before sending.',
+            text: "Read the message, resolve the dispute before sending any reminder and check delivery receipts.",
           },
         ],
       },
@@ -386,7 +371,7 @@ const en: Dict = {
     cta: 'View this pathway',
     deliverablesTitle: 'What you get',
     examplesTitle: 'Concrete examples',
-    allCta: 'Find my pathway in 3 minutes',
+    allCta: "Find my pathway in five questions",
   },
 
   pathways: {
@@ -941,7 +926,7 @@ const en: Dict = {
   },
 
   footer: {
-    tagline: "Your AI. Your rules.",
+    tagline: "AI agent integration and training in Switzerland.",
     nav: 'Navigation',
     legalNav: 'Legal',
     contactNav: 'Contact',
@@ -960,11 +945,11 @@ const en: Dict = {
       },
       {
         h: 'Registration',
-        p: 'Swiss business identification number (UID): {ide}. VAT number: {vat}. Where a number is not shown, registration is in progress and the information will be published once issued.',
+        p: 'Swiss business identification number (UID): {ide}. VAT number: {vat}.',
       },
       {
         h: 'Hosting',
-        p: 'The site is hosted as static files. The host name and country of establishment are provided on request to {email}.',
+        p: "The public pages are hosted on GitHub Pages. For details about data processing, contact {email}.",
       },
       {
         h: 'Intellectual property',
@@ -996,7 +981,7 @@ const en: Dict = {
       },
       {
         h: 'What the site collects',
-        p: 'The site is static and uses no analytics cookies, no advertising trackers and no embedded social networks. The only data collected is what you voluntarily enter in the contact form.',
+        p: "No analytics cookies or advertising trackers. When enabled, booking uses your name, email, optional note, language and time slot to manage meetings and send updates. Hosting and email providers process the necessary data. Booking records are deleted 365 days after the meeting. Minimal technical logs are kept for 90 days. Keep your management link private.",
       },
       {
         h: 'Form data',
@@ -1028,9 +1013,11 @@ const en: Dict = {
   },
 
   seo: {
+    booking: {"title": "Meeting · AI consultation in Switzerland", "description": "Arrange a 45-minute consultation, reschedule a meeting or contact Jean-Daniel."},
+    academy: {title: "AI Academy · Build a skill and schedule a routine", description: "Nine open lessons on AI agents. Create, test and install a skill in Hermes, then schedule a daily plan."},
     home: {
-      title: "Custom AI agents for Swiss businesses",
-      description: "Your AI. Your rules. E*NKI engine, a public engine under GNU AGPL-3.0, automates your work on your infrastructure, in the cloud or both.",
+      title: "AI agents and automation for Swiss SMEs",
+      description: "Independent advice, integration and training in Switzerland. Connect AI agents to your existing tools and keep control of your data, locally or in the cloud.",
     },
     services: {
       title: 'Our services — four pathways',

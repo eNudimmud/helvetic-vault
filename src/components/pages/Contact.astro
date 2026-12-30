@@ -45,14 +45,14 @@ const payload = {
   ),
   endpoint: FORM.endpoint,
   email: CONTACT.email,
-  responseTime: CONTACT.responseTime,
+  responseTime: CONTACT.responseTime[lang],
   subjectPrefix: 'Helvetic Vault',
 };
 ---
 
 <section class="section section--flush">
   <div class="wrap">
-    <span class="eyebrow">{dict.contact.eyebrow}</span>
+
     <h1 style="max-width:20ch">{dict.contact.title}</h1>
     <p class="lede" style="margin-top:1.25rem">{dict.contact.lede}</p>
     <div class="btn-row">
@@ -109,24 +109,16 @@ const payload = {
               </li>
             )
           }
-          {
-            CONTACT.bookingUrl && (
-              <li style="margin-top:0.75rem">
-                <a class="btn btn--ghost" href={CONTACT.bookingUrl}>
-                  {dict.contact.bookLabel}
-                </a>
-              </li>
-            )
-          }
+          <li><a class="btn btn--ghost" href={href(lang,'booking')}>{dict.nav.cta}</a></li>
         </ul>
         <p class="card__meta" style="margin-top:1rem">
-          {dict.contact.responsePrefix} {CONTACT.responseTime}
+          {dict.contact.responsePrefix} {CONTACT.responseTime[lang]}
         </p>
       </div>
 
       <div class="card" style="margin-top:var(--gap)">
         <h3>{dict.privacy.title}</h3>
-        <p class="card__text">{dict.privacy.sections[1].p}</p>
+        <p class="card__text">{dict.privacy.sections[2].p}</p>
         <a class="link" href={href(lang, 'privacy')}>{dict.privacy.title} →</a>
       </div>
     </div>
@@ -150,7 +142,7 @@ const payload = {
     <form data-contact-form method="post" novalidate hidden>
       <div class="hp" aria-hidden="true">
         <label>
-          Ne pas remplir
+          {{fr:'Ne pas remplir', de:'Leer lassen', en:'Leave blank'}[lang]}
           <input type="text" name="website" tabindex="-1" autocomplete="off" />
         </label>
       </div>
@@ -214,12 +206,22 @@ const payload = {
   </div>
 </section>
 
-<script type="application/json" id="qualifier-data" is:inline set:html={JSON.stringify(payload)}></script>
+<script type="application/json" id="qualifier-data" is:inline set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}></script>
 
 <script>
   const raw = document.getElementById('qualifier-data');
   if (raw && raw.textContent) {
-    const data = JSON.parse(raw.textContent);
+    type Labels = typeof import('../../i18n/fr').default;
+    type ContactData = {
+      questions: { id: string; legend: string; options: { value: string; label: string }[] }[];
+      areas: Record<string, string>;
+      pathways: Record<string, { name: string; promise: string; url: string }>;
+      labels: Labels['qualifier'];
+      open: Labels['qualifier']['open'];
+      form: Labels['form'];
+      email: string; responseTime: string; subjectPrefix: string; endpoint: string;
+    };
+    const data: ContactData = JSON.parse(raw.textContent);
 
     const area = new URLSearchParams(location.search).get('area');
     const message = document.querySelector<HTMLTextAreaElement>('[data-contact-form] textarea[name="message"]');
@@ -229,7 +231,7 @@ const payload = {
     /* ─────────── Questionnaire ─────────── */
 
     // Poids : chaque réponse pousse vers un ou plusieurs parcours.
-    const WEIGHTS = {
+    const WEIGHTS: Record<string, Record<string, Record<string, number>>> = {
       org: {
         artisan: { discovery: 3 },
         service: { operations: 3 },
@@ -268,25 +270,25 @@ const payload = {
     const root = document.querySelector('[data-qualifier]');
     const body = root && root.querySelector('[data-q-body]');
     const counter = root && root.querySelector('[data-q-counter]');
-    const bar = root && root.querySelector('[data-q-bar]');
-    const nextBtn = root && root.querySelector('[data-q-next]');
-    const backBtn = root && root.querySelector('[data-q-back]');
-    const restartBtn = root && root.querySelector('[data-q-restart]');
-    const pathwaySelect = document.querySelector('[data-pathway-select]');
+    const bar = root && root.querySelector<HTMLElement>('[data-q-bar]');
+    const nextBtn = root && root.querySelector<HTMLButtonElement>('[data-q-next]');
+    const backBtn = root && root.querySelector<HTMLButtonElement>('[data-q-back]');
+    const restartBtn = root && root.querySelector<HTMLButtonElement>('[data-q-restart]');
+    const pathwaySelect = document.querySelector<HTMLSelectElement>('[data-pathway-select]');
 
-    const answers = {};
-    const notes = { blocker: '', tried: '' };
+    const answers: Record<string, string> = {};
+    const notes: Record<string, string> = { blocker: '', tried: '' };
     const TOTAL = data.questions.length + 1; // les 5 choix + l'étape ouverte
     let index = 0;
     let phase = 'choices'; // choices | open | result
 
-    function progress(step, label) {
+    function progress(step: number, label?: string) {
       if (counter) counter.textContent = label || data.labels.step + ' ' + step + ' ' + data.labels.of + ' ' + TOTAL;
       if (bar) bar.style.width = (step / TOTAL) * 100 + '%';
     }
 
     function score() {
-      const totals = {};
+      const totals: Record<string, number> = {};
       Object.keys(data.pathways).forEach((key) => {
         totals[key] = 0;
       });
@@ -464,6 +466,8 @@ const payload = {
       box.appendChild(promise);
       box.appendChild(row);
       body.replaceChildren(box);
+      heading.tabIndex = -1;
+      heading.focus();
 
       if (nextBtn) nextBtn.hidden = true;
       if (backBtn) backBtn.hidden = false;
@@ -521,12 +525,12 @@ const payload = {
 
     /* ─────────── Formulaire ─────────── */
 
-    const form = document.querySelector('[data-contact-form]');
-    const status = form && form.querySelector('[data-status]');
-    const submitBtn = form && form.querySelector('[data-submit]');
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    const status = form && form.querySelector<HTMLElement>('[data-status]');
+    const submitBtn = form && form.querySelector<HTMLButtonElement>('[data-submit]');
 
-    function setError(name, message) {
-      const field = form.querySelector('[name="' + name + '"]');
+    function setError(name: string, message: string) {
+      const field = form?.querySelector('[name="' + name + '"]');
       const holder = document.getElementById('err-' + name);
       if (holder) {
         holder.textContent = message || '';
@@ -536,7 +540,7 @@ const payload = {
       return !message;
     }
 
-    function validate(values) {
+    function validate(values: { name: string; email: string; message: string; consent: boolean }) {
       let ok = true;
       ok = setError('name', values.name.trim() ? '' : data.form.required) && ok;
       ok = setError('email', /.+@.+\..+/.test(values.email) ? '' : data.form.invalidEmail) && ok;
@@ -545,7 +549,7 @@ const payload = {
       return ok;
     }
 
-    function show(tone, title, text) {
+    function show(tone: string, title: string, text: string) {
       if (!status) return;
       status.hidden = false;
       status.dataset.tone = tone;
@@ -558,8 +562,8 @@ const payload = {
       status.appendChild(p);
     }
 
-    function template(text, values) {
-      return text.replace(/\{(\w+)\}/g, (whole, key) => (key in values ? values[key] : whole));
+    function template(text: string, values: Record<string, string>) {
+      return text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in values ? values[key] : whole));
     }
 
     if (form) {
@@ -582,7 +586,10 @@ const payload = {
           consent: fd.get('consent') === 'on',
         };
 
-        if (!validate(values)) return;
+        if (!validate(values)) {
+          form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+          return;
+        }
 
         const pathwayName = values.pathway && data.pathways[values.pathway] ? data.pathways[values.pathway].name : '—';
         const subject = data.subjectPrefix + ' — ' + (values.org || values.name) + ' (' + pathwayName + ')';
@@ -619,6 +626,7 @@ const payload = {
         try {
           const response = await fetch(data.endpoint, {
             method: 'POST',
+            signal: AbortSignal.timeout(15000),
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ ...values, subject, pathwayName }),
           });

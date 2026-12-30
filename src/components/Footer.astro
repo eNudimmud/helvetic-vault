@@ -2,7 +2,7 @@
 import { href, t } from '../i18n/utils';
 import { SITE, CONTACT, FOUNDER, SOCIAL, type Lang } from '../site.config';
 import type { PageKey, PathwayKey } from '../i18n/routes';
-import { landing } from '../i18n/landing';
+import { approach } from '../i18n/approach';
 import LangSwitcher from './LangSwitcher.astro';
 
 interface Props {
@@ -37,9 +37,10 @@ const socials = [
           <li><a href={href(lang, 'services')}>{dict.nav.services}</a></li>
           <li><a href={href(lang, 'method')}>{dict.nav.method}</a></li>
           <li><a href={href(lang, 'engine')}>{dict.nav.engine}</a></li>
-          <li><a href={href(lang, 'home') + '#tutoriel'}>{landing[lang].tutorial}</a></li>
+          <li><a href={href(lang, 'academy')}>{approach[lang].academy}</a></li>
           <li><a href={href(lang, 'pricing')}>{dict.nav.pricing}</a></li>
           <li><a href={href(lang, 'about')}>{dict.nav.about}</a></li>
+          <li><a href={href(lang, 'booking')}>{approach[lang].booking}</a></li>
           <li><a href={href(lang, 'contact')}>{dict.nav.contact}</a></li>
         </ul>
       </div>
@@ -49,7 +50,7 @@ const socials = [
         <ul class="footer__list">
           <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
           {CONTACT.phone && <li><a href={phoneHref}>{CONTACT.phone}</a></li>}
-          <li>{FOUNDER.address}</li>
+          <li>{FOUNDER.address[lang]}</li>
           {socials.map((item) => (
             <li><a href={item.url} rel="me noopener">{item.label}</a></li>
           ))}

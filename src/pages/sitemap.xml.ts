@@ -12,7 +12,7 @@ const entries: Entry[] = [
 const priority = (key: PageKey) => (key === 'home' ? '1.0' : key === 'legal' || key === 'privacy' ? '0.3' : '0.8');
 
 export const GET: APIRoute = () => {
-  const today = new Date().toISOString().slice(0, 10);
+
 
   const urls = entries
     .flatMap((entry) => {
@@ -24,7 +24,7 @@ export const GET: APIRoute = () => {
         return [
           '  <url>',
           `    <loc>${absolute(variant.url)}</loc>`,
-          `    <lastmod>${today}</lastmod>`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${absolute(variants.find(v => v.lang === "fr")!.url)}"/>`,
           `    <priority>${priority(entry.key)}</priority>`,
           links,
           '  </url>',

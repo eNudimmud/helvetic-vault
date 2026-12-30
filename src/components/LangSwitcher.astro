@@ -29,3 +29,20 @@ const dict = t(lang);
     ))
   }
 </nav>
+
+<script>
+  // Keep public anchors and the selected use case only. Never forward private parameters.
+  import { fields } from '../i18n/landing';
+  const syncLanguageLinks = () => {
+    const area = new URLSearchParams(location.search).get('area');
+    const hash = location.hash.slice(1);
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.langs a')) {
+      const target = new URL(link.href);
+      if (area && fields.some(field => field === area)) target.searchParams.set('area', area);
+      target.hash = hash && document.getElementById(hash) ? hash : '';
+      link.href = target.href;
+    }
+  };
+  syncLanguageLinks();
+  window.addEventListener('hashchange', syncLanguageLinks);
+</script>

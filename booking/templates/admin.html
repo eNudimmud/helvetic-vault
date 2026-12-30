@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% macro post(op) %}
+<form action="/admin/change" method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="op" value="{{ op }}">
+{{ caller() }}
+</form>
+{% endmacro %}
+{% macro service_form(s) %}
+{% call post('service') %}
+<input type="hidden" name="id" value="{{ s.id if s else '' }}">
+{% for k in ['fr','de','en'] %}<label>Prestation {{ k|upper }}<input name="{{ k }}" value="{{ s[k] if s else '' }}" required maxlength="80"></label>{% endfor %}
+<label>Durée en minutes<input name="duration" type="number" min="5" max="480" value="{{ s.duration if s else '' }}" required></label>
+<label>Marge après, en minutes<input name="gap" type="number" min="0" max="180" value="{{ s.gap if s else 0 }}" required></label>
+<label>Tarif indicatif, p. ex. CHF 100<input name="price" value="{{ s.price if s else '' }}" maxlength="40"></label>
+<label><input type="checkbox" name="enabled" {% if s and s.enabled %}checked{% endif %}> Publier</label>
+<button>Enregistrer la prestation</button>
+{% endcall %}
+{% endmacro %}
+{% macro visits_list(past) %}
+{% for v in visits if (v.starts <= now or v.state=='cancelled')==past %}
+<article>
+<h3>{{ when(v.starts) }} · {{ v.title }}</h3>
+<p>{{ 'Annulé' if v.state=='cancelled' else 'Confirmé' }} · {{ (v.ends-v.starts)//60 }} min · {{ v.price }} · {{ v.name }} · {{ v.lang|upper }}</p>
+<details><summary>Coordonnées et demande</summary><p>{{ v.email }}</p><p>{{ v.need }}</p></details>
+{% if not past and v.state=='confirmed' %}
+<a href="?edit={{ v.id }}&amp;type={{ v.service }}#new">Modifier</a>
+{% call post('renew') %}<input type="hidden" name="id" value="{{ v.id }}"><button>Renouveler le lien et renvoyer</button>{% endcall %}
+{% call post('cancel') %}<input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="version" value="{{ v.version }}">
+<label><input type="checkbox" required name="confirm"> Je confirme l’annulation</label><button class="danger">Annuler le rendez-vous</button>{% endcall %}
+{% endif %}
+</article>
+{% else %}<p>Aucun rendez-vous dans cette période.</p>{% endfor %}
+{% endmacro %}
+{% block body %}
+{% call post('logout') %}<button>Se déconnecter</button>{% endcall %}
+<h1>Agenda</h1>
+<nav><a href="#future">À venir</a><a href="#past">Historique</a><a href="#new">Réserver</a><a href="#types">Prestations</a><a href="#availability">Horaires</a><a href="#mail">Notifications</a></nav>
+{% if request.args.get('saved') %}<p role="status">Modification enregistrée.</p>{% endif %}
+<h2 id="future">À venir</h2>{{ visits_list(false) }}
+<details id="past"><summary>Historique</summary>{{ visits_list(true) }}</details>
+<h2 id="new">{{ 'Modifier le rendez-vous' if edit else 'Nouvelle réservation' }}</h2>
+<form method="get" action="/admin/#new">
+{% if edit %}<input type="hidden" name="edit" value="{{ edit.id }}">{% endif %}
+<label>Type<select name="type" required>
+{% for s in services if s.enabled %}<option value="{{ s.id }}" {% if s.id==selected.id %}selected{% endif %}>{{ s.fr }} · {{ s.duration }} min</option>{% endfor %}
+</select></label>
+<button>Afficher les créneaux</button>
+</form>
+{% if selected and available %}
+{% call post('book') %}
+<input type="hidden" name="service" value="{{ selected.id }}">
+<input type="hidden" name="requestId" value="{{ request_id }}">
+{% if edit %}<input type="hidden" name="id" value="{{ edit.id }}"><input type="hidden" name="version" value="{{ edit.version }}">{% endif %}
+<label>{{ selected.fr }} · Date et heure<select name="start" required>
+<option value="">Sélectionner</option>
+{% for t in available %}<option value="{{ t }}" {% if t==edit.starts %}selected{% endif %}>{{ when(t) }}</option>{% endfor %}
+</select></label>
+<label>Nom<input name="name" required maxlength="90" value="{{ edit.name if edit else '' }}"></label>
+<label>E-mail<input name="email" required type="email" value="{{ edit.email if edit else '' }}"></label>
+<label>Langue<select name="lang">{% for l in ['fr','de','en'] %}<option {% if edit.lang==l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+<label>Besoin<textarea name="need" maxlength="600">{{ edit.need if edit else '' }}</textarea></label>
+<button>Confirmer et notifier</button>
+{% endcall %}
+{% elif selected %}<p>Aucun créneau disponible.</p>{% endif %}
+<h2 id="types">Prestations</h2>
+<p>Les changements de plage et de prestation ne déplacent aucun rendez-vous existant. Vérifiez les conflits avant de poser un congé.</p>
+{% for s in services %}<details><summary>{{ s.fr }} · {{ s.duration }} min · {{ 'publié' if s.enabled else 'masqué' }}</summary>{{ service_form(s) }}</details>{% endfor %}
+<details><summary>Ajouter une prestation</summary>{{ service_form(none) }}</details>
+<h2 id="availability">Ouvertures, blocages et congés</h2>
+{% set weekdays=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'] %}
+{% for r in windows %}
+<article>
+<strong>{{ weekdays[r.weekday] if r.kind=='weekly' else ('Fermé' if r.kind=='closed' else 'Exception')~' · '~r.first~' / '~r.last }}
+ · {{ '%02d:%02d'|format(r.begins//60,r.begins%60) }} – {{ '%02d:%02d'|format(r.ends//60,r.ends%60) }}</strong>
+{% call post('remove') %}
+<input type="hidden" name="id" value="{{ r.id }}"><label><input type="checkbox" name="confirm" required> Confirmer</label><button>Retirer la règle</button>
+{% endcall %}
+</article>
+{% else %}<p>Aucun horaire publié.</p>{% endfor %}
+<p>Une ouverture exceptionnelle remplace les heures habituelles pour ces dates. Un blocage a toujours priorité. Pour des vacances, utilisez 00:00 à 24:00. Les deux dates sont incluses.</p>
+{% call post('window') %}
+<label>Règle<select name="kind"><option value="weekly">Hebdomadaire</option><option value="extra">Ouverture exceptionnelle</option><option value="closed">Blocage ou congé</option></select></label>
+<label>Jour pour la semaine type<select name="weekday">{% for d in weekdays %}<option value="{{ loop.index0 }}">{{ d }}</option>{% endfor %}</select></label>
+<label>Première date hors semaine type<input type="date" name="first"></label>
+<label>Dernière date si plusieurs jours<input type="date" name="last"></label>
+<label>Début<input type="time" name="begins" required></label>
+<label>Fin, y compris 24:00<input type="text" name="ends" placeholder="18:00" required pattern="([01][0-9]|2[0-3]):[0-5][0-9]|24:00"></label>
+<button>Ajouter la règle</button>
+{% endcall %}
+<h2 id="mail">Délais et notifications</h2>
+{% call post('policy') %}
+<label>Préavis en heures<input type="number" name="lead" min="0" max="720" value="{{ cfg.lead_hours }}" required></label>
+<label>Horizon en jours, aujourd’hui inclus<input type="number" name="horizon" min="1" max="180" value="{{ cfg.horizon }}" required></label>
+<label>Rappel en heures avant le début, 0 pour désactiver<input type="number" name="remind" min="0" max="168" value="{{ cfg.remind_hours }}" required></label>
+<label><input type="checkbox" name="owner" {% if cfg.owner_notify %}checked{% endif %}> Me notifier des réservations et changements</label>
+<button>Enregistrer les paramètres</button>
+{% endcall %}
+<details><summary>File d’envoi et échecs</summary>
+{% for j in jobs %}<article>{{ j.event }} · {{ j.audience }} · {{ j.status }} · {{ j.attempts }} essai(s)
+{% if j.status=='failed' %}{% call post('retry') %}<input type="hidden" name="id" value="{{ j.id }}"><button>Réessayer</button>{% endcall %}{% endif %}
+</article>{% endfor %}</details>
+<details><summary>Dernières opérations</summary>{% for l in logs %}<p>{{ when(l.at) }} · {{ l.action }}</p>{% endfor %}</details>
+{% endblock %}

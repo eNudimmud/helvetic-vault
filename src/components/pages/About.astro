@@ -1,6 +1,6 @@
 ---
 import { fill, href, t } from '../../i18n/utils';
-import { CONTACT, ENGINE, FOUNDER, type Lang } from '../../site.config';
+import { ENGINE, FOUNDER, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -8,12 +8,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = href(lang, 'booking');
 ---
 
 <section class="section section--flush">
   <div class="wrap">
-    <span class="eyebrow">{dict.about.eyebrow}</span>
+
     <h1 style="max-width:22ch">{dict.about.title}</h1>
   </div>
 </section>
@@ -22,7 +22,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
   <div class="wrap grid grid--2">
     <div>
       <h2 style="font-size:var(--step-2)">{dict.about.founderTitle}</h2>
-      <p class="card__meta" style="margin-top:0.5rem">{FOUNDER.fullName} · {FOUNDER.address}</p>
+      <p class="card__meta" style="margin-top:0.5rem">{FOUNDER.fullName} · {FOUNDER.address[lang]}</p>
     </div>
     <div>
       {dict.about.founderBody.map((paragraph) => <p>{fill(paragraph, { since: FOUNDER.organicSince, gardener: FOUNDER.gardenerSince })}</p>)}

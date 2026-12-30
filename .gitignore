@@ -5,3 +5,11 @@ dist/
 .env
 .env.production
 npm-debug.log*
+__pycache__/
+*.sqlite*
+*.db
+*.eml
+.venv/
+.env.*
+!.env.example
+booking/data/

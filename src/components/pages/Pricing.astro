@@ -1,7 +1,7 @@
 ---
 import Faq from '../Faq.astro';
 import { fill, formatAmount, href, t } from '../../i18n/utils';
-import { CONTACT, PRICING, type Lang } from '../../site.config';
+import { PRICING, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -9,7 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = href(lang, 'booking');
 
 /** Les montants ne vivent que dans site.config.ts — ici on les injecte. */
 const amounts = {
@@ -26,7 +26,7 @@ const amounts = {
 
 <section class="section section--flush">
   <div class="wrap">
-    <span class="eyebrow">{dict.pricing.eyebrow}</span>
+
     <h1 style="max-width:20ch">{dict.pricing.title}</h1>
     <p class="lede" style="margin-top:1.25rem">{dict.pricing.lede}</p>
     <div class="notice" style="margin-top:1.75rem;max-width:52ch">
@@ -65,11 +65,11 @@ const amounts = {
 <section class="section section--tinted">
   <div class="wrap">
     <div class="section-head">
-      <h2>{dict.pricing.scaleTitle}</h2>
+      <h2 id="price-scale">{dict.pricing.scaleTitle}</h2>
       <p class="lede">{dict.pricing.scaleLede}</p>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="price-scale">
       <table class="table">
         <thead>
           <tr>
@@ -126,7 +126,7 @@ const amounts = {
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">{dict.faq.eyebrow}</span>
+
       <h2>{dict.faq.title}</h2>
     </div>
     <Faq items={dict.faq.items} />
