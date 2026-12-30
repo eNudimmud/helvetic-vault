@@ -203,7 +203,7 @@ const guide = 'https://hermesagent.com/docs/user-guide/features/';
     get('.download').addEventListener('click', () => {
       const value = rule.value.trim();
       const description = Array.from(value.replace(/\s+/g, ' ')).slice(0, 500).join('');
-      const md = ['---','name: ' + skillName(), 'description: ' + JSON.stringify(description), '---', '', '# ' + skillName(), '', value, ''].join('\n');
+      const md = ['---','name: ' + JSON.stringify(skillName()), 'description: ' + JSON.stringify(description), '---', '', '# ' + skillName(), '', value, ''].join('\n');
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([md], {type: 'text/markdown;charset=utf-8'}));
       link.download = 'SKILL.md';

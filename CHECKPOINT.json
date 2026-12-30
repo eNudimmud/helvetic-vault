@@ -1,25 +1,29 @@
 {
   "branch": "work/helveticvault-2027",
-  "current_phase": "P4",
+  "current_phase": "P4.2",
   "completed": [
     "P0.1–P2.5",
-    "P3.1–P3.8 en préproduction locale"
+    "P3.1–P3.8 en préproduction locale",
+    "P4.1 recette locale, environnement de CI ajusté"
   ],
   "remaining": [
-    "P4.1–P4.5",
-    "Activation agenda en production"
+    "P4.2–P4.5",
+    "Mise en service agenda sur hôte persistant"
   ],
-  "last_relevant_commit": "2de14244944c156e1d8e9f5bb79c8ceb59e66202",
+  "last_relevant_commit": "34fef05b4f28f9390dfe563ac9851f937fd12269",
   "tests": [
     "44 HTML dont 39 canoniques, vérification des liens et sitemap",
     "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape",
     "Captures de l’accueil FR DE et du contact inspectées sur ordinateur et mobile",
     "47 HTML dont 42 canoniques, 24 copies et exports, analyse syntaxique Hermes 5b2b571",
     "9 tests serveur, 8 demandes simultanées, changements d’heure, restauration, TOTP, file et relances",
-    "Chromium réservation en trois langues, ICS, liens, échec réseau, agenda propriétaire et Waitress"
+    "Chromium réservation en trois langues, ICS, liens, échec réseau, agenda propriétaire et Waitress",
+    "Astro 7.5.5, 0 erreur de typage, 1089 entrées par langue, 50 HTML, 45 canoniques",
+    "axe-core 4.14.1, 38 pages et thèmes sans violation automatique"
   ],
   "blockers": [
-    "Aucun hébergement persistant, compte SMTP ou horaire de production fourni"
+    "Aucun hébergement persistant, compte SMTP ou horaire de production fourni",
+    "Premier run arrêté par Playwright sur Ubuntu 26.04, reprise sur Ubuntu 24.04"
   ],
-  "next_action": "Vérifier la CI sur la PR puis Pages. Refaire la recette sur la version publiée."
+  "next_action": "Vérifier la nouvelle CI de la PR 8, les métadonnées et la publication Pages."
 }

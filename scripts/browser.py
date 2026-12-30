@@ -38,6 +38,35 @@ with sync_playwright() as pw:
     for lang, contact in [("fr", "contact"), ("en", "contact"), ("de", "kontakt")]:
         page.goto(root + lang + "/diagnostic/")
         page.wait_for_url(root + lang + "/" + contact + "/#questionnaire")
+        page.goto(root + lang + "/")
+        page.locator("#planning summary").click()
+        label = page.locator("#planning summary strong").inner_text()
+        page.locator("#planning .discuss a").first.click()
+        page.wait_for_url(root + lang + "/" + contact + "/?area=planning#formulaire")
+        form = page.locator("[data-contact-form]")
+        note = form.locator("[name=message]")
+        assert label in note.input_value()
+        for _ in range(5):
+            page.locator("[data-q-body] input").first.check()
+            page.click("[data-q-next]")
+        page.locator("[data-q-body] textarea").first.fill("Test <local>")
+        page.click("[data-q-next]")
+        page.click('[data-q-body] a[href="#formulaire"]')
+        assert "Test <local>" in note.input_value()
+        assert form.locator("[name=pathway]").input_value()
+        form.locator("[data-submit]").click()
+        assert form.locator("[aria-invalid=true]").count() == 3
+        assert form.locator("[name=name]:focus").count()
+        form.locator("[name=name]").fill("Test")
+        form.locator("[name=email]").fill("local@example.test")
+        form.locator("[name=consent]").check()
+        # Only the static mail draft, on the loopback test server.
+        if root.startswith("http://127.0.0.1:"):
+            assert not page.evaluate(
+                "JSON.parse(document.getElementById('qualifier-data').textContent).endpoint"
+            )
+            form.locator("[data-submit]").click()
+            form.locator("[data-status][data-tone=draft]").wait_for()
     urls = [
         i.findtext("{*}loc").split("/helvetic-vault/")[-1]
         for i in ET.parse("dist/sitemap.xml").findall("{*}url")

@@ -65,11 +65,11 @@ const amounts = {
 <section class="section section--tinted">
   <div class="wrap">
     <div class="section-head">
-      <h2>{dict.pricing.scaleTitle}</h2>
+      <h2 id="price-scale">{dict.pricing.scaleTitle}</h2>
       <p class="lede">{dict.pricing.scaleLede}</p>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="price-scale">
       <table class="table">
         <thead>
           <tr>

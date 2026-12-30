@@ -50,7 +50,7 @@ const socials = [
         <ul class="footer__list">
           <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
           {CONTACT.phone && <li><a href={phoneHref}>{CONTACT.phone}</a></li>}
-          <li>{FOUNDER.address}</li>
+          <li>{FOUNDER.address[lang]}</li>
           {socials.map((item) => (
             <li><a href={item.url} rel="me noopener">{item.label}</a></li>
           ))}

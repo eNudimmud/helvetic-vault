@@ -22,7 +22,7 @@ const bookHref = href(lang, 'booking');
   <div class="wrap grid grid--2">
     <div>
       <h2 style="font-size:var(--step-2)">{dict.about.founderTitle}</h2>
-      <p class="card__meta" style="margin-top:0.5rem">{FOUNDER.fullName} · {FOUNDER.address}</p>
+      <p class="card__meta" style="margin-top:0.5rem">{FOUNDER.fullName} · {FOUNDER.address[lang]}</p>
     </div>
     <div>
       {dict.about.founderBody.map((paragraph) => <p>{fill(paragraph, { since: FOUNDER.organicSince, gardener: FOUNDER.gardenerSince })}</p>)}

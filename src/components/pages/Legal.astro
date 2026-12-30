@@ -14,7 +14,7 @@ const updated = new Date().toISOString().slice(0, 10);
 
 const values = {
   legalName: FOUNDER.legalName,
-  address: FOUNDER.address,
+  address: FOUNDER.address[lang],
   email: CONTACT.email,
   ide: FOUNDER.ide || '—',
   vat: FOUNDER.vat || '—',

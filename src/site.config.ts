@@ -21,7 +21,7 @@ export const FOUNDER: {
   fullName: string;
   initials: string;
   legalName: string;
-  address: string;
+  address: Record<Lang, string>;
   ide: string;
   vat: string;
   farm: string;
@@ -34,7 +34,7 @@ export const FOUNDER: {
   /** Raison sociale / entreprise individuelle inscrite */
   legalName: 'Jean-Daniel — entreprise individuelle',
   /** Rue + NPA + localité (obligatoire pour l'impressum suisse) */
-  address: 'Dizy, Canton de Vaud, Suisse',
+  address: { fr: 'Dizy, canton de Vaud, Suisse', de: 'Dizy, Kanton Waadt, Schweiz', en: 'Dizy, Canton of Vaud, Switzerland' },
   /** IDE / numéro TVA suisse — laisser vide si pas encore attribué */
   ide: '',
   vat: '',
@@ -49,13 +49,13 @@ export const FOUNDER: {
 export const CONTACT: {
   email: string;
   phone: string;
-  responseTime: string;
+  responseTime: Record<Lang, string>;
 } = {
   email: 'helveticvault@gmail.com',
   /** Format international. Laisser vide pour masquer le bloc téléphone. */
   phone: '',
   /** Réponse annoncée dans le formulaire */
-  responseTime: '48 h ouvrées',
+  responseTime: { fr: '48 h ouvrées', de: '48 Arbeitsstunden', en: '48 business hours' },
 };
 
 /**
