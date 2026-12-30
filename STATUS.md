@@ -4,8 +4,8 @@ Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branch
 
 | Lot | Livrable | État |
 | --- | --- | --- |
-| P0.1 | Routes, racine FR, sous-chemin, redirections, SEO, CI Pages | en cours |
-| P0.2 | Sélecteur FR / DE / EN, liens profonds, contrôles mobiles | en cours |
+| P0.1 | Routes, racine FR, sous-chemin, redirections, SEO, CI Pages | validé en local |
+| P0.2 | Sélecteur FR / DE / EN, liens profonds, contrôles mobiles | validé en local |
 | P1.1 | Étude commerciale sur deux largeurs | audit réalisé |
 | P1.2 | DESIGN.md, composition suisse, clavier, contrastes | à faire |
 | P1.3 | Accueil, solutions, accompagnement, souveraineté, contact | à faire |
@@ -21,3 +21,7 @@ Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branch
 ## Situation initiale
 
 Pages a publié la révision de départ (run 52612449610). Chromium à 360 et 1440 px, locale de-CH, confirme la redirection vers /helvetic-vault/fr/ et la canonical. À 360 px les trois liens de l’en-tête mesurent 0 px. La règle max-width 23rem masque le seul sélecteur en haut de page. Le pied reste accessible. Le raccourci diagnostic a une canonical relative contenant une ancre. Le test de structure seul ne détecte aucun de ces défauts.
+
+## P0
+
+Le sélecteur d’en-tête reste visible, suit les parcours localisés et conserve la rubrique publique ou le domaine du formulaire. Le raccourci diagnostic vise une URL canonique absolue. Le sitemap publie x-default FR et ne prétend plus que chaque page change à chaque build. Les 39 pages canoniques rechargées, raccourcis et variantes de taille passent la recette Chromium sur le sous-chemin Pages.
