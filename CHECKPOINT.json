@@ -1,18 +1,22 @@
 {
   "branch": "work/helveticvault-2027",
-  "current_phase": "P2",
+  "current_phase": "P3",
   "completed": [
-    "P0.1–P1.3"
+    "P0.1–P2.5",
+    "P3.1"
   ],
   "remaining": [
-    "P2.1–P4.5"
+    "P3.2–P4.5"
   ],
-  "last_relevant_commit": "059afdc377e06d40ec90df907cf077329b6ad8f1",
+  "last_relevant_commit": "c7e849033601c8ba9a732a182847fbb6f5689b12",
   "tests": [
     "44 HTML dont 39 canoniques, vérification des liens et sitemap",
     "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape",
-    "Captures de l’accueil FR DE et du contact inspectées sur ordinateur et mobile"
+    "Captures de l’accueil FR DE et du contact inspectées sur ordinateur et mobile",
+    "47 HTML dont 42 canoniques, 24 copies et exports, analyse syntaxique Hermes 5b2b571"
   ],
-  "blockers": [],
-  "next_action": "Créer les neuf chapitres et tester les exports contre le parseur de Hermes"
+  "blockers": [
+    "Aucun hébergement persistant, compte SMTP ou horaire de production fourni"
+  ],
+  "next_action": "Implémenter le service autonome, sa console et les tests transactionnels"
 }
