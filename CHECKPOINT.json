@@ -1,0 +1,16 @@
+{
+  "branch": "work/helveticvault-2027",
+  "current_phase": "P0",
+  "completed": [
+    "Audit initial et branche dédiée"
+  ],
+  "remaining": [
+    "P0.1–P4.5"
+  ],
+  "last_relevant_commit": "2ee445952e42526336c891e65348e923d6a64e05",
+  "tests": [
+    "Astro 44 pages, 710 clés, Chromium production 360/1440"
+  ],
+  "blockers": [],
+  "next_action": "Réparer le sélecteur et contrôler les sorties Astro"
+}

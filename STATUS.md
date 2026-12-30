@@ -1,0 +1,23 @@
+# Helvetic Vault · Suivi de livraison 2027
+
+Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branches historiques sont conservées. Aucun document de suivi à la racine avant ce chantier. Le README décrit encore des versions antérieures.
+
+| Lot | Livrable | État |
+| --- | --- | --- |
+| P0.1 | Routes, racine FR, sous-chemin, redirections, SEO, CI Pages | en cours |
+| P0.2 | Sélecteur FR / DE / EN, liens profonds, contrôles mobiles | en cours |
+| P1.1 | Étude commerciale sur deux largeurs | audit réalisé |
+| P1.2 | DESIGN.md, composition suisse, clavier, contrastes | à faire |
+| P1.3 | Accueil, solutions, accompagnement, souveraineté, contact | à faire |
+| P2.1–2.2 | Académie ouverte, 9 chapitres, exercices, référence Hermes | à faire |
+| P2.3–2.5 | Atelier de compétences et de routines, contrôles, copie et exports | à faire |
+| P3.1–3.2 | Étude de réutilisation et architecture portable | audit initial |
+| P3.3–3.4 | Réservation publique, agenda privé, règles et exceptions | à faire |
+| P3.5–3.6 | Notifications, concurrence, sécurité, confidentialité, sauvegarde | à faire |
+| P3.7–3.8 | Isolation, configuration et déploiements indépendants | à faire |
+| P4.1–4.2 | Recette, accessibilité et découvrabilité | à faire |
+| P4.3–4.5 | PR, CI, publication, reprise et vérification réelle | à faire |
+
+## Situation initiale
+
+Pages a publié la révision de départ (run 52612449610). Chromium à 360 et 1440 px, locale de-CH, confirme la redirection vers /helvetic-vault/fr/ et la canonical. À 360 px les trois liens de l’en-tête mesurent 0 px. La règle max-width 23rem masque le seul sélecteur en haut de page. Le pied reste accessible. Le raccourci diagnostic a une canonical relative contenant une ancre. Le test de structure seul ne détecte aucun de ces défauts.
