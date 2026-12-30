@@ -1,6 +1,6 @@
 ---
 import { href, t } from '../../i18n/utils';
-import { CONTACT, type Lang } from '../../site.config';
+import { type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -8,7 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = href(lang, 'booking');
 const proofStates = ['prepared', 'observed', 'verified'] as const;
 ---
 

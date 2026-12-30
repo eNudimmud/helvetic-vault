@@ -1,7 +1,7 @@
 ---
 import Faq from '../Faq.astro';
 import { fill, formatAmount, href, t } from '../../i18n/utils';
-import { CONTACT, PRICING, type Lang } from '../../site.config';
+import { PRICING, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -9,7 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = href(lang, 'booking');
 
 /** Les montants ne vivent que dans site.config.ts — ici on les injecte. */
 const amounts = {

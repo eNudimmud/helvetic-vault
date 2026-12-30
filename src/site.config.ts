@@ -49,14 +49,11 @@ export const FOUNDER: {
 export const CONTACT: {
   email: string;
   phone: string;
-  bookingUrl: string;
   responseTime: string;
 } = {
   email: 'helveticvault@gmail.com',
   /** Format international. Laisser vide pour masquer le bloc téléphone. */
   phone: '',
-  /** Lien de prise de rendez-vous (Cal.com, Calendly…). Vide → bascule sur l'e-mail. */
-  bookingUrl: '',
   /** Réponse annoncée dans le formulaire */
   responseTime: '48 h ouvrées',
 };

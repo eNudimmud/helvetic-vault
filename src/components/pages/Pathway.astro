@@ -1,7 +1,7 @@
 ---
 import Faq from '../Faq.astro';
 import { href, t } from '../../i18n/utils';
-import { CONTACT, type Lang } from '../../site.config';
+import { type Lang } from '../../site.config';
 import { PATHWAY_KEYS, type PathwayKey } from '../../i18n/routes';
 
 interface Props {
@@ -13,7 +13,7 @@ const { lang, pathway } = Astro.props;
 const dict = t(lang);
 const data = dict.pathways[pathway];
 const others = PATHWAY_KEYS.filter((key) => key !== pathway);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = href(lang, 'booking');
 ---
 
 <section class="section section--flush">

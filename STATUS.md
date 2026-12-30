@@ -12,9 +12,9 @@ Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branch
 | P2.1–2.2 | Académie ouverte, 9 chapitres, exercices, référence Hermes | validé en local |
 | P2.3–2.5 | Atelier de compétences et de routines, contrôles, copie et exports | validé en local |
 | P3.1–3.2 | Étude de réutilisation et architecture portable | terminé, choix autonome |
-| P3.3–3.4 | Réservation publique, agenda privé, règles et exceptions | service et console implémentés, interface publique à relier |
+| P3.3–3.4 | Réservation publique, agenda privé, règles et exceptions | validé en préproduction locale |
 | P3.5–3.6 | Notifications, concurrence, sécurité, confidentialité, sauvegarde | tests locaux, SMTP réel non configuré |
-| P3.7–3.8 | Isolation, configuration et déploiements indépendants | à faire |
+| P3.7–3.8 | Isolation, configuration et déploiements indépendants | module isolé et documenté |
 | P4.1–4.2 | Recette, accessibilité et découvrabilité | à faire |
 | P4.3–4.5 | PR, CI, publication, reprise et vérification réelle | à faire |
 
@@ -37,3 +37,7 @@ Les neuf chapitres et les deux ateliers sont disponibles sur /fr/academie/, /de/
 ## P3 · Moteur
 
 Service séparé, agenda privé, configuration, file de notifications et sauvegarde. Huit tests d’intégration réussis. Huit requêtes simultanées sur un créneau donnent une réservation et sept conflits. Préproduction uniquement. Le contenu public et la connexion SMTP restent à vérifier.
+
+## P3 · Recette intégrée
+
+Neuf tests serveur, puis Chromium contre Astro et une base temporaire. Réservations FR/DE/EN, exports ICS, changement, annulation, récupération après indisponibilité réseau, connexion, création, modification, annulation et déconnexion du propriétaire réussis. La recette a révélé et corrigé le refus des formulaires de même origine et un format de clé de répétition parfois invalide dans la console. Une variation du prix ou de la durée avant validation exige une nouvelle sélection. Les courriels ont été capturés localement. Waitress a répondu en HTTP local avec et sans proxy déclaré. Aucune identité de production configurée. Voir [la procédure](booking/README.md).

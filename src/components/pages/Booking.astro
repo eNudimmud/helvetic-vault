@@ -1,0 +1,76 @@
+---
+import { href } from '../../i18n/utils'
+import { booking } from '../../i18n/booking'
+import { CONTACT, type Lang } from '../../site.config'
+interface Props {lang:Lang}
+const {lang}=Astro.props
+const c=booking[lang]
+const endpoint=(import.meta.env.PUBLIC_BOOKING_API || '').replace(/\/+$/,'')
+if (endpoint && !/^(https:\/\/[a-zA-Z0-9.-]+(:\d+)?\/api|\/api|http:\/\/(localhost|127\.0\.0\.1):\d+\/api)$/.test(endpoint)) throw Error('PUBLIC_BOOKING_API')
+---
+<section class="section section--flush wrap schedule">
+  <div>
+    <h1>{c.title}</h1>
+    <p class="lede">{c.intro}</p>
+    <h2>{c.example}</h2>
+    <p>{c.prepare}</p>
+    <a class="link" href={'mailto:'+CONTACT.email}>{CONTACT.email} ↗</a>
+  </div>
+  <div id="booking" data-url={endpoint} data-lang={lang} data-text={JSON.stringify(c)}>
+    <div id="booking-status" tabindex="-1" role="status">{endpoint?c.load:c.manual}</div>
+    <noscript>{endpoint && c.offline}</noscript>
+    <button type="button" id="retry" class="btn btn--ghost" hidden>{c.retry}</button>
+    <div id="existing" hidden><h2>{c.current}</h2><p></p>
+      <button type="button" id="cancel" class="link">{c.cancel}</button>
+    </div>
+    <form id="reserve" hidden autocomplete="off" method="POST">
+      <label>{c.type}<select required name="service"></select></label>
+      <div id="slots" hidden>
+        <label>{c.day}<select required name="day"></select></label>
+        <label>{c.time}<select required name="time"></select></label>
+        <fieldset>
+          <legend>{c.hint}</legend>
+          <label>{c.name}<input required name="name" maxlength="90" autocomplete="name"/></label>
+          <label>{c.email}<input required type="email" name="email" maxlength="254" autocomplete="email"/></label>
+          <label>{c.need}<textarea name="need" maxlength="600" rows="3"></textarea></label>
+          <input type="text" tabindex="-1" hidden name="website" autocomplete="off"/>
+          <label class="consent"><input type="checkbox" required name="consent"/>{c.consent}</label>
+          <a href={href(lang,'privacy')} target="_blank" rel="noopener noreferrer">{c.privacy} ↗</a>
+        </fieldset>
+        <button class="btn btn--primary" type="submit">{c.review}</button>
+      </div>
+    </form>
+    <section id="review" hidden>
+      <h2 tabindex="-1">{c.review}</h2><p></p>
+      <div class="btn-row"><button class="btn btn--primary" id="confirm">{c.ok}</button>
+      <button class="btn btn--ghost" id="back">{c.edit}</button></div>
+    </section>
+    <a class="link" id="calendar" hidden download="meeting.ics">{c.ics} ↓</a>
+    <a class={endpoint?'link direct':'btn btn--primary'} href={href(lang,'contact')+'#formulaire'}>{c.direct} →</a>
+  </div>
+</section>
+<script>
+  import { mount } from '../../booking'
+  const el=document.getElementById('booking')
+  if (el) mount(el)
+</script>
+<style>
+  .schedule {display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:860px){.schedule{grid-template-columns:1fr 1.15fr;gap:6vw}}
+  h1 {margin-bottom:1.75rem}
+  h2 {font-size:var(--step-1);margin-block:1.85rem .75rem}
+  #booking {border-top:2px solid var(--ink);padding-block:1.25rem;min-width:0}
+  #booking [hidden] {display:none}
+  #booking-status {white-space:pre-line;font-size:var(--step-1)}
+  #booking-status:not(:empty),label,legend {display:block;margin:0 0 1.1rem}
+  .direct {display:block;margin-top:1.5rem;width:fit-content}
+  label {font-weight:550}
+  select,input:not([type=checkbox]),textarea {font:400 1rem/1.45 var(--font-sans);color:inherit;background:var(--surface);border:1px solid var(--graphite);width:100%;min-height:46px;padding:.65rem;margin-top:.3rem}
+  fieldset {padding:0;margin:1.5rem 0;border:0;min-width:0}
+  legend {color:var(--graphite)}
+  .consent {display:flex;gap:.8rem;font-weight:400}
+  [type=checkbox] {width:1.4rem;height:1.4rem;flex:none}
+  #review p {white-space:pre-line;overflow-wrap:anywhere}
+  button:disabled {opacity:.65;cursor:wait}
+  #cancel {color:var(--accent)}
+</style>

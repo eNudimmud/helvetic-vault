@@ -1,6 +1,6 @@
 ---
 import { href, t } from '../i18n/utils';
-import { SITE, CONTACT, type Lang } from '../site.config';
+import { SITE, type Lang } from '../site.config';
 import type { PageKey, PathwayKey } from '../i18n/routes';
 import { approach } from '../i18n/approach';
 import LangSwitcher from './LangSwitcher.astro';
@@ -23,7 +23,7 @@ const links: { key: PageKey; label: string; hash?: string }[] = [
 
 ];
 
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact') + '#formulaire';
+const bookHref = href(lang, 'booking');
 ---
 
 <header class="site-header">
@@ -48,7 +48,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact') + '#formulaire';
 
     <div class="header-actions">
       <LangSwitcher lang={lang} pageKey={pageKey} pathway={pathway} />
-      <a class="btn btn--primary" href={bookHref}>{CONTACT.bookingUrl ? dict.nav.cta : dict.nav.contact}</a>
+      <a class="btn btn--primary" href={bookHref}>{approach[lang].booking}</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
         {dict.nav.menu}
       </button>
@@ -64,7 +64,7 @@ const bookHref = CONTACT.bookingUrl || href(lang, 'contact') + '#formulaire';
           </a>
         ))
       }
-      <a class="btn btn--primary" href={bookHref}>{CONTACT.bookingUrl ? dict.nav.cta : dict.nav.contact}</a>
+      <a class="btn btn--primary" href={bookHref}>{approach[lang].booking}</a>
     </div>
   </div>
 </header>

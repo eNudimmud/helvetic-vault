@@ -109,15 +109,7 @@ const payload = {
               </li>
             )
           }
-          {
-            CONTACT.bookingUrl && (
-              <li style="margin-top:0.75rem">
-                <a class="btn btn--ghost" href={CONTACT.bookingUrl}>
-                  {dict.contact.bookLabel}
-                </a>
-              </li>
-            )
-          }
+          <li><a class="btn btn--ghost" href={href(lang,'booking')}>{dict.nav.cta}</a></li>
         </ul>
         <p class="card__meta" style="margin-top:1rem">
           {dict.contact.responsePrefix} {CONTACT.responseTime}

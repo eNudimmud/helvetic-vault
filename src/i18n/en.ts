@@ -996,7 +996,7 @@ const en: Dict = {
       },
       {
         h: 'What the site collects',
-        p: 'The site is static and uses no analytics cookies, no advertising trackers and no embedded social networks. The only data collected is what you voluntarily enter in the contact form.',
+        p: "No analytics cookies or advertising trackers. When enabled, booking uses your name, email, optional note, language and time slot to manage meetings and send updates. Hosting and email providers process the necessary data. Booking records are deleted 365 days after the meeting. Minimal technical logs are kept for 90 days. Keep your management link private.",
       },
       {
         h: 'Form data',
@@ -1028,6 +1028,7 @@ const en: Dict = {
   },
 
   seo: {
+    booking: {"title": "Meeting · AI consultation in Switzerland", "description": "Arrange a 45-minute consultation, reschedule a meeting or contact Jean-Daniel."},
     academy: {title: "AI Academy · Build a skill and schedule a routine", description: "Nine open lessons on AI agents. Create, test and install a skill in Hermes, then schedule a daily plan."},
     home: {
       title: "Custom AI agents for Swiss businesses",

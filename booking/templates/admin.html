@@ -18,7 +18,7 @@
 {% endcall %}
 {% endmacro %}
 {% macro visits_list(past) %}
-{% for v in visits if (v.starts <= now)==past %}
+{% for v in visits if (v.starts <= now or v.state=='cancelled')==past %}
 <article>
 <h3>{{ when(v.starts) }} · {{ v.title }}</h3>
 <p>{{ 'Annulé' if v.state=='cancelled' else 'Confirmé' }} · {{ (v.ends-v.starts)//60 }} min · {{ v.price }} · {{ v.name }} · {{ v.lang|upper }}</p>

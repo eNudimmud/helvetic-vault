@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agenda privé · Helvetic Vault</title>
+<title>Agenda privé · {{ brand }}</title>
 <link rel="stylesheet" href="/static/admin.css">
 </head>
 <body>
-<header><div><b>H</b> Helvetic Vault</div><span>Europe/Zurich</span></header>
+<header><div><b>{{ brand[0] }}</b> {{ brand }}</div><span>Europe/Zurich</span></header>
 <main>{% block body %}{% endblock %}</main>
 </body></html>

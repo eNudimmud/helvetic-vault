@@ -3,20 +3,23 @@
   "current_phase": "P3",
   "completed": [
     "P0.1–P2.5",
-    "P3.1"
+    "P3.1–P3.8 en préproduction locale"
   ],
   "remaining": [
-    "P3.2–P4.5"
+    "P4.1–P4.5",
+    "Activation agenda en production"
   ],
-  "last_relevant_commit": "c7e849033601c8ba9a732a182847fbb6f5689b12",
+  "last_relevant_commit": "b32f7b35779c597a892579dba20df1ceebf1ac58",
   "tests": [
     "44 HTML dont 39 canoniques, vérification des liens et sitemap",
     "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape",
     "Captures de l’accueil FR DE et du contact inspectées sur ordinateur et mobile",
-    "47 HTML dont 42 canoniques, 24 copies et exports, analyse syntaxique Hermes 5b2b571"
+    "47 HTML dont 42 canoniques, 24 copies et exports, analyse syntaxique Hermes 5b2b571",
+    "9 tests serveur, 8 demandes simultanées, changements d’heure, restauration, TOTP, file et relances",
+    "Chromium réservation en trois langues, ICS, liens, échec réseau, agenda propriétaire et Waitress"
   ],
   "blockers": [
     "Aucun hébergement persistant, compte SMTP ou horaire de production fourni"
   ],
-  "next_action": "Implémenter le service autonome, sa console et les tests transactionnels"
+  "next_action": "Lancer la recette globale, compléter les métadonnées et la publication Pages"
 }

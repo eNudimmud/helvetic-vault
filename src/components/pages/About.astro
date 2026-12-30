@@ -1,6 +1,6 @@
 ---
 import { fill, href, t } from '../../i18n/utils';
-import { CONTACT, ENGINE, FOUNDER, type Lang } from '../../site.config';
+import { ENGINE, FOUNDER, type Lang } from '../../site.config';
 
 interface Props {
   lang: Lang;
@@ -8,7 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dict = t(lang);
-const bookHref = CONTACT.bookingUrl || href(lang, 'contact');
+const bookHref = href(lang, 'booking');
 ---
 
 <section class="section section--flush">

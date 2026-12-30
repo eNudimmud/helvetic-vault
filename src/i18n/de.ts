@@ -997,7 +997,7 @@ const de: Dict = {
       },
       {
         h: 'Was die Website erhebt',
-        p: 'Die Website ist statisch und verwendet keine Analyse-Cookies, keine Werbetracker und keine eingebetteten sozialen Netzwerke. Erhoben werden ausschliesslich die Angaben, die Sie freiwillig im Kontaktformular eintragen.',
+        p: "Keine Analyse-Cookies oder Werbetracker. Bei aktiver Buchung dienen Name, E-Mail, freiwilliges Anliegen, Sprache und Termin der Organisation und Benachrichtigung. Hosting- und E-Mail-Anbieter verarbeiten die dafür nötigen Daten. Buchungen werden 365 Tage nach dem Termin gelöscht. Technische Protokolle bleiben 90 Tage gespeichert. Geben Sie den persönlichen Link nicht weiter.",
       },
       {
         h: 'Formulardaten',
@@ -1029,6 +1029,7 @@ const de: Dict = {
   },
 
   seo: {
+    booking: {"title": "Termin · KI-Erstgespräch in der Schweiz", "description": "Ein erstes Gespräch von 45 Minuten planen, einen Termin verschieben oder Jean-Daniel kontaktieren."},
     academy: {title: "KI-Akademie · Skills erstellen und Routinen planen", description: "Neun freie Übungen zu KI-Agenten. Einen Skill für Hermes erstellen, testen, installieren und den Tag planen."},
     home: {
       title: "KI-Agenten nach Mass für Schweizer Unternehmen",

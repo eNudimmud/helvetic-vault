@@ -1008,7 +1008,7 @@ const fr = {
       },
       {
         h: 'Ce que le site collecte',
-        p: "Le site est statique et n'utilise aucun cookie de mesure d'audience, aucun traceur publicitaire et aucun réseau social embarqué. Les seules données collectées sont celles que vous saisissez volontairement dans le formulaire de contact.",
+        p: "Aucun cookie de mesure d’audience ni traceur publicitaire. La réservation, lorsqu’elle est active, utilise votre nom, votre e-mail, le besoin facultatif, la langue et le créneau pour gérer les rendez-vous et envoyer les notifications. Les prestataires concernés sont l’hébergeur et le transporteur de courriel. Les réservations sont supprimées au bout de 365 jours après le rendez-vous. Les traces techniques minimales sont conservées 90 jours. Ne partagez pas votre lien de gestion.",
       },
       {
         h: 'Données du formulaire',
@@ -1040,6 +1040,7 @@ const fr = {
   },
 
   seo: {
+    booking: {"title": "Rendez-vous · Diagnostic IA en Suisse", "description": "Planifier un premier échange de 45 minutes, déplacer un rendez-vous ou contacter Jean-Daniel."},
     academy: {title: "Académie IA · Créer un skill et programmer une routine", description: "Neuf exercices libres pour apprendre à utiliser un agent IA, créer, tester et installer une compétence dans Hermes et planifier sa journée."},
     home: {
       title: "Agents IA sur mesure pour entreprises suisses",

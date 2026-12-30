@@ -4,7 +4,7 @@ import Share from '../Share.astro';
 import { href, t } from '../../i18n/utils';
 import { landing } from '../../i18n/landing';
 import { approach } from '../../i18n/approach';
-import { CONTACT, ENGINE, FOUNDER, type Lang } from '../../site.config';
+import { ENGINE, FOUNDER, type Lang } from '../../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,7 +12,7 @@ const c = landing[lang];
 const a = approach[lang];
 const { nav, pricing } = t(lang);
 const proofs = [pricing.tiers[0].includes[1], pricing.tiers[1].includes[3], pricing.tiers[1].includes[4]];
-const contact = CONTACT.bookingUrl || href(lang,'contact') + '#formulaire';
+const contact = href(lang,'booking');
 const base = import.meta.env.BASE_URL;
 ---
 <section class="poster">
@@ -26,7 +26,7 @@ const base = import.meta.env.BASE_URL;
       <h1>{a.headline}</h1>
       <p>{a.intro}</p>
       <div class="btn-row">
-        <a class="btn primary" href={contact}>{a.start} <span aria-hidden="true">↗</span></a>
+        <a class="btn primary" href={contact}>{a.booking} <span aria-hidden="true">↗</span></a>
         <a class="jump" href="#automations">{a.explore} ↓</a>
       </div>
       <small>{c.offer}</small>
@@ -98,7 +98,7 @@ const base = import.meta.env.BASE_URL;
     <div>
       <p>{c.promise}</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href={contact}>{c.contact} ↗</a>
+        <a class="btn btn--primary" href={href(lang,'contact')+'#formulaire'}>{c.contact} ↗</a>
         <a class="jump" href={href(lang,'pricing')}>{nav.pricing} →</a>
       </div>
     </div>
