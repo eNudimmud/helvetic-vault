@@ -41,3 +41,7 @@ Service séparé, agenda privé, configuration, file de notifications et sauvega
 ## P3 · Recette intégrée
 
 Neuf tests serveur, puis Chromium contre Astro et une base temporaire. Réservations FR/DE/EN, exports ICS, changement, annulation, récupération après indisponibilité réseau, connexion, création, modification, annulation et déconnexion du propriétaire réussis. La recette a révélé et corrigé le refus des formulaires de même origine et un format de clé de répétition parfois invalide dans la console. Une variation du prix ou de la durée avant validation exige une nouvelle sélection. Les courriels ont été capturés localement. Waitress a répondu en HTTP local avec et sans proxy déclaré. Aucune identité de production configurée. Voir [la procédure](booking/README.md).
+
+## P4 · Recette
+
+Le build Pages doit vérifier l’installation verrouillée, les dictionnaires et le HTML final. La recette sur PR sépare le site public sans serveur et le build de préproduction avec le service local.

@@ -1,6 +1,6 @@
 {
   "branch": "work/helveticvault-2027",
-  "current_phase": "P3",
+  "current_phase": "P4",
   "completed": [
     "P0.1–P2.5",
     "P3.1–P3.8 en préproduction locale"
@@ -9,7 +9,7 @@
     "P4.1–P4.5",
     "Activation agenda en production"
   ],
-  "last_relevant_commit": "b32f7b35779c597a892579dba20df1ceebf1ac58",
+  "last_relevant_commit": "2de14244944c156e1d8e9f5bb79c8ceb59e66202",
   "tests": [
     "44 HTML dont 39 canoniques, vérification des liens et sitemap",
     "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape",
@@ -21,5 +21,5 @@
   "blockers": [
     "Aucun hébergement persistant, compte SMTP ou horaire de production fourni"
   ],
-  "next_action": "Lancer la recette globale, compléter les métadonnées et la publication Pages"
+  "next_action": "Vérifier la CI sur la PR puis Pages. Refaire la recette sur la version publiée."
 }

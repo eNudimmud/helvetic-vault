@@ -26,16 +26,18 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - uses: actions/configure-pages@v5
         id: pages
 
-      - run: npm ci || npm install
+      - run: npm ci
+      - run: node scripts/check-i18n.ts
 
-      - run: npm run build
+      - run: npm run build && python3 scripts/check-pages.py
         env:
+          PUBLIC_BOOKING_API: ${{ vars.PUBLIC_BOOKING_API }}
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
