@@ -1,16 +1,19 @@
 {
   "branch": "work/helveticvault-2027",
-  "current_phase": "P0",
+  "current_phase": "P1",
   "completed": [
-    "Audit initial et branche dédiée"
+    "P0.1",
+    "P0.2",
+    "P1.1"
   ],
   "remaining": [
-    "P0.1–P4.5"
+    "P1.2–P4.5"
   ],
-  "last_relevant_commit": "2ee445952e42526336c891e65348e923d6a64e05",
+  "last_relevant_commit": "8a17ca0b67092f10a10398c65ef44c5257a2b7c3",
   "tests": [
-    "Astro 44 pages, 710 clés, Chromium production 360/1440"
+    "44 HTML dont 39 canoniques, vérification des liens et sitemap",
+    "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape"
   ],
   "blockers": [],
-  "next_action": "Réparer le sélecteur et contrôler les sorties Astro"
+  "next_action": "Appliquer le système visuel et la progression commerciale"
 }

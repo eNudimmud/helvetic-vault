@@ -6,9 +6,9 @@ Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branch
 | --- | --- | --- |
 | P0.1 | Routes, racine FR, sous-chemin, redirections, SEO, CI Pages | validé en local |
 | P0.2 | Sélecteur FR / DE / EN, liens profonds, contrôles mobiles | validé en local |
-| P1.1 | Étude commerciale sur deux largeurs | audit réalisé |
-| P1.2 | DESIGN.md, composition suisse, clavier, contrastes | à faire |
-| P1.3 | Accueil, solutions, accompagnement, souveraineté, contact | à faire |
+| P1.1 | Étude commerciale sur deux largeurs | intégré |
+| P1.2 | DESIGN.md, composition suisse, clavier, contrastes | validé en local |
+| P1.3 | Accueil, solutions, accompagnement, souveraineté, contact | validé en local |
 | P2.1–2.2 | Académie ouverte, 9 chapitres, exercices, référence Hermes | à faire |
 | P2.3–2.5 | Atelier de compétences et de routines, contrôles, copie et exports | à faire |
 | P3.1–3.2 | Étude de réutilisation et architecture portable | audit initial |
@@ -25,3 +25,7 @@ Pages a publié la révision de départ (run 52612449610). Chromium à 360 et 14
 ## P0
 
 Le sélecteur d’en-tête reste visible, suit les parcours localisés et conserve la rubrique publique ou le domaine du formulaire. Le raccourci diagnostic vise une URL canonique absolue. Le sitemap publie x-default FR et ne prétend plus que chaque page change à chaque build. Les 39 pages canoniques rechargées, raccourcis et variantes de taille passent la recette Chromium sur le sous-chemin Pages.
+
+## P1
+
+Captures FR, DE et contact inspectées à 390 et 1440 px. L’illustration existante et les trois polices restent locales. L’accueil permet de choisir un usage, identifier le responsable, comprendre les étapes, les validations et la réversibilité. Les pages spécialisées conservent les engagements et les conditions tarifaires. Même contrôle navigateur que P0.
