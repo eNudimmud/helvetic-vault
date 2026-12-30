@@ -1040,6 +1040,7 @@ const fr = {
   },
 
   seo: {
+    academy: {title: "Académie IA · Créer un skill et programmer une routine", description: "Neuf exercices libres pour apprendre à utiliser un agent IA, créer, tester et installer une compétence dans Hermes et planifier sa journée."},
     home: {
       title: "Agents IA sur mesure pour entreprises suisses",
       description: "Votre IA. Vos règles. E*NKI engine, moteur public sous GNU AGPL-3.0, automatise votre activité en local, dans le cloud ou en mode hybride.",

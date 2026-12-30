@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Academy from '../components/pages/Academy.astro';
 import Home from '../components/pages/Home.astro';
 import Services from '../components/pages/Services.astro';
 import Pathway from '../components/pages/Pathway.astro';
@@ -48,6 +49,7 @@ const seo = pathway
 ---
 
 <Base lang={lang} pageKey={pageKey} pathway={pathway} title={seo.title} description={seo.description}>
+  {pageKey === 'academy' && <Academy lang={lang}/>}
   {pathway && <Pathway lang={lang} pathway={pathway} />}
   {!pathway && pageKey === 'home' && <Home lang={lang} />}
   {!pathway && pageKey === 'services' && <Services lang={lang} />}

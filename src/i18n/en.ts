@@ -1028,6 +1028,7 @@ const en: Dict = {
   },
 
   seo: {
+    academy: {title: "AI Academy · Build a skill and schedule a routine", description: "Nine open lessons on AI agents. Create, test and install a skill in Hermes, then schedule a daily plan."},
     home: {
       title: "Custom AI agents for Swiss businesses",
       description: "Your AI. Your rules. E*NKI engine, a public engine under GNU AGPL-3.0, automates your work on your infrastructure, in the cloud or both.",

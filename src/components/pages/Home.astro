@@ -1,6 +1,5 @@
 ---
 import Capabilities from '../Capabilities.astro';
-import SkillTutorial from '../SkillTutorial.astro';
 import Share from '../Share.astro';
 import { href, t } from '../../i18n/utils';
 import { landing } from '../../i18n/landing';
@@ -81,7 +80,14 @@ const base = import.meta.env.BASE_URL;
   </div>
 </section>
 
-<SkillTutorial lang={lang}/>
+<section class="section" id="tutoriel">
+  <div class="wrap split">
+    <h2>{a.academy}</h2>
+    <div><p>{a.ready}</p>
+      <a class="jump" href={href(lang,'academy')}>{c.tutorial} · Skills &amp; routines →</a>
+    </div>
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap split">

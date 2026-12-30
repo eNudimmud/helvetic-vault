@@ -1,19 +1,18 @@
 {
   "branch": "work/helveticvault-2027",
-  "current_phase": "P1",
+  "current_phase": "P2",
   "completed": [
-    "P0.1",
-    "P0.2",
-    "P1.1"
+    "P0.1–P1.3"
   ],
   "remaining": [
-    "P1.2–P4.5"
+    "P2.1–P4.5"
   ],
-  "last_relevant_commit": "8a17ca0b67092f10a10398c65ef44c5257a2b7c3",
+  "last_relevant_commit": "059afdc377e06d40ec90df907cf077329b6ad8f1",
   "tests": [
     "44 HTML dont 39 canoniques, vérification des liens et sitemap",
-    "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape"
+    "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape",
+    "Captures de l’accueil FR DE et du contact inspectées sur ordinateur et mobile"
   ],
   "blockers": [],
-  "next_action": "Appliquer le système visuel et la progression commerciale"
+  "next_action": "Créer les neuf chapitres et tester les exports contre le parseur de Hermes"
 }

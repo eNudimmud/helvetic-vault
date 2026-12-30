@@ -9,8 +9,8 @@ Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branch
 | P1.1 | Étude commerciale sur deux largeurs | intégré |
 | P1.2 | DESIGN.md, composition suisse, clavier, contrastes | validé en local |
 | P1.3 | Accueil, solutions, accompagnement, souveraineté, contact | validé en local |
-| P2.1–2.2 | Académie ouverte, 9 chapitres, exercices, référence Hermes | à faire |
-| P2.3–2.5 | Atelier de compétences et de routines, contrôles, copie et exports | à faire |
+| P2.1–2.2 | Académie ouverte, 9 chapitres, exercices, référence Hermes | validé en local |
+| P2.3–2.5 | Atelier de compétences et de routines, contrôles, copie et exports | validé en local |
 | P3.1–3.2 | Étude de réutilisation et architecture portable | audit initial |
 | P3.3–3.4 | Réservation publique, agenda privé, règles et exceptions | à faire |
 | P3.5–3.6 | Notifications, concurrence, sécurité, confidentialité, sauvegarde | à faire |
@@ -29,3 +29,7 @@ Le sélecteur d’en-tête reste visible, suit les parcours localisés et conser
 ## P1
 
 Captures FR, DE et contact inspectées à 390 et 1440 px. L’illustration existante et les trois polices restent locales. L’accueil permet de choisir un usage, identifier le responsable, comprendre les étapes, les validations et la réversibilité. Les pages spécialisées conservent les engagements et les conditions tarifaires. Même contrôle navigateur que P0.
+
+## P2
+
+Les neuf chapitres et les deux ateliers sont disponibles sur /fr/academie/, /de/akademie/ et /en/academy/. Le lien partagé #tutoriel reste présent sur l’accueil. Lecture libre, exemples fictifs, exports locaux. Les captures des ateliers et le sommaire ont été inspectés. Chromium a vérifié 24 copies et 24 téléchargements, ainsi que les modifications et le filtre. Un doublon allemand de libellé a été corrigé et la fiche structurée conserve désormais un enregistrement par champ. Les parseurs de Hermes ont accepté les exemples. Aucun modèle, profil personnel ou job réel n’a été lancé.

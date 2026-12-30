@@ -14,7 +14,7 @@ const base = href(lang, 'contact');
   <div class="lead">
     <h2 id="areas-title">{copy.question}</h2>
     <p>{copy.combined}</p>
-    <h3>{a.now}</h3><p>{a.ready} <a class="link" href="#tutoriel">{a.academy} →</a></p>
+    <h3>{a.now}</h3><p>{a.ready} <a class="link" href={href(lang,'academy')}>{a.academy} →</a></p>
     <h3>{a.later}</h3><p>{a.study}</p>
     <a class="link" href={base + '#formulaire'}>{copy.anything} ↗</a>
   </div>

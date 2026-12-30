@@ -1029,6 +1029,7 @@ const de: Dict = {
   },
 
   seo: {
+    academy: {title: "KI-Akademie · Skills erstellen und Routinen planen", description: "Neun freie Übungen zu KI-Agenten. Einen Skill für Hermes erstellen, testen, installieren und den Tag planen."},
     home: {
       title: "KI-Agenten nach Mass für Schweizer Unternehmen",
       description: "Ihre KI. Ihre Regeln. E*NKI engine, öffentliche Maschine unter GNU AGPL-3.0, automatisiert Ihren Betrieb lokal, in der Cloud oder hybrid.",
