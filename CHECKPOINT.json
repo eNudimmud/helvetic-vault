@@ -1,18 +1,18 @@
 {
-  "branch": "work/helveticvault-2027",
-  "current_phase": "P4.3",
+  "branch": "docs/helveticvault-2027-verification",
+  "current_phase": "P4.5 · publication statique vérifiée, P3 en préproduction",
   "completed": [
-    "P0.1–P2.5",
-    "P3.1–P3.8 en préproduction locale",
-    "P4.1–4.2 recette locale et découvrabilité",
-    "P4.4 documentation"
+    "P0.1–P0.2 · français par défaut et navigation trilingue en production",
+    "P1.1–P1.3 · accueil et design appliqués, vérification mobile et bureau",
+    "P2.1–P2.5 · neuf chapitres et deux configurateurs publiés en trois langues",
+    "P3.1–P3.8 · moteur, administration et notifications en préproduction isolée",
+    "P4.1–P4.5 · recette automatisée, métadonnées, publication Pages, contrôle public et rapport"
   ],
   "remaining": [
-    "P4.3 CI finale, fusion et contrôle du déploiement",
-    "P4.5 rapport et preuve de publication",
-    "P3 mise en service après configuration"
+    "P3 · installation et recette HTTPS et SMTP sur infrastructure autorisée, validation des conditions et activation des disponibilités réelles",
+    "P4.1 · essai manuel avec lecteur d’écran"
   ],
-  "last_relevant_commit": "e7d5de6e877567f0d29c5bae6f1733cfb827c16e",
+  "last_relevant_commit": "52a2e3e0e6c08566a5bc9abac10b710d5d3d4831",
   "tests": [
     "44 HTML dont 39 canoniques, vérification des liens et sitemap",
     "Chromium 320–1440, 39 accès directs et rechargements, DE/EN/FR, raccourcis, Escape",
@@ -25,10 +25,24 @@
     "Build avec et sans base, contrôles de 45 pages, index de 24 liens et 3 cours TXT",
     "Parcours de contact et brouillon FR DE EN, 3 téléchargements TXT et 3 SKILL.md supplémentaires",
     "SMTP STARTTLS local avec rejet 451 et reprise, 5 écrans agenda contrôlés avec axe",
-    "CI GitHub 52767525305 réussie sur e7d5de6, npm audit 0 avis connu"
+    "CI GitHub 52767525305 réussie sur e7d5de6, npm audit 0 avis connu",
+    "CI 52768447089 et publication Pages 52768769902 réussies. 59 réponses publiques identiques au build de 52a2e3e.",
+    "Production Chromium en de-CH, racine vers FR, trois langues visibles à 360 px, changements et rechargements, contact manuel et préremplissage",
+    "Production Académie, 24 copies et 24 exports, 3 téléchargements du cours et 3 exemples SKILL.md"
   ],
   "blockers": [
-    "Aucun hébergement persistant, compte SMTP ou horaire de production fourni"
+    "Aucun serveur de production persistant ni relais SMTP configuré pour cet agenda.",
+    "Identité administrative, plages de réservation et mentions relatives aux traitements à confirmer par le propriétaire."
   ],
-  "next_action": "Contrôler le dernier run de la PR 8 puis vérifier Pages après fusion."
+  "next_action": "Choisir un hôte persistant et un relais SMTP autorisés avec le propriétaire, puis suivre booking/README.md. Conserver le contact manuel entre-temps.",
+  "release": {
+    "verified_on": "2026-12-31",
+    "source_branch": "work/helveticvault-2027",
+    "pr": 8,
+    "tested_head": "6e2595ceef591c3d8b57d6ecc709fece90cd013b",
+    "ci_run": 52768447089,
+    "pages_run": 52768769902,
+    "url": "https://enudimmud.github.io/helvetic-vault/fr/",
+    "booking": "contact manuel"
+  }
 }

@@ -4,19 +4,32 @@ Base du 30 décembre 2026 — main 2ee4459, PR 5, 6 et 7 intégrées. Les branch
 
 | Lot | Livrable | État |
 | --- | --- | --- |
-| P0.1 | Routes, racine FR, sous-chemin, redirections, SEO, CI Pages | validé en local |
-| P0.2 | Sélecteur FR / DE / EN, liens profonds, contrôles mobiles | validé en local |
+| P0.1 | Routes, racine FR, sous-chemin, redirections, SEO, CI Pages | publié et vérifié |
+| P0.2 | Sélecteur FR / DE / EN, liens profonds, contrôles mobiles | publié et vérifié |
 | P1.1 | Étude commerciale sur deux largeurs | intégré |
-| P1.2 | DESIGN.md, composition suisse, clavier, contrastes | validé en local |
-| P1.3 | Accueil, solutions, accompagnement, souveraineté, contact | validé en local |
-| P2.1–2.2 | Académie ouverte, 9 chapitres, exercices, référence Hermes | validé en local |
-| P2.3–2.5 | Atelier de compétences et de routines, contrôles, copie et exports | validé en local |
+| P1.2 | DESIGN.md, composition suisse, clavier, contrastes | publié et vérifié |
+| P1.3 | Accueil, solutions, accompagnement, souveraineté, contact | publié et vérifié |
+| P2.1–2.2 | Académie ouverte, 9 chapitres, exercices, référence Hermes | publié et vérifié |
+| P2.3–2.5 | Atelier de compétences et de routines, contrôles, copie et exports | publié et vérifié |
 | P3.1–3.2 | Étude de réutilisation et architecture portable | terminé, choix autonome |
 | P3.3–3.4 | Réservation publique, agenda privé, règles et exceptions | validé en préproduction locale |
-| P3.5–3.6 | Notifications, concurrence, sécurité, confidentialité, sauvegarde | tests locaux, SMTP réel non configuré |
+| P3.5–3.6 | Notifications, concurrence, sécurité, confidentialité, sauvegarde | STARTTLS local vérifié, relais de production absent |
 | P3.7–3.8 | Isolation, configuration et déploiements indépendants | module isolé et documenté |
-| P4.1–4.2 | Recette, accessibilité et découvrabilité | recette locale réussie |
-| P4.3–4.5 | PR, CI, publication, reprise et vérification réelle | PR 8, CI finale à vérifier |
+| P4.1–4.2 | Recette, accessibilité et découvrabilité | recette CI et contrôle public réussis, lecture assistée manuelle à faire |
+| P4.3–4.5 | PR, CI, publication, reprise et vérification réelle | PR 8 fusionnée, site statique publié et vérifié |
+
+## Production vérifiée le 31 décembre 2026
+
+La [PR 8](https://github.com/eNudimmud/helvetic-vault/pull/8) a été fusionnée après la [recette réussie sur 6e2595c](https://github.com/eNudimmud/helvetic-vault/actions/runs/52768447089). Le [déploiement Pages](https://github.com/eNudimmud/helvetic-vault/actions/runs/52768769902) a publié [52a2e3e](https://github.com/eNudimmud/helvetic-vault/commit/52a2e3e0e6c08566a5bc9abac10b710d5d3d4831). Une installation propre de cette révision a reproduit les 59 réponses HTTPS comparées octet par octet. Elles comprennent les 45 pages canoniques, la racine, les trois raccourcis diagnostic, la page 404, le sitemap, robots.txt, llms.txt, les trois cours texte et les trois images de partage.
+
+| Contrôle sur le site publié | Résultat observé |
+| --- | --- |
+| [Racine](https://enudimmud.github.io/helvetic-vault/) en navigateur de-CH à 360 px | Arrivée sur /fr/. Trois liens de langue visibles dans l’en-tête, contre zéro avant publication. Fermeture du menu au clavier et retour du focus. |
+| [FR](https://enudimmud.github.io/helvetic-vault/fr/) → [DE](https://enudimmud.github.io/helvetic-vault/de/) → [EN](https://enudimmud.github.io/helvetic-vault/en/) → FR | Changements de langue et actualisations réussis. Captures de l’accueil examinées à 360 et 1440 px. |
+| [Académie](https://enudimmud.github.io/helvetic-vault/fr/academie/) · [Akademie](https://enudimmud.github.io/helvetic-vault/de/akademie/) · [Academy](https://enudimmud.github.io/helvetic-vault/en/academy/) | Neuf chapitres et deux ateliers par langue. 24 copies et 24 téléchargements vérifiés après déploiement. Trois cours TXT et trois fichiers SKILL.md d’exemple également téléchargés. Édition des champs et filtre des échéances contrôlés. |
+| [Rendez-vous](https://enudimmud.github.io/helvetic-vault/fr/rendez-vous/) · [Termin](https://enudimmud.github.io/helvetic-vault/de/termin/) · [Booking](https://enudimmud.github.io/helvetic-vault/en/booking/) | Contact manuel dans les trois langues, aucun créneau affiché. Préremplissage du besoin depuis le lien français de planification vérifié sans envoi. |
+
+**Ouverture des réservations en attente.** Le serveur et l’interface propriétaire ont été testés en environnement isolé. La publication Pages ne déploie aucun processus Python. Il reste à choisir l’hôte HTTPS et le relais de messagerie, préparer les sauvegardes chiffrées et l’accès propriétaire, confirmer les prestations et plages réelles, valider les mentions de confidentialité, puis effectuer une recette autorisée sur l’infrastructure cible. Voir [la procédure de mise en service](booking/README.md). Aucun envoi extérieur ni exécution de modèle Hermes dans cette recette.
 
 ## Situation initiale
 
@@ -36,7 +49,7 @@ Les neuf chapitres et les deux ateliers sont disponibles sur /fr/academie/, /de/
 
 ## P3 · Moteur
 
-Service séparé, agenda privé, configuration, file de notifications et sauvegarde. Huit tests d’intégration réussis. Huit requêtes simultanées sur un créneau donnent une réservation et sept conflits. Préproduction uniquement. Le contenu public et la connexion SMTP restent à vérifier.
+Service séparé, agenda privé, configuration, file de notifications et sauvegarde. Huit tests d’intégration réussis. Huit requêtes simultanées sur un créneau donnent une réservation et sept conflits. Préproduction uniquement. Les contrôles de l’interface et du transport SMTP sont décrits ci-dessous.
 
 ## P3 · Recette intégrée
 
@@ -44,7 +57,7 @@ Neuf tests serveur, puis Chromium contre Astro et une base temporaire. Réservat
 
 ## P4 · Recette
 
-Le build Pages doit vérifier l’installation verrouillée, les dictionnaires et le HTML final. La recette sur PR sépare le site public sans serveur et le build de préproduction avec le service local.
+Le build Pages vérifie l’installation verrouillée, les dictionnaires et le HTML final. La recette sur PR sépare le site public sans serveur et le build de préproduction avec le service local.
 
 Astro 7.5.5 et Node 24. Contrôle TypeScript sur 50 fichiers sans erreur ni avertissement. Dictionnaires étendus à 1 089 entrées par langue. Retrait d’un composant non référencé qui importait une frise inexistante. Exemples agricoles réécrits sans minutage, volumes ou rendements imaginés. Questionnaire, erreurs de contact et préparation du brouillon testés en FR, DE et EN. La table des tarifs peut défiler au clavier. Les vérifications axe-core ne relèvent aucune violation sur 38 combinaisons de pages et thèmes et cinq écrans de réservation et d’administration. L’arbre d’accessibilité a été inspecté automatiquement. Une recette manuelle avec lecteur d’écran reste à faire.
 
