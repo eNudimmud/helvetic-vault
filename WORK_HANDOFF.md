@@ -6,6 +6,12 @@ Partir du site Astro existant. Maintenir la langue dans l’URL, les liens parta
 
 Reproduire Pages avec Node 24, npm ci puis SITE_URL=https://enudimmud.github.io BASE_PATH=/helvetic-vault npm run build. Tester aussi à la racine. Les paramètres publics sont dans src/site.config.ts.
 
+## Dernière livraison
+
+Le 31 décembre 2026, le site public correspond au commit 52a2e3e. La [recette finale de la PR 8](https://github.com/eNudimmud/helvetic-vault/actions/runs/52768447089) et [Pages](https://github.com/eNudimmud/helvetic-vault/actions/runs/52768769902) ont réussi. Le résultat des tests sur le site publié est dans [STATUS.md](STATUS.md). Consulter main avant de créer la prochaine branche. La branche docs/helveticvault-2027-verification consigne les vérifications, sans changement des sources du site.
+
+La prochaine étape concerne l’hébergement du module d’agenda. Suivre les prérequis ci-dessous et le guide de réservation. Tant que le service est absent, laisser PUBLIC_BOOKING_API vide. Refaire une recette de bout en bout sur une origine HTTPS autorisée avant de publier des créneaux. Le passage à une autre infrastructure ne demande pas de réécrire les pages publiques.
+
 ## Source de l’Académie
 
 [Hermes Agent 5b2b571](https://github.com/NousResearch/hermes-agent/tree/5b2b57121b7137be4652669353c03e3dfacb1f6a) a été étudié dans apps/docs/content/en/user-guide/features/{skills,cron}.md, developer-guide/creating-skills.md, agent/skill_utils.py, tools/skills_tool.py, hermes_cli/subcommands/cron.py, hermes_cli/cron.py et cron/{jobs,scheduler}.py. Le chemin vise le profil par défaut. Le déclenchement manuel est réel et la passerelle doit être active pour un agent. Le JSON de lecture est un aide-mémoire. Seuls le fichier SKILL.md et les commandes visent Hermes.
